@@ -1,0 +1,35 @@
+import importlib
+import os
+import unittest
+
+lab = importlib.import_module(os.environ.get("LAB", "starter"))
+
+
+def policy(action, resource="*", effect="Allow"):
+    return {"Version": "2012-10-17",
+            "Statement": [{"Effect": effect, "Action": action, "Resource": resource}]}
+
+
+class PolicyAuditor(unittest.TestCase):
+    def test_admin(self):
+        self.assertEqual(lab.audit(policy("*")), ["ADMIN"])
+
+    def test_service_wildcard(self):
+        self.assertEqual(lab.audit(policy(["s3:*", "ec2:DescribeInstances"])), ["SERVICE_WILDCARD"])
+
+    def test_escalation_any_case(self):
+        self.assertEqual(lab.audit(policy("IAM:passRole")), ["ESCALATION"])
+
+    def test_good_policy(self):
+        self.assertEqual(lab.audit(policy("s3:GetObject", "arn:aws:s3:::reports/*")), [])
+
+    def test_deny_is_fine(self):
+        self.assertEqual(lab.audit(policy("*", effect="Deny")), [])
+
+    def test_single_statement_and_list_resource(self):
+        p = {"Statement": {"Effect": "Allow", "Action": "s3:*", "Resource": ["*"]}}
+        self.assertEqual(lab.audit(p), ["SERVICE_WILDCARD"])
+
+
+if __name__ == "__main__":
+    unittest.main()

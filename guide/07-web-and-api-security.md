@@ -1,0 +1,81 @@
+# 07. Web and API security
+
+> **Time:** 55 to 60 hours · **Before this:** Phase 2 · **You'll be able to:** find, explain and fix the common web flaws
+
+If you only go deep on one module, make it this one. Nearly every company has a web app, and every track uses this knowledge.
+
+## The OWASP Top 10, 2025 edition
+
+| # | Risk | In plain words | Main fix |
+|---|---|---|---|
+| A01 | Broken Access Control | Changing an ID in the URL shows someone else's order | Check permission on the server, every request |
+| A02 | Security Misconfiguration | Debug mode on, default password, open bucket | Hardened defaults, automated checks |
+| A03 | Software Supply Chain Failures | A dependency or build step is compromised | Lock files, inventory, protected pipelines |
+| A04 | Cryptographic Failures | Weak or missing encryption, leaked keys | [Module 05](05-cryptography.md) |
+| A05 | Injection | Input is treated as code (SQL, shell, script) | Parameterised queries, output encoding |
+| A06 | Insecure Design | The feature is unsafe even when coded perfectly | Threat modelling |
+| A07 | Authentication Failures | Password guessing works, sessions never end | MFA, rate limits, sound sessions |
+| A08 | Software or Data Integrity Failures | Trusting unsigned updates or unsafe deserialisation | Verify signatures, avoid unsafe formats |
+| A09 | Security Logging and Alerting Failures | Nobody notices for months | Log security events and alert on them |
+| A10 | Mishandling of Exceptional Conditions | An error leaves the door open | Fail closed, handle errors deliberately |
+
+The Top 10 is an awareness list, not a test plan. For a proper checklist use the OWASP ASVS and the Web Security Testing Guide.
+
+## The bugs to really understand
+
+**Broken access control.** The most important one, and scanners are poor at finding it because they don't know who should see what.
+
+```python
+# Bad: any logged in user can read any order
+order = db.get_order(order_id)
+
+# Good: ownership is part of the lookup
+order = db.get_order(order_id, owner_id=current_user.id)
+```
+
+**Cross site scripting (XSS).** Someone's input runs as script in another user's browser. Fix with context aware output encoding, which modern frameworks do by default until someone bypasses it. Add a Content Security Policy as a second layer.
+
+**CSRF.** Another site makes your browser send a request with your cookies. Fix with CSRF tokens and `SameSite` cookies.
+
+**SSRF.** You make the server fetch an address of your choice, often an internal one or a cloud metadata service. Fix with allow lists, blocked internal ranges and network limits.
+
+**File upload.** Check type and size, rename the file, store it outside the web root, never execute it.
+
+## APIs
+
+OWASP has a separate API Security Top 10 (2023 edition). The ones you'll see most:
+
+- **API1, Broken Object Level Authorization:** the order ID bug again
+- **API3, Broken Object Property Level Authorization:** sending `"role": "admin"` in a profile update and it works
+- **API4, Unrestricted Resource Consumption:** no limits, so someone runs up your bill
+- **API5, Broken Function Level Authorization:** normal users can call admin endpoints
+- **API9, Improper Inventory Management:** the old `/v1/` nobody turned off
+
+## How to test, step by step
+
+1. Use the app like a normal person and map every feature
+2. Put Burp Suite Community or ZAP between the browser and the app
+3. Make two accounts. Take a request from user A and replay it as user B
+4. For each input ask: where does this end up? A query, a page, a file path, a shell?
+5. Look at what happens with missing, huge, negative and repeated values
+6. Write down what you tried, not only what worked
+
+## Practice app
+
+```bash
+docker run --rm -p 127.0.0.1:3000:3000 bkimminich/juice-shop
+```
+
+Keep the `127.0.0.1` part. It stops others on your network reaching a deliberately broken app.
+
+## Do this
+
+1. [Lab 5: Injection and access control](../labs/05-injection-and-access/README.md)
+2. PortSwigger Web Security Academy, all apprentice labs. It's free
+3. Ten Juice Shop challenges
+4. Pick one finding and write it up: summary, steps, impact, fix
+
+## You're ready to move on when
+
+- You can find an access control bug by hand with two accounts
+- You can explain each fix to a developer without being annoying about it

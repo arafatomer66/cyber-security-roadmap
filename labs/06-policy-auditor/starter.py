@@ -1,0 +1,19 @@
+ESCALATION_ACTIONS = {
+    "iam:passrole",
+    "iam:createpolicyversion",
+    "iam:attachuserpolicy",
+    "iam:putuserpolicy",
+    "iam:createaccesskey",
+}
+
+
+def as_list(value):
+    """AWS allows one value or a list. Make it always a list."""
+    # TODO
+    raise NotImplementedError
+
+
+def audit(policy):
+    """Return a sorted list of finding codes."""
+    # TODO
+    raise NotImplementedError

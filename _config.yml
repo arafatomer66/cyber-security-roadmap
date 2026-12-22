@@ -1,0 +1,28 @@
+title: Cyber Security Roadmap
+description: From zero to a working security professional, one step at a time.
+remote_theme: just-the-docs/just-the-docs
+url: https://arafatomer66.github.io
+baseurl: /cyber-security-roadmap
+color_scheme: dark
+search_enabled: true
+heading_anchors: true
+mermaid:
+  version: "10.9.1"
+aux_links:
+  "GitHub repo":
+    - "https://github.com/arafatomer66/cyber-security-roadmap"
+back_to_top: true
+back_to_top_text: "Back to top"
+footer_content: "Licensed under CC BY 4.0. Only test what you own or have written permission to test."
+plugins:
+  - jekyll-remote-theme
+  - jekyll-relative-links
+  - jekyll-optional-front-matter
+  - jekyll-readme-index
+  - jekyll-titles-from-headings
+  - jekyll-seo-tag
+relative_links:
+  enabled: true
+exclude:
+  - CONTRIBUTING.md
+  - LICENSE

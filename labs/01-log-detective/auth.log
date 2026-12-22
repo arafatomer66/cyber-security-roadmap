@@ -1,0 +1,15 @@
+2026-03-02T08:58:10 web1 sshd[811]: Failed password for sadia from 192.168.10.21 port 50110 ssh2
+2026-03-02T08:58:19 web1 sshd[811]: Failed password for sadia from 192.168.10.21 port 50110 ssh2
+2026-03-02T08:58:31 web1 sshd[811]: Accepted password for sadia from 192.168.10.21 port 50110 ssh2
+2026-03-02T09:14:01 web1 sshd[902]: Failed password for invalid user admin from 203.0.113.50 port 40122 ssh2
+2026-03-02T09:14:04 web1 sshd[903]: Failed password for root from 203.0.113.50 port 40124 ssh2
+2026-03-02T09:14:07 web1 sshd[904]: Failed password for deploy from 203.0.113.50 port 40126 ssh2
+2026-03-02T09:14:11 web1 sshd[905]: Failed password for deploy from 203.0.113.50 port 40128 ssh2
+2026-03-02T09:14:15 web1 sshd[906]: Failed password for deploy from 203.0.113.50 port 40130 ssh2
+2026-03-02T09:14:18 web1 sshd[907]: Failed password for deploy from 203.0.113.50 port 40132 ssh2
+2026-03-02T09:14:22 web1 sshd[908]: Accepted password for deploy from 203.0.113.50 port 40134 ssh2
+2026-03-02T09:14:23 web1 systemd-logind[400]: New session 44 of user deploy.
+2026-03-02T10:02:40 web1 sshd[990]: Failed password for root from 198.51.100.7 port 33010 ssh2
+2026-03-02T10:02:44 web1 sshd[991]: Failed password for root from 198.51.100.7 port 33012 ssh2
+2026-03-02T10:02:49 web1 sshd[992]: Failed password for root from 198.51.100.7 port 33014 ssh2
+2026-03-02T10:30:00 web1 sshd[1010]: Accepted publickey for rafi from 192.168.10.30 port 51200 ssh2
