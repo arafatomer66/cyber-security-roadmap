@@ -1,0 +1,9 @@
+Authentication-Results: mx.quillmere.example; spf=pass smtp.mailfrom=quillmere.example; dkim=pass header.d=quillmere.example; dmarc=pass header.from=quillmere.example
+From: Rafi <rafi@quillmere.example>
+To: sadia@quillmere.example
+Subject: Lunch
+Date: Tue, 03 Mar 2026 12:30:00 +0600
+MIME-Version: 1.0
+Content-Type: text/html; charset="utf-8"
+
+<p>Menu is on <a href="https://wiki.quillmere.example/lunch">wiki.quillmere.example</a>. One o'clock?</p>

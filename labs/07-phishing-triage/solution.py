@@ -1,0 +1,71 @@
+import hashlib
+import re
+from email import message_from_bytes, policy
+from email.utils import parseaddr
+from html.parser import HTMLParser
+from urllib.parse import urlparse
+
+
+class Links(HTMLParser):
+    """Collects (href, visible text) pairs into self.found."""
+
+    def __init__(self):
+        super().__init__()
+        self.found, self._href, self._text = [], None, ""
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "a":
+            self._href, self._text = dict(attrs).get("href") or "", ""
+
+    def handle_data(self, data):
+        if self._href is not None:
+            self._text += data
+
+    def handle_endtag(self, tag):
+        if tag == "a" and self._href is not None:
+            self.found.append((self._href, self._text.strip()))
+            self._href = None
+
+
+def domain(header):
+    return parseaddr(str(header or ""))[1].rpartition("@")[2].lower()
+
+
+def shown_host(text):
+    m = re.fullmatch(r"(?:https?://)?((?:[\w-]+\.)+[a-z]{2,})(?:[:/?#]\S*)?", text.strip(), re.I)
+    return m[1].lower() if m else None
+
+
+def triage(raw):
+    msg = message_from_bytes(raw, policy=policy.default)
+    from_domain, reply_domain = domain(msg["From"]), domain(msg["Reply-To"])
+    results = str(msg["Authentication-Results"] or "").lower()
+
+    misleading, attachments = [], []
+    for part in msg.walk():
+        if part.is_multipart():
+            continue
+        if part.is_attachment():
+            digest = hashlib.sha256(part.get_payload(decode=True)).hexdigest()
+            attachments.append((part.get_filename(), digest))
+        elif part.get_content_type() == "text/html":
+            links = Links()
+            links.feed(part.get_content())
+            for href, text in links.found:
+                shown, real = shown_host(text), (urlparse(href).hostname or "").lower()
+                if shown and shown != real:
+                    misleading.append((shown, real))
+
+    return {
+        "from_domain": from_domain,
+        "reply_to_differs": bool(reply_domain) and reply_domain != from_domain,
+        "auth_failed": sorted(set(re.findall(r"\b(spf|dkim|dmarc)=fail\b", results))),
+        "misleading_links": misleading,
+        "attachments": attachments,
+    }
+
+
+if __name__ == "__main__":
+    for name in ("suspicious.eml", "normal.eml"):
+        with open(name, "rb") as f:
+            print(name, triage(f.read()))

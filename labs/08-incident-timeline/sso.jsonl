@@ -1,0 +1,5 @@
+{"ts": 1772500980, "user": "sadia", "ip": "192.168.10.21", "action": "login ok"}
+{"ts": 1772504760, "user": "sadia", "ip": "203.0.113.77", "action": "login ok, code from app accepted"}
+{"ts": 1772504880, "user": "sadia", "ip": "203.0.113.77", "action": "new MFA device added"}
+{"ts": 1772506200, "user": "karim", "ip": "203.0.113.77", "action": "login ok, code from app accepted"}
+{"ts": 1772509800, "user": "sadia", "ip": "192.168.10.21", "action": "sessions revoked by helpdesk"}

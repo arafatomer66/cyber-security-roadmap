@@ -1,0 +1,5 @@
+time,user,action
+2026-03-03 08:12:00,sadia,received "Your mailbox is full"
+2026-03-03 08:12:01,karim,received "Your mailbox is full"
+2026-03-03 08:20:30,sadia,clicked link to login.billing-desk.example
+2026-03-03 08:31:00,sadia,created rule: move mail containing "invoice" to RSS Feeds

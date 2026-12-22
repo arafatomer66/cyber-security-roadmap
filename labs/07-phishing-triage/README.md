@@ -1,0 +1,23 @@
+# Lab 7: Phishing triage
+
+A colleague at Quillmere Books (a made up shop used across this repo) forwards you an email and asks "is this real?" Answer without clicking anything.
+
+## Your job
+
+Fill in `starter.py`. `triage(raw)` gets the raw email as bytes and returns a dict:
+
+| Key | Value |
+|---|---|
+| `from_domain` | Domain of the From address, lower case |
+| `reply_to_differs` | `True` if there's a Reply-To on a different domain |
+| `auth_failed` | Sorted list of the checks that say `fail` in Authentication-Results: any of `dkim`, `dmarc`, `spf` |
+| `misleading_links` | List of `(shown_host, real_host)` where a link shows one host and goes to another |
+| `attachments` | List of `(filename, sha256)` |
+
+Then run it on `suspicious.eml` and `normal.eml` and write a two line verdict for each.
+
+## Think about
+
+- Only trust an Authentication-Results header added by **your own** mail server. Why?
+- A phishing mail can pass SPF, DKIM and DMARC. How?
+- What do you do next if someone already typed their password?

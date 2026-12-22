@@ -36,11 +36,81 @@ One misconfiguration rarely wins. A chain does: a help desk user can reset a pas
 
 Domain admins only log in to domain controllers. Server admins only to servers. Nobody privileged ever logs in to a normal workstation. It's inconvenient and it kills most attack paths.
 
+## Build the lab
+
+Two VMs on a network with no internet route: a Windows Server evaluation copy as the domain controller and a Windows client. Snapshot both before you start.
+
+On the server, in an admin PowerShell:
+
+```powershell
+Install-WindowsFeature AD-Domain-Services -IncludeManagementTools
+Install-ADDSForest -DomainName "lab.example" -InstallDns
+```
+
+After the restart, make one weak service account on purpose:
+
+```powershell
+$pw = ConvertTo-SecureString "Summer2026!" -AsPlainText -Force
+New-ADUser -Name "svc-sql" -SamAccountName "svc-sql" -AccountPassword $pw -Enabled $true
+Set-ADUser "svc-sql" -ServicePrincipalNames @{Add="MSSQLSvc/db1.lab.example:1433"}
+```
+
+## Kerberoasting, all three sides
+
+**Attack.** As any normal domain user, ask for the ticket. No special rights needed, and that's the point:
+
+```powershell
+Add-Type -AssemblyName System.IdentityModel
+New-Object System.IdentityModel.Tokens.KerberosRequestorSecurityToken `
+  -ArgumentList "MSSQLSvc/db1.lab.example:1433"
+klist
+```
+
+In a real test, tools such as Impacket or Rubeus save the ticket in a form Hashcat can work on. "Summer2026!" falls quickly. A 30 character random password doesn't.
+
+**Detect.** Turn on "Audit Kerberos Service Ticket Operations" on the domain controller, then:
+
+```powershell
+Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4769} -MaxEvents 50 |
+  Select-Object TimeCreated, Message
+```
+
+[Lab 11](../labs/11-kerberoast-hunt/README.md) has you write the logic that turns those events into one alert.
+
+**Fix.** Find accounts that can be attacked this way:
+
+```powershell
+Get-ADUser -Filter 'ServicePrincipalName -like "*"' -Properties ServicePrincipalName, PasswordLastSet
+```
+
+Then move them to group managed service accounts, where Windows sets a long random password and changes it for you. Where you can't, use 25 or more random characters and allow AES only. Take away any admin rights they don't need.
+
+## A review you can do in a day
+
+| Check | Healthy |
+|---|---|
+| Members of Domain Admins | A handful of named people, no service accounts |
+| Service accounts with an SPN and an old password | None |
+| Accounts that don't need preauthentication | None |
+| Who has replication rights | Domain controllers and the sync account only |
+| Local admin passwords | Different on every machine, through Windows LAPS |
+| Computers and users unused for 90 days | Disabled |
+| Unconstrained delegation | Domain controllers only |
+| Certificate templates where the requester chooses the name | None, or tightly restricted |
+| `krbtgt` password age | Changed on a schedule, twice in a row with a gap between |
+
+## When AD and the cloud are joined
+
+The sync server and its account are as sensitive as a domain controller. Keep cloud admins as cloud only accounts, separate from on site ones, so losing one side doesn't lose both. And keep one or two emergency accounts, stored safely, with an alert on every use.
+
+> The Windows commands on this page are standard Microsoft ones, but they were not run while writing it. If one behaves differently on your version, please open an issue.
+
 ## Do this
 
-1. Build a lab: one Windows Server as DC, one client, isolated network. Evaluation licences are free
-2. Create a weak service account, Kerberoast it in the lab, detect it with event 4769, then fix it
-3. Run BloodHound or PingCastle on the lab, fix the worst path, run it again
+1. [Lab 11: Kerberoast hunt](../labs/11-kerberoast-hunt/README.md), no Windows needed
+2. Build the lab above and go through Kerberoasting from attack to fix
+3. Do the one day review on it
+4. Run BloodHound or PingCastle on the lab, fix the worst path, run it again
 
 ## You're ready when
 

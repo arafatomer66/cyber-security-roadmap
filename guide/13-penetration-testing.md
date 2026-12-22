@@ -52,11 +52,74 @@ Example finding title: "Any customer can read other customers' invoices". Not: "
 
 PortSwigger labs, then easy Hack The Box machines with write ups, then medium ones without, then a full network range. Bug bounty is good practice but an unreliable income. Read scopes slowly.
 
+## Walkthrough: enumeration on one machine
+
+On a lab target at `192.168.56.10`, in this order:
+
+```bash
+nmap -p- --min-rate 1000 -oN all-ports.txt 192.168.56.10
+nmap -sV -sC -p 22,80,445 -oN services.txt 192.168.56.10   # only the ports you found
+```
+
+Then ask the same questions of every service:
+
+| Service | First questions |
+|---|---|
+| Web | What technology? Which hidden paths, subdomains, login pages? Default passwords? |
+| SMB | Can I list shares without a login? Can I write anywhere? |
+| SSH | Which version? Are passwords allowed? Rarely the way in, often the way back |
+| Database | Why is this reachable at all? Default login? |
+| Anything unknown | What does its banner say? What's the documentation called? |
+
+Write down every username, version and odd thing. On a hard machine, the answer is usually something you saw an hour ago and ignored.
+
+## Walkthrough: from user to root
+
+Build this one yourself, in a throwaway container, so you see both sides:
+
+```bash
+docker run --rm -it ubuntu:24.04 bash
+# inside the container, as root: make the mistake
+useradd -m learner
+chmod u+s /usr/bin/find
+su - learner
+# now you're the attacker
+id
+find / -perm -4000 -type f 2>/dev/null
+find /etc/hostname -exec /bin/bash -p -c id \;
+```
+
+The last line shows `euid=0(root)`. The setuid bit made `find` run as root, and `find` can start other programs. [GTFOBins](https://gtfobins.github.io/) lists what each program can be abused for.
+
+**Fix:** `chmod u-s /usr/bin/find`. **Detect:** keep a list of setuid files and alert when it changes.
+
+The usual checklist on Linux: `sudo -l`, setuid files, writable scripts run by cron, passwords in config files and history, group membership (being in `docker` is as good as root), old kernels last. On Windows: service permissions, stored credentials, privileges from `whoami /priv`, unattended install files.
+
+## Rating a finding
+
+Use CVSS if the client wants it, but always add your own sentence about **this** system. Ask four questions:
+
+1. Who can do it? Anyone on the internet, a customer, or only an admin?
+2. How hard is it?
+3. What do they get?
+4. What's stopping them today?
+
+Finding 3 in the [example report](../examples/02-pentest-report.md) shows a scary bug class that ends up medium, with the reason written down. That's what a client pays for.
+
+## When you're stuck
+
+1. Go back to your notes. What haven't you tried?
+2. Scan again, all ports, UDP too
+3. Try every password you found on every login you found
+4. Say out loud what you **know** and what you're **assuming**
+5. Take a walk. It works more than it should
+
 ## Do this
 
-1. Ten machines with your own notes. No copying walkthroughs
-2. One full mock pentest on a lab network with a client quality report
-3. Ask someone non technical to read the summary and tell you what to fix first. If they can't, rewrite it
+1. Read the [example report](../examples/02-pentest-report.md), then keep it open while you write yours
+2. Ten machines with your own notes. No copying walkthroughs
+3. One full mock pentest on a lab network with a client quality report
+4. Ask someone non technical to read the summary and tell you what to fix first. If they can't, rewrite it
 
 ## You're ready when
 

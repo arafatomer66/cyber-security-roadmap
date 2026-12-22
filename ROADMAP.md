@@ -19,7 +19,7 @@ This assumes 10 to 12 hours a week. Split it roughly like this: one third readin
 
 | Weeks | Learn | Do |
 |---|---|---|
-| 15 to 16 | [Module 04](guide/04-security-fundamentals.md) | Threat model an app you use daily |
+| 15 to 16 | [Module 04](guide/04-security-fundamentals.md) | Threat model an app you use daily, then compare with the [example](examples/01-threat-model.md) |
 | 17 to 18 | [Module 05](guide/05-cryptography.md) | [Lab 3](labs/03-password-storage/README.md) |
 | 19 to 20 | [Module 06](guide/06-identity-and-access.md) | [Lab 4](labs/04-token-checker/README.md) |
 | 21 to 22 | Review for an entry certification | Sit it, or do the practice exams and save the money |
@@ -31,7 +31,7 @@ This assumes 10 to 12 hours a week. Split it roughly like this: one third readin
 | Weeks | Learn | Do |
 |---|---|---|
 | 23 to 27 | [Module 07](guide/07-web-and-api-security.md) | [Lab 5](labs/05-injection-and-access/README.md), PortSwigger apprentice labs, Juice Shop |
-| 28 | [Module 08](guide/08-vulnerability-management.md) | Scan your own lab VM and write a prioritised fix list |
+| 28 | [Module 08](guide/08-vulnerability-management.md) | [Lab 12](labs/12-fix-first/README.md). Scan your own lab VM and write a prioritised fix list |
 | 29 to 30 | [Module 09](guide/09-hardening-and-defence.md) | Harden the VM, scan it again, compare |
 | 31 to 34 | [Module 10](guide/10-logging-and-detection.md) | Home SIEM: ship logs, write five detections |
 
@@ -43,12 +43,12 @@ Pick **one**.
 
 | Track | Modules | Main practice | Certification that fits |
 |---|---|---|---|
-| Blue team | 11, 12, skim 14 | CyberDefenders, home SIEM | CySA+ or SC-200 |
+| Blue team | 11, 12, skim 14 | Labs 7, 8 and 11, CyberDefenders, home SIEM | CySA+ or SC-200 |
 | Red team | 13, 14 | Hack The Box, PortSwigger practitioner labs | PenTest+, later OSCP |
-| AppSec | 15, back through 07 | Review open source code, build a secure pipeline | Portfolio beats certificates here |
-| Cloud | 16, back through 06 | flaws.cloud, your own locked down account | AWS Security Specialty |
+| AppSec | 15, back through 07 | Lab 10, review open source code, build a secure pipeline | Portfolio beats certificates here |
+| Cloud | 16, back through 06 | Lab 6, flaws.cloud, your own locked down account | AWS Security Specialty |
 | GRC | 18, back through 04 | Write a full risk assessment for a made up company | ISO 27001 Lead Implementer, later CISM |
-| AI security | 17, plus 07 and 15 | Attack and fix your own LLM app | None matters yet, build things |
+| AI security | 17, plus 07 and 15 | Lab 9, attack and fix your own LLM app | None matters yet, build things |
 
 **Checkpoint:** two finished projects from [PROJECTS.md](PROJECTS.md) in your track, each with a written report a stranger can follow.
 

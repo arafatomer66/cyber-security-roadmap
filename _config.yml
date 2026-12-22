@@ -93,6 +93,30 @@ defaults:
     values: { title: "Lab 5: Injection and access control", nav_order: 5, parent: "Labs" }
   - scope: { path: "labs/06-policy-auditor/README.md" }
     values: { title: "Lab 6: Policy auditor", nav_order: 6, parent: "Labs" }
+  - scope: { path: "labs/07-phishing-triage/README.md" }
+    values: { title: "Lab 7: Phishing triage", nav_order: 7, parent: "Labs" }
+  - scope: { path: "labs/08-incident-timeline/README.md" }
+    values: { title: "Lab 8: Incident timeline", nav_order: 8, parent: "Labs" }
+  - scope: { path: "labs/09-safe-agent/README.md" }
+    values: { title: "Lab 9: Safe agent", nav_order: 9, parent: "Labs" }
+  - scope: { path: "labs/10-secret-scanner/README.md" }
+    values: { title: "Lab 10: Secret scanner", nav_order: 10, parent: "Labs" }
+  - scope: { path: "labs/11-kerberoast-hunt/README.md" }
+    values: { title: "Lab 11: Kerberoast hunt", nav_order: 11, parent: "Labs" }
+  - scope: { path: "labs/12-fix-first/README.md" }
+    values: { title: "Lab 12: Fix first", nav_order: 12, parent: "Labs" }
+  - scope: { path: "examples/README.md" }
+    values: { title: "Worked examples", nav_order: 41 }
+  - scope: { path: "examples/01-threat-model.md" }
+    values: { title: "1. Threat model", nav_order: 1, parent: "Worked examples" }
+  - scope: { path: "examples/02-pentest-report.md" }
+    values: { title: "2. Pentest report", nav_order: 2, parent: "Worked examples" }
+  - scope: { path: "examples/03-incident-report.md" }
+    values: { title: "3. Incident report", nav_order: 3, parent: "Worked examples" }
+  - scope: { path: "examples/04-risk-assessment.md" }
+    values: { title: "4. Risk assessment", nav_order: 4, parent: "Worked examples" }
+  - scope: { path: "examples/05-detection-write-up.md" }
+    values: { title: "5. Portfolio write up", nav_order: 5, parent: "Worked examples" }
   - scope: { path: "PROJECTS.md" }
     values: { title: "Portfolio projects", nav_order: 50 }
   - scope: { path: "CERTIFICATIONS.md" }

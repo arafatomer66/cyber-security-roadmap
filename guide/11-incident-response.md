@@ -42,11 +42,71 @@ Tools: Volatility 3 for memory, Autopsy for disks, Eric Zimmerman's tools for Wi
 
 Blameless review within two weeks. What happened, why did it make sense at the time, what do we change, who owns it and by when. "Be more careful" isn't an action.
 
+## Worked example: a phished account
+
+You'll meet this one more than any other. The order matters, because attackers leave themselves ways back in.
+
+1. **End all sessions first.** A new password alone may leave an existing session alive
+2. **Reset the password**
+3. **Check the MFA methods** and remove any the user doesn't recognise
+4. **Check mailbox rules, forwarding and delegates.** Hiding replies is a classic trick
+5. **Check apps the user gave consent to.** A malicious app can keep access through a password reset
+6. **Search for the attacker's address and device across every account**
+7. **Then** look at what was read, sent and downloaded
+
+Step 6 is the one people skip. In the [worked incident report](../examples/03-incident-report.md) it's the step that found the second victim.
+
+## Collecting from a live Linux machine
+
+Save the output somewhere other than the machine you're investigating. Volatile things first:
+
+```bash
+date -u                                   # what this machine thinks the time is
+ps auxww                                  # processes with full command lines
+ss -tunap                                 # connections and who owns them
+who -a                                    # who's logged in
+ls -la /tmp /var/tmp /dev/shm             # favourite hiding places
+ls -la /etc/cron.* /var/spool/cron        # scheduled jobs
+find /etc /usr/local /home -mtime -3 -type f 2>/dev/null   # changed in the last 3 days
+find /home /root -name authorized_keys -exec ls -la {} \;  # added SSH keys
+```
+
+A process whose program was deleted after it started is worth a hard look:
+
+```bash
+sudo ls -l /proc/[0-9]*/exe 2>/dev/null | grep '(deleted)'
+```
+
+It also shows up after normal updates, so check before you shout. And remember that a clever attacker can change the tools on the machine, so compare with logs kept elsewhere.
+
+## Deciding how serious it is
+
+| Level | Looks like | Who gets woken up |
+|---|---|---|
+| 1 | Data is leaving, or the business has stopped | Everyone, including legal and leadership |
+| 2 | An attacker is inside but limited | Incident lead and system owners |
+| 3 | One account or machine, already contained | The team, in working hours |
+| 4 | An attempt that failed | Nobody. Write it down |
+
+Agree the levels before you need them. At three in the morning nobody wants a debate.
+
+## Writing updates while it's happening
+
+Every update has the same four lines, at a time you promised:
+
+> **What we know:** two staff accounts were used by someone else this morning.
+> **What we're doing:** both are locked, and we're checking what was opened.
+> **What we need from you:** call before paying any changed bank details.
+> **Next update:** 14:00.
+
+No guesses about who did it. That's almost never useful in the first day.
+
 ## Do this
 
-1. Write the three playbooks, one page each
-2. Run a tabletop with two friends. One plays the attacker and drops surprises
-3. Analyse a public memory image with Volatility 3 and write a timeline
+1. [Lab 7: Phishing triage](../labs/07-phishing-triage/README.md) and [Lab 8: Incident timeline](../labs/08-incident-timeline/README.md)
+2. Write the three playbooks, one page each
+3. Run a tabletop with two friends. One plays the attacker and drops surprises
+4. Analyse a public memory image with Volatility 3 and write a timeline
 
 ## You're ready when
 

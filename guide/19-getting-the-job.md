@@ -8,7 +8,7 @@ Evidence that you can do the work, that you finish things, and that you can expl
 
 ## Your portfolio
 
-Three pieces, each with: the problem, what you did, what you found, what you'd do next. Two pages or less, with screenshots. Include something that didn't work and how you handled it.
+Three pieces, each with: the problem, what you did, what you found, what you'd do next. Two pages or less, with screenshots. [Here's what one looks like](../examples/05-detection-write-up.md). Include something that didn't work and how you handled it.
 
 Follow each platform's rules on publishing solutions, and never publish anything about a real company without permission.
 

@@ -71,7 +71,7 @@ Use Wazuh, the Elastic stack or Splunk Free. Give the VM 8 GB of memory if you c
 
 ## Do this
 
-1. Extend [Lab 1](../labs/01-log-detective/README.md) into a success after failures detection
+1. Extend [Lab 1](../labs/01-log-detective/README.md) into a detection for one password tried against many users. Write it up like [this example](../examples/05-detection-write-up.md)
 2. Build the home SIEM and write five detections, each with a test and a false positive note
 3. Do three beginner investigations on CyberDefenders or a similar platform
 

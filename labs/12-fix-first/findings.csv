@@ -1,0 +1,9 @@
+id,asset,title,cvss,epss,kev,exposed,sensitive
+F1,test-box,Old library with remote code execution,9.8,0.02,no,no,no
+F2,vpn,Login bypass in the VPN gateway,7.5,0.89,yes,yes,yes
+F3,shop-web,SQL injection in a plugin,8.6,0.41,no,yes,yes
+F4,office-printer,Default web page shows version,5.3,0.01,no,no,no
+F5,db-main,Privilege escalation in the database,7.8,0.15,no,no,yes
+F6,hr-laptop,Browser memory flaw,8.8,0.32,yes,no,yes
+F7,shop-web,Missing security header,4.3,0.01,no,yes,no
+F8,build-server,Weak TLS settings,7.4,0.03,no,no,no

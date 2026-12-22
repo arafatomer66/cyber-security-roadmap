@@ -45,11 +45,101 @@ If you find one bug, look for its siblings. Then ask how to make the whole class
 
 Treat it like code from a fast, confident new joiner. Same review, same tests, same scanners. Watch especially for missing authorisation checks, invented packages and outdated patterns.
 
+## Worked example: reviewing a pull request
+
+A developer adds an invoice download. Find the problems before you read on. There are four.
+
+```python
+@app.get("/invoices/<id>/download")
+@login_required
+def download_invoice(id):
+    row = db.execute(f"SELECT path, total FROM invoices WHERE id = {id}").fetchone()
+    name = request.args.get("name", "invoice.pdf")
+    try:
+        return send_file("/data/invoices/" + row["path"], download_name=name)
+    except Exception as e:
+        return str(e), 500
+```
+
+1. **SQL injection.** `id` goes straight into the query
+2. **No ownership check.** Any logged in customer can download any invoice
+3. **Missing row not handled.** `row` can be `None`, which ends up in the next problem
+4. **Errors go to the user,** with paths and internal details
+
+Is there a path traversal too? Only if a user can control `path` in the database. That's a question for the developer, not a finding yet.
+
+A better version:
+
+```python
+@app.get("/invoices/<int:id>/download")
+@login_required
+def download_invoice(id):
+    row = db.execute(
+        "SELECT path FROM invoices WHERE id = ? AND customer_id = ?",
+        (id, current_user.id),
+    ).fetchone()
+    if row is None:
+        abort(404)
+    return send_from_directory("/data/invoices", row["path"], download_name="invoice.pdf")
+```
+
+And a comment that helps instead of scolding:
+
+> This lets any logged in customer download any invoice, because we don't check who owns it. Could you add `customer_id` to the lookup, like `get_order` does? A test where user A asks for user B's invoice would keep it that way. Happy to pair on it.
+
+## Turn that bug into a rule
+
+Now make sure nobody writes it again. A Semgrep rule for queries built from f-strings:
+
+```yaml
+rules:
+  - id: sql-from-fstring
+    languages: [python]
+    severity: ERROR
+    message: Query built from an f-string. Use parameters instead.
+    pattern: $DB.execute(f"...", ...)
+```
+
+```bash
+semgrep scan --config sql-rule.yml --metrics=off .
+```
+
+It won't catch a query built on one line and run on the next, so it's a safety net, not proof. No simple rule can catch the missing ownership check. That's why you need tests and people.
+
+## The test that matters most
+
+```python
+def test_customer_cannot_download_someone_elses_invoice(client_a, invoice_of_b):
+    response = client_a.get(f"/invoices/{invoice_of_b.id}/download")
+    assert response.status_code == 404
+```
+
+Write one for every endpoint with an ID in it. It's cheap and it covers the number one web risk.
+
+## Local checks before every push
+
+You don't need a paid pipeline to start. Gitleaks, Semgrep and Trivy all run on your laptop:
+
+```bash
+gitleaks git .                 # secrets, including history
+semgrep scan --config sql-rule.yml --metrics=off .
+trivy fs --scanners vuln .     # known problems in dependencies
+```
+
+## Your first 90 days in an AppSec job
+
+| When | What |
+|---|---|
+| Month 1 | List the apps, who owns them, what data they hold. Meet every team. Fix nothing yet |
+| Month 2 | Secret scanning, dependency updates, and a way to ask security a question |
+| Month 3 | Threat model the riskiest app with its team. Pick one bug class to get rid of |
+
 ## Do this
 
-1. Take an open source or personal project and build a pipeline with secret scanning, SAST and dependency checks. Free tiers have limits, so check them, or run the tools locally
-2. Write one custom Semgrep rule for a bug you actually found
-3. Write authorisation tests that prove user A can't touch user B's data
+1. [Lab 10: Secret scanner](../labs/10-secret-scanner/README.md)
+2. Take an open source or personal project and build a pipeline with secret scanning, SAST and dependency checks. Free tiers have limits, so check them, or run the tools locally
+3. Write one custom Semgrep rule for a bug you actually found
+4. Write authorisation tests that prove user A can't touch user B's data
 
 ## You're ready when
 

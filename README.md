@@ -5,7 +5,8 @@
 Most roadmaps are a picture with fifty tool names on it. This one tells you what to learn, in what order, what to build to prove it, and when you're ready to move on. Mostly free resources, everything runs on a laptop.
 
 ![modules](https://img.shields.io/badge/modules-21-1f2430?style=flat-square)
-![labs](https://img.shields.io/badge/runnable%20labs-6-1f2430?style=flat-square)
+![labs](https://img.shields.io/badge/runnable%20labs-12-1f2430?style=flat-square)
+![examples](https://img.shields.io/badge/worked%20examples-5-1f2430?style=flat-square)
 ![tracks](https://img.shields.io/badge/career%20tracks-6-1f2430?style=flat-square)
 ![license](https://img.shields.io/badge/license-CC%20BY%204.0-1f2430?style=flat-square)
 
@@ -87,7 +88,8 @@ Before you touch any hacking tool, read [Legal and ethics](LEGAL-AND-ETHICS.md).
 
 ## Everything else
 
-- [Labs](labs/README.md): six small Python labs with tests, no installs beyond Python
+- [Labs](labs/README.md): twelve small Python labs with 57 tests, no installs beyond Python
+- [Worked examples](examples/README.md): a finished threat model, pentest report, incident report, risk assessment and portfolio write up
 - [Projects](PROJECTS.md): portfolio projects for each track
 - [Certifications](CERTIFICATIONS.md): which ones, in what order, and which to skip
 - [Interview questions](INTERVIEW.md): with what a good answer covers

@@ -69,7 +69,7 @@ Stolen or reused passwords, phishing, unpatched systems facing the internet, mis
 
 ## Do this
 
-1. Threat model a food delivery app: diagram, trust boundaries, ten threats, top three fixes. One page.
+1. Threat model a food delivery app: diagram, trust boundaries, ten threats, top three fixes. One page. Then compare with the [worked example](../examples/01-threat-model.md).
 2. Read one public incident report. Mark the point where one boring control would have stopped it.
 
 ## You're ready to move on when

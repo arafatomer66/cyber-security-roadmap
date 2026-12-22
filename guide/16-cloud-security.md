@@ -54,6 +54,99 @@ Small base images, no root user, no secrets baked into images, scan before deplo
 
 If it's in Terraform, it can be reviewed, scanned and rebuilt. If someone clicked it together at midnight, it can't. Policy as code turns your rules into automatic checks.
 
+## Runbook: a leaked AWS key
+
+Someone pushed a key to a public repo. Bots find these within minutes, so assume it's been used.
+
+**1. Turn it off.** Don't delete it yet, you may need the details:
+
+```bash
+aws iam update-access-key --user-name deploy-bot \
+  --access-key-id AKIAIOSFODNN7EXAMPLE --status Inactive
+```
+
+**2. See what it did.** Repeat for every region you use:
+
+```bash
+aws cloudtrail lookup-events --region ap-south-1 \
+  --lookup-attributes AttributeKey=AccessKeyId,AttributeValue=AKIAIOSFODNN7EXAMPLE
+```
+
+That covers the last 90 days of management events. Reading objects from a bucket only shows up if you turned on data events beforehand. Know this before you tell anyone "no data was accessed".
+
+**3. Look for ways back in.** New users, new access keys, new roles or changed trust policies, new functions, and servers in regions you never use.
+
+**4. Deal with temporary credentials too.** If the key was used to assume a role, those sessions keep working after you turn the key off. Revoke the role's active sessions, which adds a policy denying anything issued before now.
+
+**5. Replace and prevent.** Give the workload a role instead of a key. Turn on secret scanning with push protection. Remove the key from git history if you like, but treat it as burned forever.
+
+## Reading a policy like an attacker
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:ListBucket"],
+      "Resource": ["arn:aws:s3:::quillmere-reports", "arn:aws:s3:::quillmere-reports/*"]
+    },
+    {
+      "Effect": "Allow",
+      "Action": ["iam:PassRole", "lambda:CreateFunction", "lambda:InvokeFunction"],
+      "Resource": "*"
+    }
+  ]
+}
+```
+
+The first half is good: two actions, one bucket. The second half looks like "can deploy functions". Read it again. Whoever holds it can create a function, hand it **any role that Lambda is allowed to use**, including an admin one, and run it. That's a path to admin with no `iam:*` in sight.
+
+**Fix:** limit `iam:PassRole` to the one role that's needed, and add a condition on `iam:PassedToService`.
+
+Remember how AWS decides: everything is denied by default, an allow opens it, and an explicit deny always wins.
+
+## Guardrails as code
+
+```hcl
+resource "aws_s3_account_public_access_block" "this" {
+  block_public_acls       = true
+  block_public_policy     = true
+  ignore_public_acls      = true
+  restrict_public_buckets = true
+}
+
+resource "aws_ebs_encryption_by_default" "this" {
+  enabled = true
+}
+```
+
+With several accounts, add organisation wide rules (service control policies) such as "nobody can turn off CloudTrail" and "only these regions". They bind even an account's admins, though not the management account, so keep that one nearly empty.
+
+## What to alert on first
+
+1. Any use of the root user
+2. CloudTrail stopped or changed
+3. A new access key or a new admin
+4. A bucket or snapshot made public
+5. Login without MFA
+6. Activity in a region you don't use
+7. Spending that jumps
+
+## Containers, a quick example
+
+```dockerfile
+FROM python:3.13-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY app.py .
+USER 10001
+CMD ["python", "app.py"]
+```
+
+A small base image, only the files you need, not root. Add a `.dockerignore` so `.env` and `.git` never end up inside. For stricter setups, pin the base image to a digest.
+
 ## Do this
 
 1. [Lab 6: Policy auditor](../labs/06-policy-auditor/README.md)
