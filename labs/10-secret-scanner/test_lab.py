@@ -30,6 +30,12 @@ class SecretScanner(unittest.TestCase):
                      f'api_key = "{FAKE_TOKEN}"  # scan:ignore test value'):
             self.assertEqual(lab.scan(line), [], line)
 
+    def test_ignore_works_for_every_rule(self):
+        self.assertEqual(lab.scan(f"id = {FAKE_AWS}  # scan:ignore docs example"), [])
+
+    def test_short_values_are_left_alone(self):
+        self.assertEqual(lab.scan('pin_token = "q7RzP2mXv9LkT4w"'), [])
+
 
 if __name__ == "__main__":
     unittest.main()

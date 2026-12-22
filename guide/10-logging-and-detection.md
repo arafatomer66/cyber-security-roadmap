@@ -55,6 +55,35 @@ falsepositives:
 level: high
 ```
 
+### The same rule in three languages
+
+Adverts for SOC jobs ask for **SPL** (Splunk) or **KQL** (Microsoft Sentinel and Defender). It's one idea with different spelling. The Sigma rule above, converted with the `sigma` tool:
+
+Splunk (SPL). Add your own index and source in front:
+
+```text
+(ParentImage IN ("*\\winword.exe", "*\\excel.exe")) Image="*\\powershell.exe"
+```
+
+Microsoft Defender (KQL):
+
+```text
+DeviceProcessEvents
+| where (InitiatingProcessFolderPath endswith "\\winword.exe"
+      or InitiatingProcessFolderPath endswith "\\excel.exe")
+  and FolderPath endswith "\\powershell.exe"
+```
+
+And counting, which is what you'll do all day. "Which addresses failed to log in most, in the last hour?"
+
+| Language | Query |
+|---|---|
+| SQL | `SELECT ip, COUNT(*) AS n FROM logins WHERE ok = 0 GROUP BY ip ORDER BY n DESC` |
+| SPL | `EventCode=4625 earliest=-1h`, then pipe to `stats count by IpAddress`, then pipe to `sort - count` |
+| KQL | `SecurityEvent`, then `where TimeGenerated > ago(1h) and EventID == 4625`, then `summarize n = count() by IpAddress`, then `order by n desc` |
+
+Filter, group, count, sort. If you did the SQL exercise in module 03, you can already read all three. Field names depend on how your logs are set up. [sigconverter.io](https://sigconverter.io/) shows conversions in your browser.
+
 ## Triage, the same way every time
 
 1. What does the alert claim happened?
@@ -65,9 +94,44 @@ level: high
 
 Alert fatigue is a real security problem. A rule that's wrong 99 times out of 100 trains people to ignore it. Tune it or delete it.
 
+### What a good ticket looks like
+
+> **Summary:** Office document started PowerShell on LAPTOP-07 (Karim, finance). Confirmed malicious. Machine isolated 10:42 UTC.
+> 
+> **What I saw:** at 10:31 `winword.exe` started `powershell.exe` with a hidden window and an encoded command. Decoded, it downloads a file from 203.0.113.90.
+> 
+> **What I checked:** no other machine contacted that address in 30 days. Karim opened an "invoice" from an unknown sender at 10:30. No new accounts or scheduled tasks.
+> 
+> **What I did:** isolated the laptop, blocked the address, asked mail admins to pull the message. Two other people received it and neither opened it.
+> 
+> **Still open:** the downloaded file isn't analysed yet. **Handover to the evening shift:** check for sign ins to Karim's account from new places.
+
+The next person can carry on without calling you. That's the test.
+
 ## Build a home SIEM
 
-Use Wazuh, the Elastic stack or Splunk Free. Give the VM 8 GB of memory if you can. Send logs from one Linux and one Windows VM, with Sysmon on Windows. Then trigger behaviours with Atomic Red Team **inside your isolated lab** and see what you catch.
+I'd use **Wazuh**: free, does alerts, and there's plenty of help online. Elastic is a good second choice. The free Splunk licence is fine for learning SPL but has no alerting.
+
+1. Make an Ubuntu VM with 4 processors, 8 GB of memory and 50 GB of disk. Less memory? Use a hosted lab instead
+2. Install Wazuh with the single command in the official [quickstart](https://documentation.wazuh.com/current/quickstart.html). Save the admin password it prints
+3. Open the dashboard in your browser and use **Deploy new agent**. It writes the install command for your other VM
+4. Check that the agent shows as active, then fail an SSH login five times on it. Within a minute you should see authentication failures
+5. On Windows, install Sysmon first, then tell the agent to read its log
+6. Take a snapshot. You'll break something
+
+Then trigger behaviours with Atomic Red Team **inside your isolated lab** and see what you catch. For each one, write: did it log, did it alert, would I have noticed?
+
+## Study this
+
+The page above is the map. This is where the learning happens.
+
+| Resource | Which part | Hours |
+|---|---|---|
+| [Wazuh quickstart](https://documentation.wazuh.com/current/quickstart.html) | Install, first agent, first alert | 8 |
+| [KQL tutorial](https://learn.microsoft.com/en-us/kusto/query/tutorials/learn-common-operators) from Microsoft | Common operators, then aggregation | 5 |
+| [KC7](https://kc7cyber.com/), free investigation games | Two beginner cases. They teach KQL as you go | 8 |
+| [Sigma rules](https://github.com/SigmaHQ/sigma) | Read ten process creation rules | 3 |
+| The exercises below |  | 18 |
 
 ## Do this
 

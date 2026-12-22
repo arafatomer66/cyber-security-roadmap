@@ -65,10 +65,10 @@ aws iam update-access-key --user-name deploy-bot \
   --access-key-id AKIAIOSFODNN7EXAMPLE --status Inactive
 ```
 
-**2. See what it did.** Repeat for every region you use:
+**2. See what it did.** Repeat for **every enabled region**, not only the ones you use, because attackers like the quiet ones. Always include `us-east-1`: that's where IAM events such as new users show up.
 
 ```bash
-aws cloudtrail lookup-events --region ap-south-1 \
+aws cloudtrail lookup-events --region us-east-1 \
   --lookup-attributes AttributeKey=AccessKeyId,AttributeValue=AKIAIOSFODNN7EXAMPLE
 ```
 
@@ -76,7 +76,7 @@ That covers the last 90 days of management events. Reading objects from a bucket
 
 **3. Look for ways back in.** New users, new access keys, new roles or changed trust policies, new functions, and servers in regions you never use.
 
-**4. Deal with temporary credentials too.** If the key was used to assume a role, those sessions keep working after you turn the key off. Revoke the role's active sessions, which adds a policy denying anything issued before now.
+**4. Deal with temporary credentials too.** If the key was used to assume a role, those sessions keep working after you turn the key off. Look for `AssumeRole` events, note the temporary key IDs they handed out (they start with `ASIA`), and search for those as well. Revoke the role's active sessions, which adds a policy denying anything issued before now.
 
 **5. Replace and prevent.** Give the workload a role instead of a key. Turn on secret scanning with push protection. Remove the key from git history if you like, but treat it as burned forever.
 

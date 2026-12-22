@@ -1,0 +1,51 @@
+<section class="hero">
+  <div class="pitch">
+    <h1>Get ready for your first security job</h1>
+    <p>What to learn, in what order, and what to build to prove it. Free, and it runs on a laptop.</p>
+    <p class="cta"><a class="btn primary" href="{{setup}}">Start here</a><a class="btn" href="{{skills}}">Check my level</a></p>
+    <p class="resume" hidden></p>
+  </div>
+  <div class="route">
+    <h2 id="routehead">Where are you starting from?</h2>
+    <div class="tabs" role="tablist" aria-labelledby="routehead">{{tabs}}</div>
+    {{panels}}
+  </div>
+</section>
+
+<section class="block" id="course">
+  <h2>The course</h2>
+  <p class="lead">{{modules}} modules. Each one ends with things to do and a check that you're ready to move on.</p>
+  {{phases}}
+</section>
+
+<section class="block tint">
+  <h2>Six directions, pick one</h2>
+  <p class="lead">Being good at one thing gets more interviews than being decent at everything.</p>
+  <ul class="tracks">{{tracks}}</ul>
+</section>
+
+<section class="block split">
+  <div>
+    <h2>See what good work looks like</h2>
+    <p class="lead">Reports are the real product of most security jobs. These are finished ones for a made up bookshop, with notes on why they're written that way.</p>
+    <ul class="examples">{{examples}}</ul>
+  </div>
+  <figure class="excerpt">
+    <h3>1. Any customer can read other customers' invoices</h3>
+    <p class="sev"><b>High</b> Fixed the next day, retest passed</p>
+    <p>The invoice endpoint checks that you're logged in, but not that the invoice is yours. Invoice numbers go up by one, so they're easy to guess.</p>
+    <p><strong>Impact.</strong> Anyone with a free account could collect the names, addresses and phone numbers of all customers.</p>
+    <figcaption>From the <a href="{{pentest}}">example pentest report</a></figcaption>
+  </figure>
+</section>
+
+<section class="block" id="labs">
+  <h2>{{nlabs}} labs you can run tonight</h2>
+  <p class="lead">Plain Python, nothing to install, and {{tests}} tests that tell you when you've got it.</p>
+  <ol class="labs">{{labs}}</ol>
+</section>
+
+<section class="block legal">
+  <h2>Permission is everything</h2>
+  <p>The same command can be a normal day at work or a crime. Before you touch any hacking tool, take five minutes for <a href="{{legal}}">legal and ethics</a>.</p>
+</section>

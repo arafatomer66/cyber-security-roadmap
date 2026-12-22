@@ -36,6 +36,20 @@ class PhishingTriage(unittest.TestCase):
         self.assertEqual(lab.shown_host("https://Shop.example/a?b=1"), "shop.example")
         self.assertIsNone(lab.shown_host("click here"))
 
+    def html_mail(self, body, charset="utf-8"):
+        head = f"From: a@x.example\r\nContent-Type: text/html; charset={charset}\r\n\r\n"
+        return lab.triage((head + body).encode())["misleading_links"]
+
+    def test_broken_mail_does_not_crash(self):
+        self.assertEqual(self.html_mail('<a href="http://[evil">bank.example</a>'),
+                         [("bank.example", "unreadable")])
+        self.assertEqual(self.html_mail('<a href="http://evil.example">bank.example</a>', "nonsense"),
+                         [("bank.example", "evil.example")])
+
+    def test_unclosed_link_is_still_found(self):
+        self.assertEqual(self.html_mail('<a href="http://evil.example">bank.example'),
+                         [("bank.example", "evil.example")])
+
 
 if __name__ == "__main__":
     unittest.main()

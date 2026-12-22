@@ -4,6 +4,9 @@ ESCALATION_ACTIONS = {
     "iam:attachuserpolicy",
     "iam:putuserpolicy",
     "iam:createaccesskey",
+    "iam:attachrolepolicy",
+    "iam:putrolepolicy",
+    "iam:updateassumerolepolicy",
 }
 
 

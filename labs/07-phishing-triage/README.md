@@ -14,6 +14,8 @@ Fill in `starter.py`. `triage(raw)` gets the raw email as bytes and returns a di
 | `misleading_links` | List of `(shown_host, real_host)` where a link shows one host and goes to another |
 | `attachments` | List of `(filename, sha256)` |
 
+Attackers send broken mail on purpose, so it must not crash. If a link's address can't be read, use `"unreadable"` as the real host.
+
 Then run it on `suspicious.eml` and `normal.eml` and write a two line verdict for each.
 
 ## Think about

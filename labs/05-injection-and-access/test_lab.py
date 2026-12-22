@@ -25,6 +25,13 @@ class Shop(unittest.TestCase):
             self.assertIsNone(lab.login(self.db, attack, "wrong"))
         self.assertIsNone(lab.login(self.db, "admin", "' OR '1'='1"))
 
+    def test_2_real_names_with_quotes_still_work(self):
+        self.assertEqual(lab.login(self.db, "o'brien", "it's-raining"), "o'brien")
+
+    def test_2_order_id_is_data_too(self):
+        for attack in ("100 OR 1=1", "101 OR 1=1", "100 --", "0 UNION SELECT password FROM users"):
+            self.assertIsNone(lab.get_order(self.db, 2, attack), attack)
+
     def test_2_orders_fixed(self):
         self.assertEqual(lab.get_order(self.db, 2, 101), "notebook")
         self.assertIsNone(lab.get_order(self.db, 2, 100))

@@ -67,6 +67,18 @@ Stolen or reused passwords, phishing, unpatched systems facing the internet, mis
 - **CIS Controls v8.1:** a prioritised to do list. Good for small companies
 - **ISO/IEC 27001:** a certifiable management system. More in [module 18](18-grc.md)
 
+## Study this
+
+The page above is the map. This is where the learning happens.
+
+| Resource | Which part | Hours |
+|---|---|---|
+| [OWASP Threat Modeling Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html) | All of it | 2 |
+| [NIST CSF](https://www.nist.gov/cyberframework) | The quick start guides | 3 |
+| [MITRE ATT&CK](https://attack.mitre.org/) | The getting started page, then read five techniques | 4 |
+| Three public incident reports, for example from [The DFIR Report](https://thedfirreport.com/) | Mark the first control that would have stopped each one | 5 |
+| The exercises below |  | 7 |
+
 ## Do this
 
 1. Threat model a food delivery app: diagram, trust boundaries, ten threats, top three fixes. One page. Then compare with the [worked example](../examples/01-threat-model.md).

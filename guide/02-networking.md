@@ -42,6 +42,25 @@ Be able to tell this story in five minutes. Then tell it again as an attacker: w
 
 If 445, 3389 or a database port is open to the whole internet, that's usually a finding.
 
+### Walkthrough: splitting a network
+
+Split `192.168.10.0/24` into four equal parts.
+
+1. A `/24` has 256 addresses. Four parts means 256 / 4 = **64 each**
+2. 64 addresses is `/26`, because each step from `/24` halves the size: `/25` is 128, `/26` is 64
+3. Count up in 64s:
+
+| Network | Usable addresses | Broadcast |
+|---|---|---|
+| `192.168.10.0/26` | .1 to .62 | .63 |
+| `192.168.10.64/26` | .65 to .126 | .127 |
+| `192.168.10.128/26` | .129 to .190 | .191 |
+| `192.168.10.192/26` | .193 to .254 | .255 |
+
+Check yourself with Python: `python3 -c "import ipaddress; print(list(ipaddress.ip_network('192.168.10.0/24').subnets(new_prefix=26)))"`
+
+Is `192.168.10.130` on the same network as `192.168.10.100`? No. One is in the third part and one in the second, so they need a router to talk, and a firewall can sit in between. That's why security people care.
+
 ## Tools
 
 ```bash
@@ -52,6 +71,17 @@ nmap -sV 192.168.56.10          # services on YOUR lab machine only
 ```
 
 Wireshark filters worth remembering: `dns`, `http.request`, `tls.handshake.type == 1`, `tcp.flags.syn == 1 && tcp.flags.ack == 0`.
+
+## Study this
+
+The page above is the map. This is where the learning happens.
+
+| Resource | Which part | Hours |
+|---|---|---|
+| [Professor Messer's Network+ course](https://www.professormesser.com/network-plus/n10-009/n10-009-video/n10-009-training-course/), free videos | Sections 1 and 2, then the security section | 20 |
+| [Subnetting Mastery](https://www.practicalnetworking.net/stand-alone/subnetting-mastery/) | All of it, then 20 practice problems | 6 |
+| [Wireshark docs](https://www.wireshark.org/docs/) | Capturing, and display filters | 4 |
+| Your own captures | The exercises below | 10 |
 
 ## Do this
 

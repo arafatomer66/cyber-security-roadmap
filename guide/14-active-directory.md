@@ -1,6 +1,6 @@
 # 14. Active Directory
 
-> **Track:** red and blue · **Time:** 40 hours · **Before this:** modules 01, 06 and 10 · **You'll be able to:** explain the common AD attack paths and shut them down
+> **Track:** red and blue · **Time:** 40 hours, or 20 for blue team (up to and including the Kerberoasting walkthrough) · **Before this:** modules 01, 06 and 10 · **You'll be able to:** explain the common AD attack paths and shut them down
 
 AD decides who can do what in most medium and large companies. Whoever controls it controls the company, so both sides care.
 
@@ -37,6 +37,8 @@ One misconfiguration rarely wins. A chain does: a help desk user can reset a pas
 Domain admins only log in to domain controllers. Server admins only to servers. Nobody privileged ever logs in to a normal workstation. It's inconvenient and it kills most attack paths.
 
 ## Build the lab
+
+No Windows Server handy, or on an Apple silicon Mac? See [Setup](../SETUP.md) first. Once you're comfortable, [GOAD](https://github.com/Orange-Cyberdefense/GOAD) is a ready made vulnerable AD lab for a strong machine.
 
 Two VMs on a network with no internet route: a Windows Server evaluation copy as the domain controller and a Windows client. Snapshot both before you start.
 

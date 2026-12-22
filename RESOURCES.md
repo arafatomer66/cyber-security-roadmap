@@ -19,8 +19,11 @@ A short list on purpose. Finish one thing before opening the next.
 | Crypto | [Cryptopals](https://cryptopals.com/) |
 | Web | [OWASP Top 10](https://owasp.org/www-project-top-ten/), [Juice Shop](https://github.com/juice-shop/juice-shop) |
 | Low level | [pwn.college](https://pwn.college/) (free, from Arizona State University) |
+| SQL and Git | [SQLBolt](https://sqlbolt.com/), [Pro Git](https://git-scm.com/book/en/v2) |
+| Windows | [PowerShell 101](https://learn.microsoft.com/en-us/powershell/scripting/learn/ps101/00-introduction) |
+| Login and OAuth | [OAuth 2.0 Simplified](https://www.oauth.com/) |
 | Hacking practice | [Hack The Box](https://www.hackthebox.com/) |
-| Blue team | [CyberDefenders](https://cyberdefenders.org/), [Sigma rules](https://github.com/SigmaHQ/sigma), [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team) |
+| Blue team | [KC7](https://kc7cyber.com/), [Wazuh](https://documentation.wazuh.com/current/quickstart.html), [CyberDefenders](https://cyberdefenders.org/), [Sigma rules](https://github.com/SigmaHQ/sigma), [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team) |
 | Incident response | [NIST SP 800-61 Rev. 3](https://csrc.nist.gov/pubs/sp/800/61/r3/final) |
 | Cloud | [flaws.cloud](http://flaws.cloud/) |
 | Vulnerabilities | [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog), [EPSS](https://www.first.org/epss/) |

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>15. AppSec and DevSecOps | Cyber Security Roadmap</title>
+<meta name="description" content="Track: AppSec · Time: 50 hours · Before this: module 07 and comfort with one programming language · You&#x27;ll be able to: make the secure way the easy way...">
+<link rel="canonical" href="https://arafatomer66.github.io/cyber-security-roadmap/guide/15-appsec-and-devsecops.html">
+<meta property="og:title" content="15. AppSec and DevSecOps | Cyber Security Roadmap">
+<meta property="og:description" content="Track: AppSec · Time: 50 hours · Before this: module 07 and comfort with one programming language · You&#x27;ll be able to: make the secure way the easy way...">
+<meta property="og:url" content="https://arafatomer66.github.io/cyber-security-roadmap/guide/15-appsec-and-devsecops.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://arafatomer66.github.io/cyber-security-roadmap/assets/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/geist.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.dataset.theme=(function(){try{return localStorage.getItem("theme")}catch(e){}})()||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
+<link rel="stylesheet" href="../assets/style.css?v=6f794e18">
+<script src="../assets/app.js?v=6f794e18" defer></script>
+</head>
+<body class="is-doc" data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <button class="iconbtn menu" aria-label="Menu" aria-expanded="false" aria-controls="side"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></svg><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button>
+  <a class="brand" href="../"><img src="../assets/favicon.svg" alt="" width="26" height="26">Cyber Security Roadmap</a>
+  <nav class="topnav" aria-label="Main">
+    <a href="../ROADMAP.html">Plan</a><a href="../#course">Course</a><a href="../labs/">Labs</a><a href="../examples/">Examples</a>
+  </nav>
+  <button class="searchbtn" aria-haspopup="dialog"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg><span>Search</span><kbd>/</kbd></button>
+  <button class="iconbtn theme" aria-label="Switch between light and dark"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></svg><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></svg></button>
+  <a class="iconbtn gh" href="https://github.com/arafatomer66/cyber-security-roadmap" aria-label="GitHub repository"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></svg></a>
+</header>
+<div class="frame">
+  <aside class="side" id="side" aria-label="All pages">
+    <div class="progress" hidden><p><b></b> done</p><i><span></span></i></div>
+    <nav aria-label="All pages"><details open><summary>Start here</summary><ul><li><a href="../SETUP.html" data-page="SETUP.md">Set up your lab<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="../ROADMAP.html" data-page="ROADMAP.md">The week by week plan<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="../SKILLS-MATRIX.html" data-page="SKILLS-MATRIX.md">Skills matrix<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="../LEGAL-AND-ETHICS.html" data-page="LEGAL-AND-ETHICS.md">Legal and ethics<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li></ul></details><details><summary>Foundations</summary><ul><li><a href="00-the-field.html" data-page="guide/00-the-field.md">00. The field and its jobs<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="01-operating-systems.html" data-page="guide/01-operating-systems.md">01. Operating systems<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="02-networking.html" data-page="guide/02-networking.md">02. Networking<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="03-scripting-and-sql.html" data-page="guide/03-scripting-and-sql.md">03. Scripting and SQL<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li></ul></details><details><summary>Security core</summary><ul><li><a href="04-security-fundamentals.html" data-page="guide/04-security-fundamentals.md">04. Security fundamentals<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="05-cryptography.html" data-page="guide/05-cryptography.md">05. Cryptography<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="06-identity-and-access.html" data-page="guide/06-identity-and-access.md">06. Identity and access<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li></ul></details><details><summary>Hands on security</summary><ul><li><a href="07-web-and-api-security.html" data-page="guide/07-web-and-api-security.md">07. Web and API security<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="08-vulnerability-management.html" data-page="guide/08-vulnerability-management.md">08. Vulnerability management<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="09-hardening-and-defence.html" data-page="guide/09-hardening-and-defence.md">09. Hardening and defence<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="10-logging-and-detection.html" data-page="guide/10-logging-and-detection.md">10. Logging and detection<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li></ul></details><details open><summary>Pick one track</summary><ul><li><a href="11-incident-response.html" data-page="guide/11-incident-response.md">11. Incident response and forensics<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="12-malware-analysis.html" data-page="guide/12-malware-analysis.md">12. Malware analysis<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="13-penetration-testing.html" data-page="guide/13-penetration-testing.md">13. Penetration testing<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="14-active-directory.html" data-page="guide/14-active-directory.md">14. Active Directory<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="15-appsec-and-devsecops.html" data-page="guide/15-appsec-and-devsecops.md" aria-current=page>15. AppSec and DevSecOps<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="16-cloud-security.html" data-page="guide/16-cloud-security.md">16. Cloud security<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="17-ai-security.html" data-page="guide/17-ai-security.md">17. AI and LLM security<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="18-grc.html" data-page="guide/18-grc.md">18. Governance, risk and compliance<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li></ul></details><details><summary>Career</summary><ul><li><a href="19-getting-the-job.html" data-page="guide/19-getting-the-job.md">19. Getting the job<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="20-going-senior.html" data-page="guide/20-going-senior.md">20. Going senior<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li></ul></details><details><summary>Labs</summary><ul><li><a href="../labs/" data-page="labs/README.md">All labs<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="../labs/01-log-detective/" data-page="labs/01-log-detective/README.md">1. Log detective<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="../labs/02-port-scanner/" data-page="labs/02-port-scanner/README.md">2. Port scanner<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="../labs/03-password-storage/" data-page="labs/03-password-storage/README.md">3. Password storage<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="../labs/04-token-checker/" data-page="labs/04-token-checker/README.md">4. Token checker<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="../labs/05-injection-and-access/" data-page="labs/05-injection-and-access/README.md">5. Injection and access control<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="../labs/06-policy-auditor/" data-page="labs/06-policy-auditor/README.md">6. Policy auditor<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="../labs/07-phishing-triage/" data-page="labs/07-phishing-triage/README.md">7. Phishing triage<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="../labs/08-incident-timeline/" data-page="labs/08-incident-timeline/README.md">8. Incident timeline<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="../labs/09-safe-agent/" data-page="labs/09-safe-agent/README.md">9. Safe agent<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="../labs/10-secret-scanner/" data-page="labs/10-secret-scanner/README.md">10. Secret scanner<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="../labs/11-kerberoast-hunt/" data-page="labs/11-kerberoast-hunt/README.md">11. Kerberoast hunt<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="../labs/12-fix-first/" data-page="labs/12-fix-first/README.md">12. Fix first<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li></ul></details><details><summary>Worked examples</summary><ul><li><a href="../examples/" data-page="examples/README.md">All examples<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="../examples/01-threat-model.html" data-page="examples/01-threat-model.md">1. Threat model for the refund feature<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="../examples/02-pentest-report.html" data-page="examples/02-pentest-report.md">2. Pentest report<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="../examples/03-incident-report.html" data-page="examples/03-incident-report.md">3. Incident report<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="../examples/04-risk-assessment.html" data-page="examples/04-risk-assessment.md">4. Risk assessment<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="../examples/05-detection-write-up.html" data-page="examples/05-detection-write-up.md">5. Portfolio write up<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="../examples/06-attack-fix-detect.html" data-page="examples/06-attack-fix-detect.md">6. Attack, fix, detect<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li></ul></details><details><summary>Reference</summary><ul><li><a href="../PROJECTS.html" data-page="PROJECTS.md">Portfolio projects<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="../CERTIFICATIONS.html" data-page="CERTIFICATIONS.md">Certifications<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="../INTERVIEW.html" data-page="INTERVIEW.md">Interview questions<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="../RESOURCES.html" data-page="RESOURCES.md">Resources<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="../GLOSSARY.html" data-page="GLOSSARY.md">Glossary<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li></ul></details></nav>
+  </aside>
+  <main id="main"><article class="doc"><p class="crumb">Pick one track</p><h1>15. AppSec and DevSecOps</h1><div class="prose"><dl class="meta"><div><dt>Track</dt><dd>AppSec</dd></div><div><dt>Time</dt><dd>50 hours</dd></div><div><dt>Before this</dt><dd>Module 07 and comfort with one programming language</dd></div><div><dt>You'll be able to</dt><dd>Make the secure way the easy way for a development team</dd></div></dl>
+<p>There may be one of you for a hundred developers. You can't review everything, so your real product is guardrails, good defaults and trust.</p>
+<h2 id="security-at-each-step">Security at each step</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What to add</th>
+<th>Example tools</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Design</td>
+<td>A short threat model for risky features</td>
+<td>A whiteboard</td>
+</tr>
+<tr>
+<td>Code</td>
+<td>Secure libraries, review checklist</td>
+<td>Framework defaults</td>
+</tr>
+<tr>
+<td>Commit</td>
+<td>Secret scanning</td>
+<td>Gitleaks</td>
+</tr>
+<tr>
+<td>Build</td>
+<td>SAST and dependency checks</td>
+<td>Semgrep, CodeQL, Trivy</td>
+</tr>
+<tr>
+<td>Test</td>
+<td>DAST, authorisation tests</td>
+<td>ZAP, your own tests</td>
+</tr>
+<tr>
+<td>Deploy</td>
+<td>Infrastructure and image checks, signing</td>
+<td>Checkov, Cosign</td>
+</tr>
+<tr>
+<td>Run</td>
+<td>Logs, alerts, a way to report bugs</td>
+<td><code>security.txt</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Start with secret scanning and dependency updates. They have the best return for the least annoyance.</p>
+<h2 id="rolling-out-a-scanner-without-being-hated">Rolling out a scanner without being hated</h2>
+<ol>
+<li>Run it quietly and look at the results yourself</li>
+<li>Turn off the noisy rules</li>
+<li>Show developers only <strong>new</strong> issues in the code they changed</li>
+<li>Block the build only for high confidence, serious issues</li>
+<li>Work through the old backlog separately</li>
+</ol>
+<p>Turning on every rule and blocking every build on day one is how security teams lose their welcome.</p>
+<h2 id="supply-chain">Supply chain</h2>
+<ul>
+<li>Commit lock files and pin versions, including CI actions, ideally to a commit hash</li>
+<li>Give build jobs short lived credentials with minimal rights</li>
+<li>Keep an SBOM, a list of what's in your software, so you can answer "are we affected?" in minutes</li>
+<li>Protect the main branch and the pipeline config like production, because they are production</li>
+</ul>
+<h2 id="reviewing-code">Reviewing code</h2>
+<p>Follow untrusted input from where it enters to where it's used. Read these first: login, permission checks, file handling, raw queries, shell calls, deserialisation, payments. For every endpoint ask: "who is allowed to call this, and where is that checked?"</p>
+<p>If you find one bug, look for its siblings. Then ask how to make the whole class impossible.</p>
+<h2 id="ai-written-code">AI written code</h2>
+<p>Treat it like code from a fast, confident new joiner. Same review, same tests, same scanners. Watch especially for missing authorisation checks, invented packages and outdated patterns.</p>
+<h2 id="worked-example-reviewing-a-pull-request">Worked example: reviewing a pull request</h2>
+<p>A developer adds an invoice download. Find the problems before you read on. There are five.</p>
+<div class="code"><pre><span></span><code><span class="nd">@app</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;/invoices/&lt;id&gt;/download&quot;</span><span class="p">)</span>
+<span class="nd">@login_required</span>
+<span class="k">def</span> <span class="nf">download_invoice</span><span class="p">(</span><span class="nb">id</span><span class="p">):</span>
+    <span class="n">row</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;SELECT path, total FROM invoices WHERE id = </span><span class="si">{</span><span class="nb">id</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">fetchone</span><span class="p">()</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="s2">&quot;invoice.pdf&quot;</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">send_file</span><span class="p">(</span><span class="s2">&quot;/data/invoices/&quot;</span> <span class="o">+</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;path&quot;</span><span class="p">],</span> <span class="n">download_name</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">),</span> <span class="mi">500</span>
+</code></pre></div>
+
+<ol>
+<li><strong>SQL injection.</strong> <code>id</code> goes straight into the query</li>
+<li><strong>No ownership check.</strong> Any logged in customer can download any invoice</li>
+<li><strong>Missing row not handled.</strong> <code>row</code> can be <code>None</code>, which ends up in the next problem</li>
+<li><strong>Errors go to the user,</strong> with paths and internal details</li>
+<li><strong>The user picks the download name.</strong> With <code>?name=invoice.exe</code>, a link to your trusted site saves a file with a name the attacker chose</li>
+</ol>
+<p>Is there a path traversal too? Only if a user can control <code>path</code> in the database. That's a question for the developer, not a finding yet.</p>
+<p>A better version:</p>
+<div class="code"><pre><span></span><code><span class="nd">@app</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;/invoices/&lt;int:id&gt;/download&quot;</span><span class="p">)</span>
+<span class="nd">@login_required</span>
+<span class="k">def</span> <span class="nf">download_invoice</span><span class="p">(</span><span class="nb">id</span><span class="p">):</span>
+    <span class="n">row</span> <span class="o">=</span> <span class="n">db</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span>
+        <span class="s2">&quot;SELECT path FROM invoices WHERE id = ? AND customer_id = ?&quot;</span><span class="p">,</span>
+        <span class="p">(</span><span class="nb">id</span><span class="p">,</span> <span class="n">current_user</span><span class="o">.</span><span class="n">id</span><span class="p">),</span>
+    <span class="p">)</span><span class="o">.</span><span class="n">fetchone</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">row</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">abort</span><span class="p">(</span><span class="mi">404</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">send_from_directory</span><span class="p">(</span><span class="s2">&quot;/data/invoices&quot;</span><span class="p">,</span> <span class="n">row</span><span class="p">[</span><span class="s2">&quot;path&quot;</span><span class="p">],</span> <span class="n">download_name</span><span class="o">=</span><span class="s2">&quot;invoice.pdf&quot;</span><span class="p">)</span>
+</code></pre></div>
+
+<p>And a comment that helps instead of scolding:</p>
+<blockquote>
+<p>This lets any logged in customer download any invoice, because we don't check who owns it. Could you add <code>customer_id</code> to the lookup, like <code>get_order</code> does? A test where user A asks for user B's invoice would keep it that way. Happy to pair on it.</p>
+</blockquote>
+<h2 id="turn-that-bug-into-a-rule">Turn that bug into a rule</h2>
+<p>Now make sure nobody writes it again. A Semgrep rule for queries built from f-strings:</p>
+<div class="code"><pre><span></span><code><span class="nt">rules</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sql-from-fstring</span>
+<span class="w">    </span><span class="nt">languages</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">python</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">severity</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ERROR</span>
+<span class="w">    </span><span class="nt">message</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Query built from an f-string. Use parameters instead.</span>
+<span class="w">    </span><span class="nt">pattern</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">$DB.execute(f&quot;...&quot;, ...)</span>
+</code></pre></div>
+
+<div class="code"><pre><span></span><code>semgrep<span class="w"> </span>scan<span class="w"> </span>--config<span class="w"> </span>sql-rule.yml<span class="w"> </span>--metrics<span class="o">=</span>off<span class="w"> </span>.
+</code></pre></div>
+
+<p>It won't catch a query built on one line and run on the next, so it's a safety net, not proof. No simple rule can catch the missing ownership check. That's why you need tests and people.</p>
+<h2 id="the-test-that-matters-most">The test that matters most</h2>
+<div class="code"><pre><span></span><code><span class="k">def</span> <span class="nf">test_customer_cannot_download_someone_elses_invoice</span><span class="p">(</span><span class="n">client_a</span><span class="p">,</span> <span class="n">invoice_of_b</span><span class="p">):</span>
+    <span class="n">response</span> <span class="o">=</span> <span class="n">client_a</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;/invoices/</span><span class="si">{</span><span class="n">invoice_of_b</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">/download&quot;</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">response</span><span class="o">.</span><span class="n">status_code</span> <span class="o">==</span> <span class="mi">404</span>
+</code></pre></div>
+
+<p>Write one for every endpoint with an ID in it. It's cheap and it covers the number one web risk.</p>
+<h2 id="local-checks-before-every-push">Local checks before every push</h2>
+<p>You don't need a paid pipeline to start. Gitleaks, Semgrep and Trivy all run on your laptop:</p>
+<div class="code"><pre><span></span><code>gitleaks<span class="w"> </span>git<span class="w"> </span>.<span class="w">                 </span><span class="c1"># secrets, including history</span>
+semgrep<span class="w"> </span>scan<span class="w"> </span>--config<span class="w"> </span>sql-rule.yml<span class="w"> </span>--metrics<span class="o">=</span>off<span class="w"> </span>.
+trivy<span class="w"> </span>fs<span class="w"> </span>--scanners<span class="w"> </span>vuln<span class="w"> </span>.<span class="w">     </span><span class="c1"># known problems in dependencies</span>
+</code></pre></div>
+
+<h2 id="your-first-90-days-in-an-appsec-job">Your first 90 days in an AppSec job</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>When</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Month 1</td>
+<td>List the apps, who owns them, what data they hold. Meet every team. Fix nothing yet</td>
+</tr>
+<tr>
+<td>Month 2</td>
+<td>Secret scanning, dependency updates, and a way to ask security a question</td>
+</tr>
+<tr>
+<td>Month 3</td>
+<td>Threat model the riskiest app with its team. Pick one bug class to get rid of</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="do-this">Do this</h2>
+<ol class="todo">
+<li><a href="../labs/10-secret-scanner/">Lab 10: Secret scanner</a></li>
+<li>Take an open source or personal project and build a pipeline with secret scanning, SAST and dependency checks. Free tiers have limits, so check them, or run the tools locally</li>
+<li>Write one custom Semgrep rule for a bug you actually found</li>
+<li>Write authorisation tests that prove user A can't touch user B's data</li>
+</ol>
+<h2 id="youre-ready-when">You're ready when</h2>
+<ul>
+<li>You can review a pull request for security in 30 minutes and leave comments developers thank you for</li>
+</ul></div><footer class="end"><button class="btn done" data-done="guide/15-appsec-and-devsecops.md" aria-pressed="false"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg><span>Mark as done</span></button><a class="edit" href="https://github.com/arafatomer66/cyber-security-roadmap/edit/main/guide/15-appsec-and-devsecops.md">Suggest a fix</a></footer><nav class="pager" aria-label="Pages"><a class="prev" href="14-active-directory.html"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg><span><small>Previous</small>14. Active Directory</span></a><a class="next" href="16-cloud-security.html"><span><small>Next</small>16. Cloud security</span><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a></nav></article><nav class="toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#security-at-each-step">Security at each step</a></li><li><a href="#rolling-out-a-scanner-without-being-hated">Rolling out a scanner without being hated</a></li><li><a href="#supply-chain">Supply chain</a></li><li><a href="#reviewing-code">Reviewing code</a></li><li><a href="#ai-written-code">AI written code</a></li><li><a href="#worked-example-reviewing-a-pull-request">Worked example: reviewing a pull request</a></li><li><a href="#turn-that-bug-into-a-rule">Turn that bug into a rule</a></li><li><a href="#the-test-that-matters-most">The test that matters most</a></li><li><a href="#local-checks-before-every-push">Local checks before every push</a></li><li><a href="#your-first-90-days-in-an-appsec-job">Your first 90 days in an AppSec job</a></li><li><a href="#do-this">Do this</a></li><li><a href="#youre-ready-when">You're ready when</a></li></ul></nav></main>
+</div>
+<footer class="foot">
+  <p>Free to use, teach from and adapt under <a href="https://github.com/arafatomer66/cyber-security-roadmap/blob/main/LICENSE">CC BY 4.0</a>. Only test systems you own or have written permission to test.</p>
+  <p><a href="https://github.com/arafatomer66/cyber-security-roadmap">GitHub</a></p>
+</footer>
+<dialog class="search" aria-label="Search">
+  <form method="dialog"><label for="q">Search the course</label>
+    <div><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Try kerberoasting or MFA"><button class="iconbtn" aria-label="Close"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button></div></form>
+  <ul id="results" aria-live="polite"></ul>
+</dialog>
+<template id="copyicons"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"/></svg><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></template>
+</body>
+</html>

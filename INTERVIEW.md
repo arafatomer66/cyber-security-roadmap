@@ -14,7 +14,7 @@ Answer out loud before you read the hint. The hint is what a good answer touches
 ## Blue team
 
 7. **An alert says a user logged in from two countries in an hour. Go.** VPN? Check device, MFA, session activity, talk to the user, contain if needed
-8. **Someone clicked a phishing link. First steps?** Did they enter anything, who else got it, reset and end sessions, mailbox rules, pull the mail
+8. **Someone clicked a phishing link. First steps?** Did they enter anything? If so: block sign in, reset, remove unknown MFA devices, end sessions, check mailbox rules. Who else got it? Pull the mail
 9. **A rule fires 200 times a day and it's always wrong. What do you do?** Find the pattern, tune narrowly, test you still catch the bad case, document it
 10. **Isolate a machine or switch it off?** Isolate usually, memory is evidence. Mention when you'd still switch off, such as active encryption with no other way to stop it
 

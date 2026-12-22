@@ -4,7 +4,7 @@
 
 ## In three sentences
 
-On 3 March a phishing email led two staff members to a fake login page, and an attacker used their accounts for about an hour and a half. They downloaded two files, one with supplier bank details and one with customer contact data. Access is closed, the affected people have been told, and no money was lost.
+On 3 March a phishing email led two staff members to a fake login page, and an attacker used their accounts for an hour and 44 minutes. They downloaded two files, one with supplier bank details and one with customer contact data. Access is closed, the affected people have been told, and no money was lost.
 
 ## Timeline
 
@@ -28,6 +28,8 @@ On 3 March a phishing email led two staff members to a fake login page, and an a
 - **Time to detect:** 1 hour 24 minutes, from first attacker login to declaring
 - **Time to contain:** 20 minutes after that
 - **Attacker access:** 1 hour 44 minutes in total
+
+**One mistake in our response.** At 03:50 we ended Sadia's sessions but didn't change the password or remove the attacker's MFA device until 04:10. For 20 minutes they could have logged straight back in. We checked, and they didn't. That was luck.
 
 ## What we know, and what we don't
 
@@ -58,7 +60,8 @@ Sadia reported it without being afraid to. Searching for the attacker's address,
 | 2 | Ask for a passkey or a help desk check before adding an MFA device | Head of IT | 20 March | Done |
 | 3 | Alert on a new MFA device within 30 minutes of a login from a new location | Head of IT | 31 March | Open |
 | 4 | Delete old exports and set a 30 day limit on the shared folder | Operations | 20 March | Done |
-| 5 | Confirm every bank detail change by calling a known number | Finance | 6 March | Done |
+| 5 | Change the playbook: block sign in, reset, remove unknown MFA, **then** end sessions | Head of IT | 6 March | Done |
+| 6 | Confirm every bank detail change by calling a known number | Finance | 6 March | Done |
 
 ## Why it's written this way
 

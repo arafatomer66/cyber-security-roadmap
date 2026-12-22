@@ -2,14 +2,16 @@ import re
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta
 
+# The username is whatever the attacker typed, so it can contain " from 10.0.0.1 port 22".
+# Greedy .* plus the $ at the end means we read the LAST address, which sshd wrote.
 LOGIN = re.compile(
     r"^(?P<time>\S+) \S+ sshd\[\d+\]: (?P<result>Failed|Accepted) \S+ "
-    r"for (?:invalid user )?(?P<user>\S+) from (?P<ip>\S+) port \d+"
+    r"for (?:invalid user )?(?P<user>.*) from (?P<ip>\S+) port \d+(?: ssh2)?$"
 )
 
 
 def parse_line(line):
-    m = LOGIN.match(line)
+    m = LOGIN.match(line.rstrip())
     if not m:
         return None
     return {

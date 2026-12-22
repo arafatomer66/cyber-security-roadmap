@@ -9,7 +9,8 @@ def make_db():
     db = sqlite3.connect(":memory:")
     db.executescript("""
         CREATE TABLE users (id INTEGER, name TEXT, password TEXT);
-        INSERT INTO users VALUES (1, 'admin', 'x9!long-random'), (2, 'sadia', 'tea-and-rain');
+        INSERT INTO users VALUES (1, 'admin', 'x9!long-random'), (2, 'sadia', 'tea-and-rain'),
+            (3, 'o''brien', 'it''s-raining');
         CREATE TABLE orders (id INTEGER, user_id INTEGER, item TEXT);
         INSERT INTO orders VALUES (100, 1, 'server rack'), (101, 2, 'notebook');
     """)

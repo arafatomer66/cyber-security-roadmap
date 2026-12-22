@@ -2,6 +2,7 @@ import hashlib
 import importlib
 import os
 import unittest
+from unittest import mock
 
 lab = importlib.import_module(os.environ.get("LAB", "starter"))
 WORDS = ["123456", "password", "dragon", "letmein"]
@@ -22,6 +23,18 @@ class PasswordStorage(unittest.TestCase):
         stored = lab.hash_password("dragon")
         self.assertTrue(lab.verify_password("dragon", stored))
         self.assertFalse(lab.verify_password("Dragon", stored))
+
+    def test_really_uses_scrypt_with_a_salt(self):
+        salt_hex, digest_hex = lab.hash_password("dragon").split("$")
+        salt = bytes.fromhex(salt_hex)
+        self.assertEqual(len(salt), 16)
+        self.assertEqual(digest_hex, hashlib.scrypt(b"dragon", salt=salt, **lab.SCRYPT).hex())
+
+    def test_compares_in_constant_time(self):
+        stored = lab.hash_password("dragon")
+        with mock.patch("hmac.compare_digest", return_value=True) as compare:
+            lab.verify_password("dragon", stored)
+        self.assertTrue(compare.called, "use hmac.compare_digest")
 
 
 if __name__ == "__main__":

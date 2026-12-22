@@ -17,6 +17,8 @@ Details below were checked on the official pages in December 2026. Exams change,
 
 Networking weak? Network+ or CCNA **material** is excellent. You don't have to sit the exam.
 
+**When?** ISC2 CC fits after the security core. Security+ fits after the hands on phase, with another 60 to 100 hours of study. Track certificates come after your two projects, not instead of them.
+
 ## Details
 
 | Certification | Current exam | Good to know |

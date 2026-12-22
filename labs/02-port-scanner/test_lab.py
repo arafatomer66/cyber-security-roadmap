@@ -31,6 +31,13 @@ class PortScanner(unittest.TestCase):
         found = lab.scan("127.0.0.1", [self.closed_port, self.open_port])
         self.assertEqual(found, [self.open_port])
 
+    def test_scan_is_sorted(self):
+        with socket.socket() as other:
+            other.bind(("127.0.0.1", 0))
+            other.listen(5)
+            ports = sorted([other.getsockname()[1], self.open_port])
+            self.assertEqual(lab.scan("127.0.0.1", ports[::-1]), ports)
+
     def test_refuses_other_machines(self):
         with self.assertRaises(ValueError):
             lab.scan("192.0.2.1", [80])

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{canonical}}">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="{{url}}assets/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{root}}assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="{{root}}assets/geist.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.dataset.theme=(function(){try{return localStorage.getItem("theme")}catch(e){}})()||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
+<link rel="stylesheet" href="{{root}}assets/style.css?v={{v}}">
+<script src="{{root}}assets/app.js?v={{v}}" defer></script>
+</head>
+<body class="{{class}}" data-root="{{root}}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <button class="iconbtn menu" aria-label="Menu" aria-expanded="false" aria-controls="side">{{icon:list}}{{icon:x}}</button>
+  <a class="brand" href="{{root}}"><img src="{{root}}assets/favicon.svg" alt="" width="26" height="26">Cyber Security Roadmap</a>
+  <nav class="topnav" aria-label="Main">
+    <a href="{{roadmap}}">Plan</a><a href="{{root}}#course">Course</a><a href="{{labs}}">Labs</a><a href="{{examples}}">Examples</a>
+  </nav>
+  <button class="searchbtn" aria-haspopup="dialog">{{icon:magnifying-glass}}<span>Search</span><kbd>/</kbd></button>
+  <button class="iconbtn theme" aria-label="Switch between light and dark">{{icon:sun}}{{icon:moon}}</button>
+  <a class="iconbtn gh" href="{{repo}}" aria-label="GitHub repository">{{icon:github-logo}}</a>
+</header>
+<div class="frame">
+  <aside class="side" id="side" aria-label="All pages">
+    <div class="progress" hidden><p><b></b> done</p><i><span></span></i></div>
+    <nav aria-label="All pages">{{nav}}</nav>
+  </aside>
+  <main id="main">{{content}}</main>
+</div>
+<footer class="foot">
+  <p>Free to use, teach from and adapt under <a href="{{repo}}/blob/main/LICENSE">CC BY 4.0</a>. Only test systems you own or have written permission to test.</p>
+  <p><a href="{{repo}}">GitHub</a></p>
+</footer>
+<dialog class="search" aria-label="Search">
+  <form method="dialog"><label for="q">Search the course</label>
+    <div>{{icon:magnifying-glass}}<input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Try kerberoasting or MFA"><button class="iconbtn" aria-label="Close">{{icon:x}}</button></div></form>
+  <ul id="results" aria-live="polite"></ul>
+</dialog>
+<template id="copyicons">{{icon:copy}}{{icon:check}}</template>
+</body>
+</html>

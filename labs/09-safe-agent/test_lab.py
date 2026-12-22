@@ -22,6 +22,11 @@ class SafeAgent(unittest.TestCase):
             self.statuses("[[read_order: 101]] [[send_email: sadia@mail.example]]"),
             ["done", "done"])
 
+    def test_result_says_what_was_asked(self):
+        self.assertEqual(
+            lab.run_safe("sadia", "[[read_order: 101]] [[read_order: 102]]", no),
+            [("done", "read_order", "101"), ("blocked", "read_order", "102")])
+
     def test_other_peoples_orders(self):
         self.assertEqual(self.statuses("[[read_order: 102]] [[read_order: 999]]"),
                          ["blocked", "blocked"])

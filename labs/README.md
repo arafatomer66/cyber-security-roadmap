@@ -1,6 +1,6 @@
 # Labs
 
-Twelve small labs. Python 3.8 or newer, nothing to install, everything stays on your own machine.
+Twelve small labs. Python 3.8 or newer, nothing else to install (on a Mac, get Python from python.org or Homebrew, see [Setup](../SETUP.md)). Everything stays on your own machine.
 
 | # | Lab | Module | You practise |
 |---|---|---|---|
@@ -30,3 +30,5 @@ LAB=solution python3 test_lab.py   # tests the solution
 On Windows PowerShell: `$env:LAB="solution"; python test_lab.py`
 
 To check every solution at once: `python3 labs/run_tests.py` from the repo root.
+
+The tests get tested too. `python3 labs/check_tests.py` feeds them 28 wrong answers, such as storing plain passwords or removing quotes instead of using parameters, and makes sure every one is rejected.

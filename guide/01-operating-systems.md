@@ -27,6 +27,20 @@ grep "Failed password" /var/log/auth.log \
 
 **Permissions are the heart of it.** `-rwxr-x---` means the owner can do anything, the group can read and run, everyone else gets nothing. The setuid bit makes a program run as its owner, so a badly written setuid root program is a way to become root.
 
+### Walkthrough: what is this thing on port 8000?
+
+Start something, then investigate it as if you'd never seen it:
+
+```bash
+python3 -m http.server 8000 --bind 127.0.0.1 &
+sudo ss -tulpn | grep 8000       # which process owns the port?
+ps -o pid,ppid,user,lstart,cmd -p <pid>     # who started it, and when?
+sudo ls -l /proc/<pid>/cwd /proc/<pid>/exe  # from which folder, which program?
+kill <pid>
+```
+
+Put the number you got in place of `<pid>`. Port, process, parent, person, place. Those five questions work on any strange thing you'll ever find.
+
 ## Windows
 
 Most companies run on Windows, so don't skip it even if you love Linux.
@@ -47,11 +61,22 @@ Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4625} -MaxEvents 20 |
 
 Event 4688 only appears if process creation auditing is turned on. Missing logs are a finding too.
 
+## Study this
+
+The page above is the map. This is where the learning happens.
+
+| Resource | Which part | Hours |
+|---|---|---|
+| [The Linux Command Line](https://linuxcommand.org/tlcl.php), free book | Parts 1 and 2, then the chapters on processes and permissions again | 14 |
+| [OverTheWire Bandit](https://overthewire.org/wargames/bandit/) | Levels 0 to 20 | 14 |
+| [PowerShell 101](https://learn.microsoft.com/en-us/powershell/scripting/learn/ps101/00-introduction) from Microsoft | Chapters 1 to 6 | 8 |
+| Your own VM | The exercises below | 6 |
+
 ## Do this
 
 1. OverTheWire **Bandit**, levels 0 to 20. Write down the idea behind each level, not the password.
 2. On your Ubuntu VM: create two users, share a folder with one and not the other, and prove it works.
-3. Fail an SSH login on purpose five times, then find it in the logs.
+3. Fail an SSH login on purpose five times, then find it in the logs. You need `openssh-server` installed, see [Setup](../SETUP.md).
 4. On a Windows evaluation VM: create a user, then find event 4720.
 
 ## Common mistakes

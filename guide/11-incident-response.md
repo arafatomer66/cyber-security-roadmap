@@ -46,13 +46,15 @@ Blameless review within two weeks. What happened, why did it make sense at the t
 
 You'll meet this one more than any other. The order matters, because attackers leave themselves ways back in.
 
-1. **End all sessions first.** A new password alone may leave an existing session alive
+1. **Block sign in** for the account. If you can't, reset the password right away
 2. **Reset the password**
-3. **Check the MFA methods** and remove any the user doesn't recognise
-4. **Check mailbox rules, forwarding and delegates.** Hiding replies is a classic trick
-5. **Check apps the user gave consent to.** A malicious app can keep access through a password reset
+3. **Remove MFA methods** the user doesn't recognise
+4. **End all sessions,** so anything the attacker already has open stops working
+5. **Check mailbox rules, forwarding, delegates and apps** the user gave consent to. Hiding replies is a classic trick, and a malicious app can survive a password reset
 6. **Search for the attacker's address and device across every account**
-7. **Then** look at what was read, sent and downloaded
+7. **Let the user back in,** then look at what was read, sent and downloaded
+
+Why not end sessions first? Because someone who still has the password **and** their own MFA device just logs in again a minute later.
 
 Step 6 is the one people skip. In the [worked incident report](../examples/03-incident-report.md) it's the step that found the second victim.
 
@@ -95,8 +97,11 @@ Agree the levels before you need them. At three in the morning nobody wants a de
 Every update has the same four lines, at a time you promised:
 
 > **What we know:** two staff accounts were used by someone else this morning.
+>
 > **What we're doing:** both are locked, and we're checking what was opened.
+>
 > **What we need from you:** call before paying any changed bank details.
+>
 > **Next update:** 14:00.
 
 No guesses about who did it. That's almost never useful in the first day.

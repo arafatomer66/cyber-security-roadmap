@@ -15,11 +15,11 @@ Many serious web bugs are apps that check the first and forget the second.
 
 1. Password alone
 2. Password plus SMS code. Better, but SIM swaps and phishing beat it
-3. Password plus authenticator app code. Still phishable
-4. App push with number matching
+3. Password plus authenticator app code
+4. App push with number matching. Stops people approving by accident
 5. **Passkeys and hardware keys (FIDO2).** Bound to the real site, so a fake site gets nothing useful
 
-Any MFA beats none. For admins, aim for number 5.
+**Numbers 1 to 4 can all be phished.** A fake site can pass your password, your code and even the matching number to the real one while you watch. Only number 5 stops that, because the key checks the address itself. Any MFA still beats none. For admins, aim for number 5.
 
 ## Protocols you'll meet
 
@@ -30,6 +30,38 @@ Any MFA beats none. For admins, aim for number 5.
 | OAuth 2.0 | Letting an app act for you | It's authorisation, not login |
 | OpenID Connect | Login on top of OAuth | Adds the ID token |
 | SCIM | Creating and removing accounts automatically | Solves leavers keeping access |
+
+## The login flow, step by step
+
+This is the OAuth authorisation code flow with PKCE, which is what "Log in with Google" style buttons use. Learn to draw it.
+
+```mermaid
+sequenceDiagram
+    participant U as You
+    participant A as App
+    participant L as Login server
+    Note over A: Makes a random secret (the verifier)<br/>and its hash (the challenge)
+    U->>A: Click "Log in"
+    A->>L: Send you there with the challenge and a random state
+    U->>L: Password and MFA, only ever typed here
+    L->>A: Send you back with a short lived code and the state
+    Note over A: Is this the state I sent?
+    A->>L: Code plus the original verifier
+    Note over L: Does the hash of the verifier<br/>match the challenge?
+    L->>A: Access token, and an ID token if it's OpenID Connect
+```
+
+Each odd looking piece stops one attack:
+
+| Piece | Stops |
+|---|---|
+| Password typed only at the login server | The app never sees it, so it can't leak it |
+| Exact list of allowed redirect addresses | The code being sent to an attacker's site |
+| `state` | Someone tricking you into finishing **their** login |
+| **PKCE** (verifier and challenge) | A stolen code being useful. Without the verifier it's worthless |
+| Short lived code swapped for a token | Tokens sitting in browser history and logs |
+
+Say it out loud once: "The app proves it's the same one that started the login." That's PKCE.
 
 ## Tokens
 
@@ -50,6 +82,17 @@ A JWT is **signed, not encrypted**. Anyone holding one can read it. Before trust
 - Help desks that reset MFA for anyone who sounds stressed enough
 
 The fix is mostly process: a joiner, mover, leaver flow, regular access reviews, and just in time admin rights.
+
+## Study this
+
+The page above is the map. This is where the learning happens.
+
+| Resource | Which part | Hours |
+|---|---|---|
+| [OAuth 2.0 Simplified](https://www.oauth.com/), free online | The background, authorisation code and PKCE chapters | 6 |
+| PortSwigger, [authentication and OAuth labs](https://portswigger.net/web-security/learning-paths) | Apprentice level | 5 |
+| [IAM Architect roadmap](https://github.com/arafatomer66/iam-architect-roadmap) | Stage 2, the pages on MFA and passkeys | 3 |
+| Lab 4 and the exercises below |  | 8 |
 
 ## Do this
 

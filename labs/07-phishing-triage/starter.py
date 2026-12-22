@@ -15,6 +15,7 @@ class Links(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         if tag == "a":
+            self._finish()
             self._href, self._text = dict(attrs).get("href") or "", ""
 
     def handle_data(self, data):
@@ -22,7 +23,15 @@ class Links(HTMLParser):
             self._text += data
 
     def handle_endtag(self, tag):
-        if tag == "a" and self._href is not None:
+        if tag == "a":
+            self._finish()
+
+    def close(self):
+        super().close()
+        self._finish()   # attackers don't always close their tags
+
+    def _finish(self):
+        if self._href is not None:
             self.found.append((self._href, self._text.strip()))
             self._href = None
 
@@ -38,6 +47,7 @@ def triage(raw):
     # TODO: msg["From"], msg["Reply-To"], msg["Authentication-Results"]
     # TODO: msg.walk() gives every part. part.is_attachment(), part.get_filename(),
     #       part.get_payload(decode=True), part.get_content() will help
+    # TODO: call links.close() after feed. And never crash: a broken link counts as host "unreadable"
     raise NotImplementedError
 
 

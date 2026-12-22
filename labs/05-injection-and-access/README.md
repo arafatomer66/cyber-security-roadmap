@@ -15,6 +15,6 @@ A tiny shop with two real bugs. Break it first, then fix it. It runs on an in me
 
 ## Think about
 
-- Why is blocking the quote character a bad fix?
+- Why is removing the quote character a bad fix? Try it, and see what happens to the customer called o'brien
 - `get_order` returns `None` both when an order doesn't exist and when it isn't yours. Why is that better than "forbidden"?
 - Which of these two bugs would a scanner find? Which one needs you?

@@ -28,5 +28,5 @@ def make_token(claims, key, alg="HS256"):
 
 def verify(token, key, issuer, audience, now):
     """Return the claims if every check passes, otherwise raise BadToken."""
-    # TODO: the five checks in the README, in order
+    # TODO: the six checks in the README, in order
     raise NotImplementedError

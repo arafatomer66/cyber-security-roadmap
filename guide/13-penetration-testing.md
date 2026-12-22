@@ -110,7 +110,7 @@ Finding 3 in the [example report](../examples/02-pentest-report.md) shows a scar
 
 1. Go back to your notes. What haven't you tried?
 2. Scan again, all ports, UDP too
-3. Try every password you found on every login you found
+3. Try passwords you found on other logins **in scope**. Check the lockout rules first and go slowly, or you'll lock out the whole company
 4. Say out loud what you **know** and what you're **assuming**
 5. Take a walk. It works more than it should
 

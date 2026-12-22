@@ -28,6 +28,10 @@ class TokenChecker(unittest.TestCase):
         header, body, _ = lab.make_token(GOOD, KEY, alg="none").split(".")
         self.rejects(f"{header}.{body}.")
 
+    def test_only_hs256(self):
+        for alg in ("HS512", "RS256", "hs256", "", None):
+            self.rejects(lab.make_token(GOOD, KEY, alg=alg))
+
     def test_tampered(self):
         header, _, signature = lab.make_token(GOOD, KEY).split(".")
         body = lab.b64encode(json.dumps(dict(GOOD, sub="admin")).encode())
@@ -43,6 +47,14 @@ class TokenChecker(unittest.TestCase):
     def test_expiry(self):
         self.rejects(lab.make_token(dict(GOOD, exp=999), KEY))
         self.rejects(lab.make_token({k: v for k, v in GOOD.items() if k != "exp"}, KEY))
+
+    def test_expiry_must_be_a_real_number(self):
+        for bad in (float("nan"), float("inf"), "9999", None):
+            self.rejects(lab.make_token(dict(GOOD, exp=bad), KEY))
+
+    def test_not_before(self):
+        self.rejects(lab.make_token(dict(GOOD, nbf=1500), KEY))
+        self.assertEqual(self.check(lab.make_token(dict(GOOD, nbf=500), KEY))["sub"], "sadia")
 
 
 if __name__ == "__main__":

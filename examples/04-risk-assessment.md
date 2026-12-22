@@ -4,7 +4,7 @@
 
 ## The message
 
-We have one risk we shouldn't live with: **a stolen staff login still gives access to customer data and payments**. It already happened once. Fixing it, together with a tested backup, costs about 6 weeks of one person's time and 180,000 taka. I recommend we do both before June.
+Two risks need action now. **A stolen staff login still gives access to customer data and payments**, and it already happened once. **A flaw in the shop could expose every customer**, and the February test found one. Fixing both, plus a tested backup, takes about 10 weeks of work and 180,000 taka. I recommend we approve it today and finish before June.
 
 ## How we score
 
@@ -22,8 +22,8 @@ Risk is likelihood times impact. **9 and up:** act now. **6 to 8:** plan it this
 | # | Risk | Today's controls | L | I | Score | Treatment | Owner | Due | After |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | A phished staff login leads to customer data theft or payment fraud | App codes, call back on bank changes | 4 | 3 | **12** | Reduce: passkeys, new device alert, less shared data | Head of IT | 30 April | 4 |
-| 2 | Ransomware stops the shop and office, and backups are hit too | Daily backup in the same cloud account | 2 | 4 | **8** | Reduce: separate copy that can't be changed, restore test each quarter | Head of IT | 31 May | 4 |
-| 3 | A flaw in the shop exposes customer data | Yearly pentest | 3 | 3 | **9** | Reduce: shared permission check, authorisation tests, dependency updates | Lead developer | 15 May | 3 |
+| 2 | A flaw in the shop exposes customer data | Yearly pentest | 3 | 3 | **9** | Reduce: shared permission check, authorisation tests, dependency updates | Lead developer | 15 May | 3 |
+| 3 | Ransomware stops the shop and office, and backups are hit too | Daily backup in the same cloud account | 2 | 4 | **8** | Reduce: separate copy that can't be changed, restore test each quarter | Head of IT | 31 May | 4 |
 | 4 | A former employee uses an old account | Removed by hand, 12 days late on average | 2 | 3 | **6** | Reduce: HR tells IT the same day, monthly check | HR | 30 April | 3 |
 | 5 | The delivery partner leaks customer addresses | Contract only | 2 | 3 | **6** | Reduce and transfer: send less data, breach clause at renewal | Operations | 31 August | 4 |
 | 6 | The only person who knows the cloud setup leaves | None | 2 | 3 | **6** | Reduce: written setup, second person trained | Managing Director | 31 July | 2 |
@@ -33,7 +33,7 @@ Risk is likelihood times impact. **9 and up:** act now. **6 to 8:** plan it this
 
 | Quarter | What | Cost |
 |---|---|---|
-| April to June | Risks 1, 2, 3 and 4 | About 6 weeks for risks 1 and 2, 4 weeks of developer time for 3, 180,000 taka for keys and backup storage |
+| April to June | Risks 1, 2, 3 and 4 | About 6 weeks for risks 1 and 3, 4 weeks of developer time for risk 2, 180,000 taka for keys and backup storage |
 | July to September | Risks 5 and 6, then review everything | 2 weeks |
 
 **What we're not doing, and why.** No 24 hour monitoring service this year. It costs more than all of the above together, and passkeys and backups lower more risk for less.

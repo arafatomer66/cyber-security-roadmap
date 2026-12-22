@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Set up your lab | Cyber Security Roadmap</title>
+<meta name="description" content="Do this once, in week 1. It takes an evening. You can start module 01 with only the first two parts.">
+<link rel="canonical" href="https://arafatomer66.github.io/cyber-security-roadmap/SETUP.html">
+<meta property="og:title" content="Set up your lab | Cyber Security Roadmap">
+<meta property="og:description" content="Do this once, in week 1. It takes an evening. You can start module 01 with only the first two parts.">
+<meta property="og:url" content="https://arafatomer66.github.io/cyber-security-roadmap/SETUP.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://arafatomer66.github.io/cyber-security-roadmap/assets/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="./assets/geist.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.dataset.theme=(function(){try{return localStorage.getItem("theme")}catch(e){}})()||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
+<link rel="stylesheet" href="./assets/style.css?v=6f794e18">
+<script src="./assets/app.js?v=6f794e18" defer></script>
+</head>
+<body class="is-doc" data-root="./">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <button class="iconbtn menu" aria-label="Menu" aria-expanded="false" aria-controls="side"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></svg><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button>
+  <a class="brand" href="./"><img src="./assets/favicon.svg" alt="" width="26" height="26">Cyber Security Roadmap</a>
+  <nav class="topnav" aria-label="Main">
+    <a href="ROADMAP.html">Plan</a><a href="./#course">Course</a><a href="labs/">Labs</a><a href="examples/">Examples</a>
+  </nav>
+  <button class="searchbtn" aria-haspopup="dialog"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg><span>Search</span><kbd>/</kbd></button>
+  <button class="iconbtn theme" aria-label="Switch between light and dark"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></svg><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></svg></button>
+  <a class="iconbtn gh" href="https://github.com/arafatomer66/cyber-security-roadmap" aria-label="GitHub repository"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></svg></a>
+</header>
+<div class="frame">
+  <aside class="side" id="side" aria-label="All pages">
+    <div class="progress" hidden><p><b></b> done</p><i><span></span></i></div>
+    <nav aria-label="All pages"><details open><summary>Start here</summary><ul><li><a href="SETUP.html" data-page="SETUP.md" aria-current=page>Set up your lab<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="ROADMAP.html" data-page="ROADMAP.md">The week by week plan<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="SKILLS-MATRIX.html" data-page="SKILLS-MATRIX.md">Skills matrix<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="LEGAL-AND-ETHICS.html" data-page="LEGAL-AND-ETHICS.md">Legal and ethics<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li></ul></details><details><summary>Foundations</summary><ul><li><a href="guide/00-the-field.html" data-page="guide/00-the-field.md">00. The field and its jobs<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="guide/01-operating-systems.html" data-page="guide/01-operating-systems.md">01. Operating systems<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="guide/02-networking.html" data-page="guide/02-networking.md">02. Networking<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="guide/03-scripting-and-sql.html" data-page="guide/03-scripting-and-sql.md">03. Scripting and SQL<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li></ul></details><details><summary>Security core</summary><ul><li><a href="guide/04-security-fundamentals.html" data-page="guide/04-security-fundamentals.md">04. Security fundamentals<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="guide/05-cryptography.html" data-page="guide/05-cryptography.md">05. Cryptography<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="guide/06-identity-and-access.html" data-page="guide/06-identity-and-access.md">06. Identity and access<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li></ul></details><details><summary>Hands on security</summary><ul><li><a href="guide/07-web-and-api-security.html" data-page="guide/07-web-and-api-security.md">07. Web and API security<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="guide/08-vulnerability-management.html" data-page="guide/08-vulnerability-management.md">08. Vulnerability management<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="guide/09-hardening-and-defence.html" data-page="guide/09-hardening-and-defence.md">09. Hardening and defence<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="guide/10-logging-and-detection.html" data-page="guide/10-logging-and-detection.md">10. Logging and detection<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li></ul></details><details><summary>Pick one track</summary><ul><li><a href="guide/11-incident-response.html" data-page="guide/11-incident-response.md">11. Incident response and forensics<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="guide/12-malware-analysis.html" data-page="guide/12-malware-analysis.md">12. Malware analysis<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="guide/13-penetration-testing.html" data-page="guide/13-penetration-testing.md">13. Penetration testing<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="guide/14-active-directory.html" data-page="guide/14-active-directory.md">14. Active Directory<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="guide/15-appsec-and-devsecops.html" data-page="guide/15-appsec-and-devsecops.md">15. AppSec and DevSecOps<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="guide/16-cloud-security.html" data-page="guide/16-cloud-security.md">16. Cloud security<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="guide/17-ai-security.html" data-page="guide/17-ai-security.md">17. AI and LLM security<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="guide/18-grc.html" data-page="guide/18-grc.md">18. Governance, risk and compliance<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li></ul></details><details><summary>Career</summary><ul><li><a href="guide/19-getting-the-job.html" data-page="guide/19-getting-the-job.md">19. Getting the job<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="guide/20-going-senior.html" data-page="guide/20-going-senior.md">20. Going senior<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li></ul></details><details><summary>Labs</summary><ul><li><a href="labs/" data-page="labs/README.md">All labs<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="labs/01-log-detective/" data-page="labs/01-log-detective/README.md">1. Log detective<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="labs/02-port-scanner/" data-page="labs/02-port-scanner/README.md">2. Port scanner<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="labs/03-password-storage/" data-page="labs/03-password-storage/README.md">3. Password storage<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="labs/04-token-checker/" data-page="labs/04-token-checker/README.md">4. Token checker<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="labs/05-injection-and-access/" data-page="labs/05-injection-and-access/README.md">5. Injection and access control<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="labs/06-policy-auditor/" data-page="labs/06-policy-auditor/README.md">6. Policy auditor<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="labs/07-phishing-triage/" data-page="labs/07-phishing-triage/README.md">7. Phishing triage<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="labs/08-incident-timeline/" data-page="labs/08-incident-timeline/README.md">8. Incident timeline<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="labs/09-safe-agent/" data-page="labs/09-safe-agent/README.md">9. Safe agent<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="labs/10-secret-scanner/" data-page="labs/10-secret-scanner/README.md">10. Secret scanner<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="labs/11-kerberoast-hunt/" data-page="labs/11-kerberoast-hunt/README.md">11. Kerberoast hunt<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="labs/12-fix-first/" data-page="labs/12-fix-first/README.md">12. Fix first<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li></ul></details><details><summary>Worked examples</summary><ul><li><a href="examples/" data-page="examples/README.md">All examples<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="examples/01-threat-model.html" data-page="examples/01-threat-model.md">1. Threat model for the refund feature<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="examples/02-pentest-report.html" data-page="examples/02-pentest-report.md">2. Pentest report<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="examples/03-incident-report.html" data-page="examples/03-incident-report.md">3. Incident report<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="examples/04-risk-assessment.html" data-page="examples/04-risk-assessment.md">4. Risk assessment<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="examples/05-detection-write-up.html" data-page="examples/05-detection-write-up.md">5. Portfolio write up<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="examples/06-attack-fix-detect.html" data-page="examples/06-attack-fix-detect.md">6. Attack, fix, detect<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li></ul></details><details><summary>Reference</summary><ul><li><a href="PROJECTS.html" data-page="PROJECTS.md">Portfolio projects<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="CERTIFICATIONS.html" data-page="CERTIFICATIONS.md">Certifications<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="INTERVIEW.html" data-page="INTERVIEW.md">Interview questions<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="RESOURCES.html" data-page="RESOURCES.md">Resources<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li><li><a href="GLOSSARY.html" data-page="GLOSSARY.md">Glossary<svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></a></li></ul></details></nav>
+  </aside>
+  <main id="main"><article class="doc"><p class="crumb">Start here</p><h1>Set up your lab</h1><div class="prose"><p>Do this once, in week 1. It takes an evening. You can start module 01 with only the first two parts.</p>
+<h2 id="what-you-need">What you need</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Your computer</th>
+<th>What works</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>16 GB memory or more, 100 GB free</td>
+<td>Everything here</td>
+</tr>
+<tr>
+<td>8 GB memory</td>
+<td>One virtual machine at a time. Use a hosted lab for the home SIEM and Active Directory</td>
+</tr>
+<tr>
+<td>Less, or a locked work laptop</td>
+<td>Browser based labs (TryHackMe, PortSwigger) plus the Python labs</td>
+</tr>
+<tr>
+<td>Mac with Apple silicon (M1 and later)</td>
+<td>Nearly everything. See the notes below for Windows Server</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="1-python-and-git">1. Python and Git</h2>
+<p>Install Python from <a href="https://www.python.org/downloads/" rel="noopener">python.org</a>, Homebrew or your Linux package manager. <strong>On a Mac, don't use the Python Apple ships.</strong> It's missing a function Lab 3 needs.</p>
+<div class="code"><pre><span></span><code>python3<span class="w"> </span>--version<span class="w">        </span><span class="c1"># 3.8 or newer</span>
+git<span class="w"> </span>--version
+git<span class="w"> </span>clone<span class="w"> </span>https://github.com/arafatomer66/cyber-security-roadmap.git
+<span class="nb">cd</span><span class="w"> </span>cyber-security-roadmap
+python3<span class="w"> </span>labs/run_tests.py<span class="w">    </span><span class="c1"># should end with: All labs pass</span>
+</code></pre></div>
+
+<p>On Windows, type <code>python</code> instead of <code>python3</code>.</p>
+<h3 id="git-in-ten-minutes">Git in ten minutes</h3>
+<p>You'll keep notes and projects in Git from day one. This is all you need for now:</p>
+<div class="code"><pre><span></span><code>git<span class="w"> </span>init<span class="w"> </span>my-security-notes<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>my-security-notes
+<span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;# My notes&quot;</span><span class="w"> </span>&gt;<span class="w"> </span>README.md
+git<span class="w"> </span>status<span class="w">               </span><span class="c1"># what changed?</span>
+git<span class="w"> </span>add<span class="w"> </span>README.md<span class="w">        </span><span class="c1"># choose what goes in the next save</span>
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;Start my notes&quot;</span>
+git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w">        </span><span class="c1"># history</span>
+</code></pre></div>
+
+<p>To put it online, follow GitHub's <a href="https://docs.github.com/en/get-started/start-your-journey/hello-world" rel="noopener">Hello World</a>. Remember that history is forever: a password you commit and then delete is still in there.</p>
+<h2 id="2-a-linux-virtual-machine">2. A Linux virtual machine</h2>
+<p>A virtual machine (VM) is a computer inside your computer. Break it, throw it away, start again.</p>
+<ol>
+<li>Install <a href="https://www.virtualbox.org/wiki/Downloads" rel="noopener">VirtualBox</a> on Windows, Linux or an Intel Mac. On Apple silicon use <a href="https://mac.getutm.app/" rel="noopener">UTM</a></li>
+<li>Download <a href="https://ubuntu.com/download/server" rel="noopener">Ubuntu Server</a>, the long term support version. <strong>Apple silicon needs the ARM version</strong></li>
+<li>Create a VM with 2 processors, 2 GB of memory (4 GB if you have it) and 25 GB of disk</li>
+<li>During the install, tick <strong>Install OpenSSH server</strong></li>
+<li>Log in, update, then take a <strong>snapshot</strong> and call it <code>clean</code></li>
+</ol>
+<div class="code"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>apt<span class="w"> </span>upgrade<span class="w"> </span>-y
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>openssh-server<span class="w"> </span>net-tools<span class="w"> </span>nmap
+ip<span class="w"> </span>a<span class="w">                     </span><span class="c1"># write down the address</span>
+</code></pre></div>
+
+<p>From your own computer, <code>ssh yourname@that-address</code> should now work.</p>
+<h2 id="3-a-safe-network">3. A safe network</h2>
+<pre class="mermaid">flowchart LR
+    I[&quot;Internet&quot;] --- H[&quot;Your computer&quot;]
+    H --- N[&quot;NAT: VM can download updates&quot;]
+    H --- O[&quot;Host only: VMs and your computer, nothing else&quot;]
+    N --- V[&quot;Ubuntu VM&quot;]
+    O --- V
+    O --- T[&quot;Vulnerable target VM&quot;]
+</pre>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Network type</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>NAT</strong></td>
+<td>Downloading updates and tools</td>
+</tr>
+<tr>
+<td><strong>Host only</strong></td>
+<td>Attacking and defending. Nothing gets out</td>
+</tr>
+<tr>
+<td><strong>Bridged</strong></td>
+<td>Almost never. It puts the VM on your home network with everyone else</td>
+</tr>
+</tbody>
+</table></div>
+<p>Rule: <strong>a deliberately vulnerable machine only ever gets a host only network.</strong> To check, run <code>ping -c 2 1.1.1.1</code> inside it. It should fail.</p>
+<p>The examples in this course use <code>192.168.56.10</code> for the target, which is in VirtualBox's usual host only range. Yours may differ.</p>
+<h2 id="4-docker">4. Docker</h2>
+<p>Docker runs an app and everything it needs in a small isolated box, called a container. We use it for practice targets and for trying things quickly. Install it from <a href="https://docs.docker.com/get-started/get-docker/" rel="noopener">the official page</a>, then:</p>
+<div class="code"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>hello-world
+docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-it<span class="w"> </span>ubuntu:24.04<span class="w"> </span>bash<span class="w">     </span><span class="c1"># a throwaway Linux. Type exit to delete it</span>
+</code></pre></div>
+
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--rm</code></td>
+<td>Delete the container when it stops</td>
+</tr>
+<tr>
+<td><code>-it</code></td>
+<td>Let me type into it</td>
+</tr>
+<tr>
+<td><code>-p 127.0.0.1:3000:3000</code></td>
+<td>Open port 3000, but only to my own computer</td>
+</tr>
+</tbody>
+</table></div>
+<p>A container isn't as strong a wall as a VM. Never use one for real malware.</p>
+<h2 id="5-windows">5. Windows</h2>
+<p>Get trial copies of Windows from the Microsoft Evaluation Center, only when a module asks for it.</p>
+<ul>
+<li><strong>Modules 01 and 10</strong> need one Windows 10 or 11 machine. If you use Windows already, a VM of the same is best, but reading your own event log is fine</li>
+<li><strong>Module 14</strong> needs Windows Server. The normal trial image is for Intel and AMD processors. <strong>On Apple silicon it's painfully slow,</strong> so rent a small cloud VM by the hour or use a hosted Active Directory room instead. Delete the cloud VM the same day and set a budget alert first</li>
+</ul>
+<h2 id="check-yourself">Check yourself</h2>
+<ul>
+<li class="box">The lab tests pass on your computer</li>
+<li class="box">You can <code>ssh</code> into your VM</li>
+<li class="box">You have a snapshot called <code>clean</code> and you've gone back to it once</li>
+<li class="box">A VM on the host only network can't reach the internet</li>
+<li class="box"><code>docker run --rm hello-world</code> works</li>
+<li class="box">Your notes have a first commit</li>
+</ul>
+<h2 id="when-it-doesnt-work">When it doesn't work</h2>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Try</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VM won't start, says virtualisation is off</td>
+<td>Turn on VT-x or AMD-V in the BIOS</td>
+</tr>
+<tr>
+<td>VM installs but shows only a black screen on a Mac</td>
+<td>You downloaded the Intel image. Get the ARM one</td>
+</tr>
+<tr>
+<td><code>ssh: connection refused</code></td>
+<td><code>sudo systemctl status ssh</code> in the VM. Not installed or not running</td>
+</tr>
+<tr>
+<td><code>ssh: connection timed out</code></td>
+<td>Wrong address or wrong network type</td>
+</tr>
+<tr>
+<td><code>docker: permission denied</code> on Linux</td>
+<td>Use <code>sudo</code>, or read Docker's notes on the <code>docker</code> group. Being in it is as good as root</td>
+</tr>
+</tbody>
+</table></div></div><footer class="end"><a class="edit" href="https://github.com/arafatomer66/cyber-security-roadmap/edit/main/SETUP.md">Suggest a fix</a></footer><nav class="pager" aria-label="Pages"><a class="next" href="ROADMAP.html"><span><small>Next</small>The week by week plan</span><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a></nav></article><nav class="toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#what-you-need">What you need</a></li><li><a href="#1-python-and-git">1. Python and Git</a></li><li><a href="#2-a-linux-virtual-machine">2. A Linux virtual machine</a></li><li><a href="#3-a-safe-network">3. A safe network</a></li><li><a href="#4-docker">4. Docker</a></li><li><a href="#5-windows">5. Windows</a></li><li><a href="#check-yourself">Check yourself</a></li><li><a href="#when-it-doesnt-work">When it doesn't work</a></li></ul></nav></main>
+</div>
+<footer class="foot">
+  <p>Free to use, teach from and adapt under <a href="https://github.com/arafatomer66/cyber-security-roadmap/blob/main/LICENSE">CC BY 4.0</a>. Only test systems you own or have written permission to test.</p>
+  <p><a href="https://github.com/arafatomer66/cyber-security-roadmap">GitHub</a></p>
+</footer>
+<dialog class="search" aria-label="Search">
+  <form method="dialog"><label for="q">Search the course</label>
+    <div><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Try kerberoasting or MFA"><button class="iconbtn" aria-label="Close"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button></div></form>
+  <ul id="results" aria-live="polite"></ul>
+</dialog>
+<template id="copyicons"><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"/></svg><svg class="i" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></template>
+</body>
+</html>

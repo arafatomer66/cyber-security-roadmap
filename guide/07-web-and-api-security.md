@@ -33,7 +33,15 @@ order = db.get_order(order_id)
 order = db.get_order(order_id, owner_id=current_user.id)
 ```
 
-**Cross site scripting (XSS).** Someone's input runs as script in another user's browser. Fix with context aware output encoding, which modern frameworks do by default until someone bypasses it. Add a Content Security Policy as a second layer.
+**Cross site scripting (XSS).** Someone's input runs as script in another user's browser. Fix with context aware output encoding, which modern frameworks do by default until someone bypasses it. Add a Content Security Policy as a second layer. There are three kinds, and interviewers ask:
+
+| Kind | Where the script comes from | Example |
+|---|---|---|
+| **Stored** | Saved by the site, shown to everyone | A script in a book review |
+| **Reflected** | In the link, sent straight back in the page | `/search?q=<script>...` shown as "Results for ..." |
+| **DOM** | The page's own JavaScript puts it there, and the server may never see it | `box.innerHTML = location.hash` |
+
+For the third one, the fix is in the JavaScript: `box.textContent = ...` instead of `innerHTML`.
 
 **CSRF.** Another site makes your browser send a request with your cookies. Fix with CSRF tokens and `SameSite` cookies.
 
@@ -67,6 +75,28 @@ docker run --rm -p 127.0.0.1:3000:3000 bkimminich/juice-shop
 ```
 
 Keep the `127.0.0.1` part. It stops others on your network reaching a deliberately broken app.
+
+### Walkthrough: your first finding
+
+In Juice Shop, with Burp or ZAP running:
+
+1. Make two accounts, A and B. As A, put something in the basket and open it
+2. Find the request that loads the basket. It has a number in it: `GET /rest/basket/6`
+3. Send it again with a different number, still logged in as A
+4. If you get someone else's basket, you've found broken access control
+
+Write it down right away: request, response, what you expected, what you got, what a real attacker would do with it. Then ask the next question: can I **change** someone's basket too?
+
+## Study this
+
+The page above is the map. This is where the learning happens.
+
+| Resource | Which part | Hours |
+|---|---|---|
+| [PortSwigger learning paths](https://portswigger.net/web-security/learning-paths), free | SQL injection, authentication, access control, XSS, CSRF, SSRF, file upload, API testing. Apprentice labs | 35 |
+| [OWASP Cheat Sheets](https://cheatsheetseries.owasp.org/) | The one for each bug, after you've exploited it | 5 |
+| Juice Shop | Ten challenges | 10 |
+| Lab 5 and one write up |  | 6 |
 
 ## Do this
 

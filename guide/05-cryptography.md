@@ -47,6 +47,17 @@ openssl s_client -connect example.com:443 -servername example.com </dev/null \
 
 A large enough quantum computer would break today's RSA and elliptic curve methods. NIST published replacements in 2024: ML-KEM (FIPS 203) for key agreement, ML-DSA (FIPS 204) and SLH-DSA (FIPS 205) for signatures. The practical job now is an inventory: where do we use crypto, and could we swap it? Data that must stay secret for many years is the urgent part, because it can be recorded today and decrypted later.
 
+## Study this
+
+The page above is the map. This is where the learning happens.
+
+| Resource | Which part | Hours |
+|---|---|---|
+| [Crypto 101](https://www.crypto101.io/), free book | Up to and including public key encryption | 8 |
+| [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) | All of it | 1 |
+| [Cryptopals](https://cryptopals.com/) | Set 1 | 8 |
+| Lab 3 and the exercises below |  | 5 |
+
 ## Do this
 
 1. [Lab 3: Password storage](../labs/03-password-storage/README.md)

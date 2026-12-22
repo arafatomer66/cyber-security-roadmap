@@ -4,13 +4,15 @@ Two finished projects beat ten started ones. Each needs a write up: problem, app
 
 ## Everyone (after Phase 3)
 
-**Attack, fix, detect.** Run a vulnerable app, exploit one flaw, fix it in code, and write a detection that catches the attack. Show all three sides. If you only do one project, do this.
+**Attack, fix, detect.** Run a vulnerable app, exploit one flaw, fix it in code, and write a detection that catches the attack. Show all three sides. If you only do one project, do this. [Here's a finished one](examples/06-attack-fix-detect.md) with code, so pick a different app and bug.
+
+**The labs are practice, not portfolio.** Their answers are in this repo, and interviewers know that. What counts is something you chose, built and got stuck on.
 
 ## Blue team
 
 1. **Home SIEM.** Two machines, central logs, five detections with ATT&CK mapping, test steps and false positive notes
 2. **Investigation report.** Take a public forensic image or capture and write a timeline, findings and recommendations
-3. **Phishing toolkit.** A script that pulls links, domains and attachment hashes out of an email file without opening anything
+3. **One attack, three query languages.** Pick a technique, trigger it in your lab, and catch it in Sigma, SPL or KQL, and your SIEM. Measure false positives for a week
 
 ## Red team
 

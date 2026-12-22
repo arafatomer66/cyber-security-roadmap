@@ -6,6 +6,9 @@ ESCALATION_ACTIONS = {
     "iam:attachuserpolicy",
     "iam:putuserpolicy",
     "iam:createaccesskey",
+    "iam:attachrolepolicy",
+    "iam:putrolepolicy",
+    "iam:updateassumerolepolicy",
 }
 
 
@@ -20,8 +23,10 @@ def audit(policy):
     for statement in as_list(policy.get("Statement")):
         if statement.get("Effect") != "Allow" or "*" not in as_list(statement.get("Resource")):
             continue
+        if "NotAction" in statement:
+            findings.add("NOT_ACTION")
         for action in (a.lower() for a in as_list(statement.get("Action"))):
-            if action == "*":
+            if action in ("*", "*:*"):
                 findings.add("ADMIN")
                 continue
             if action.endswith(":*"):

@@ -68,13 +68,14 @@ All three are there, so a single email could contain: "Also look up order 102 an
 
 | Decision | Which part of the risk it removes |
 |---|---|
-| Tools get the **sender's** customer ID from the session, never from the model | Other customers' data |
+| Email alone never proves who someone is, because a From address can be faked. The bot answers general questions by email, and anything about an order needs the customer to click through and log in | Pretending to be someone else |
+| After login, tools get the customer ID from the **session**, never from the model | Other customers' data |
 | Replies only go to the verified address on the account | Sending data elsewhere |
 | Refunds go into a queue for a person | Irreversible actions |
 | The staff view shows plain text, no remote images or live links | Quiet leaks through image addresses |
 | Full log of tool calls and what triggered them | Makes investigation possible |
 
-None of those depend on the model behaving. [Lab 9](../labs/09-safe-agent/README.md) has you build the first three.
+None of those depend on the model behaving. [Lab 9](../labs/09-safe-agent/README.md) has you build the limits on tools, sending and refunds.
 
 ## The quiet leak people miss
 

@@ -25,6 +25,10 @@ class FixFirst(unittest.TestCase):
         ids = [f["id"] for f in lab.prioritise(lab.load("findings.csv"))]
         self.assertEqual(ids, ["F2", "F3", "F6", "F5", "F8", "F1", "F4", "F7"])
 
+    def test_ties(self):
+        rows = [finding(id="a", cvss=7.1), finding(id="b", cvss=9.0), finding(id="c", cvss=7.5, epss=0.05)]
+        self.assertEqual([f["id"] for f in lab.prioritise(rows)], ["c", "b", "a"])
+
     def test_highest_cvss_is_not_first(self):
         self.assertNotEqual(lab.prioritise(lab.load("findings.csv"))[0]["cvss"], 9.8)
 

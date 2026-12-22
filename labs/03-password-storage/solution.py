@@ -3,6 +3,10 @@ import hmac
 import secrets
 import time
 
+if not hasattr(hashlib, "scrypt"):
+    raise SystemExit("This Python has no scrypt (common with the one Apple ships). "
+                     "Install Python from python.org or Homebrew, then run this again.")
+
 # n is the work factor. This setting uses about 16 MB of memory for each guess.
 SCRYPT = dict(n=2**14, r=8, p=5, dklen=32)
 

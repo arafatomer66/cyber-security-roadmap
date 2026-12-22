@@ -30,6 +30,20 @@ class PolicyAuditor(unittest.TestCase):
         p = {"Statement": {"Effect": "Allow", "Action": "s3:*", "Resource": ["*"]}}
         self.assertEqual(lab.audit(p), ["SERVICE_WILDCARD"])
 
+    def test_admin_written_the_long_way(self):
+        self.assertEqual(lab.audit(policy("*:*")), ["ADMIN"])
+
+    def test_not_action(self):
+        p = {"Statement": [{"Effect": "Allow", "NotAction": "s3:*", "Resource": "*"}]}
+        self.assertEqual(lab.audit(p), ["NOT_ACTION"])
+
+    def test_wildcard_inside_a_name(self):
+        self.assertEqual(lab.audit(policy("iam:Pass*")), ["ESCALATION"])
+
+    def test_several_findings_sorted_without_repeats(self):
+        p = {"Statement": policy("s3:*")["Statement"] + policy(["iam:PassRole", "ec2:*"])["Statement"]}
+        self.assertEqual(lab.audit(p), ["ESCALATION", "SERVICE_WILDCARD"])
+
 
 if __name__ == "__main__":
     unittest.main()

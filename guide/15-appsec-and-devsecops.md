@@ -47,7 +47,7 @@ Treat it like code from a fast, confident new joiner. Same review, same tests, s
 
 ## Worked example: reviewing a pull request
 
-A developer adds an invoice download. Find the problems before you read on. There are four.
+A developer adds an invoice download. Find the problems before you read on. There are five.
 
 ```python
 @app.get("/invoices/<id>/download")
@@ -65,6 +65,7 @@ def download_invoice(id):
 2. **No ownership check.** Any logged in customer can download any invoice
 3. **Missing row not handled.** `row` can be `None`, which ends up in the next problem
 4. **Errors go to the user,** with paths and internal details
+5. **The user picks the download name.** With `?name=invoice.exe`, a link to your trusted site saves a file with a name the attacker chose
 
 Is there a path traversal too? Only if a user can control `path` in the database. That's a question for the developer, not a finding yet.
 

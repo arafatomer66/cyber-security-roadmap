@@ -33,7 +33,14 @@ for ip, count in hits.most_common(5):
 
 ## Shell
 
-Learn Bash variables, `if`, `for`, exit codes and quoting. Always quote your variables. `rm -rf $DIR/` with an empty `DIR` is a famous way to ruin a day. PowerShell matters just as much if you're heading to blue team in a Windows company.
+Learn Bash variables, `if`, `for`, exit codes and quoting. Quote your variables, so a space in a file name doesn't split it in two. Quoting does **not** save you from an empty one: with `DIR` empty, `rm -rf "$DIR"/` still means `rm -rf /`. Make the script stop instead:
+
+```bash
+set -u                                  # stop on a variable that was never set
+rm -rf -- "${DIR:?DIR is empty}/cache"   # stop on one that's set but empty
+```
+
+ PowerShell matters just as much if you're heading to blue team in a Windows company.
 
 ## SQL
 
@@ -49,9 +56,53 @@ db.execute("SELECT * FROM users WHERE name = ?", (name,))
 
 SQL pays twice, because the query languages in SIEM tools (SPL, KQL) use the same way of thinking.
 
+### Practise: ask a database security questions
+
+Python comes with SQLite, so there's nothing to install. Save this as `practice.py`:
+
+```python
+import sqlite3
+
+db = sqlite3.connect(":memory:")
+db.executescript("""
+CREATE TABLE users (id INTEGER, name TEXT, role TEXT);
+CREATE TABLE logins (user_id INTEGER, ip TEXT, ok INTEGER);
+INSERT INTO users VALUES (1,'sadia','staff'), (2,'karim','staff'), (3,'rafi','admin');
+INSERT INTO logins VALUES (1,'10.0.0.5',1), (1,'10.0.0.5',0), (2,'203.0.113.9',0),
+  (2,'203.0.113.9',0), (2,'203.0.113.9',0), (2,'203.0.113.9',1);
+""")
+print(db.execute("""
+SELECT users.name, logins.ip, COUNT(*) AS failures
+FROM logins JOIN users ON users.id = logins.user_id
+WHERE logins.ok = 0
+GROUP BY users.name, logins.ip
+ORDER BY failures DESC
+""").fetchall())
+```
+
+It prints `[('karim', '203.0.113.9', 3), ('sadia', '10.0.0.5', 1)]`. Now write these yourself:
+
+1. Which users have never logged in? (`LEFT JOIN`, then look for `NULL`)
+2. Which addresses had both a failure and a success?
+3. Show only users with 3 or more failures (`HAVING`)
+
+The answers are `rafi`, both addresses, and `karim`.
+
 ## Using AI to write scripts
 
 Use it, but be able to explain every line before you run it, never paste secrets or customer data into a tool your company hasn't approved, and check that any package it suggests really exists and is the one you meant. Attackers register names that look right.
+
+## Study this
+
+The page above is the map. This is where the learning happens.
+
+| Resource | Which part | Hours |
+|---|---|---|
+| [Automate the Boring Stuff](https://automatetheboringstuff.com/), free online | The basics, then files, regular expressions, CSV and JSON | 24 |
+| [SQLBolt](https://sqlbolt.com/) | Lessons 1 to 12 | 6 |
+| [The Linux Command Line](https://linuxcommand.org/tlcl.php) | Part 4, shell scripts | 8 |
+| [Pro Git](https://git-scm.com/book/en/v2) | Chapters 1 to 3 | 4 |
+| Labs 1 and 2, and the exercises below |  | 10 |
 
 ## Do this
 

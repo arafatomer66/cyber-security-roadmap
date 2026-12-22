@@ -15,6 +15,7 @@ class Links(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         if tag == "a":
+            self._finish()
             self._href, self._text = dict(attrs).get("href") or "", ""
 
     def handle_data(self, data):
@@ -22,7 +23,15 @@ class Links(HTMLParser):
             self._text += data
 
     def handle_endtag(self, tag):
-        if tag == "a" and self._href is not None:
+        if tag == "a":
+            self._finish()
+
+    def close(self):
+        super().close()
+        self._finish()   # attackers don't always close their tags
+
+    def _finish(self):
+        if self._href is not None:
             self.found.append((self._href, self._text.strip()))
             self._href = None
 
@@ -36,6 +45,21 @@ def shown_host(text):
     return m[1].lower() if m else None
 
 
+def real_host(href):
+    try:
+        return (urlparse(href.strip()).hostname or "").lower()
+    except ValueError:
+        return "unreadable"
+
+
+def html_of(part):
+    """Attackers send broken mail on purpose. Read what we can, never crash."""
+    try:
+        return part.get_content()
+    except (LookupError, ValueError):
+        return part.get_payload(decode=True).decode("utf-8", "replace")
+
+
 def triage(raw):
     msg = message_from_bytes(raw, policy=policy.default)
     from_domain, reply_domain = domain(msg["From"]), domain(msg["Reply-To"])
@@ -43,16 +67,20 @@ def triage(raw):
 
     misleading, attachments = [], []
     for part in msg.walk():
-        if part.is_multipart():
+        if part.get_content_type() == "message/rfc822":
+            inner = part.get_payload(0).as_bytes()
+            attachments.append((part.get_filename(), hashlib.sha256(inner).hexdigest()))
+        elif part.is_multipart():
             continue
-        if part.is_attachment():
+        elif part.is_attachment():
             digest = hashlib.sha256(part.get_payload(decode=True)).hexdigest()
             attachments.append((part.get_filename(), digest))
         elif part.get_content_type() == "text/html":
             links = Links()
-            links.feed(part.get_content())
+            links.feed(html_of(part))
+            links.close()
             for href, text in links.found:
-                shown, real = shown_host(text), (urlparse(href).hostname or "").lower()
+                shown, real = shown_host(text), real_host(href)
                 if shown and shown != real:
                     misleading.append((shown, real))
 
