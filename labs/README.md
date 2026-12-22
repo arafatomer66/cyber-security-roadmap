@@ -1,6 +1,6 @@
 # Labs
 
-Twelve small labs. Python 3.8 or newer, nothing else to install (on a Mac, get Python from python.org or Homebrew, see [Setup](../SETUP.md)). Everything stays on your own machine.
+Fourteen small labs. Python 3.8 or newer, nothing else to install (on a Mac, get Python from python.org or Homebrew, see [Setup](../SETUP.md)). Everything stays on your own machine.
 
 | # | Lab | Module | You practise |
 |---|---|---|---|
@@ -16,10 +16,12 @@ Twelve small labs. Python 3.8 or newer, nothing else to install (on a Mac, get P
 | 10 | [Secret scanner](10-secret-scanner/README.md) | 15 | Finding keys without crying wolf |
 | 11 | [Kerberoast hunt](11-kerberoast-hunt/README.md) | 10, 14 | Detecting an AD attack from events |
 | 12 | [Fix first](12-fix-first/README.md) | 08 | Prioritising with KEV, EPSS and context |
+| 13 | [Triage queue](13-triage-queue/README.md) | 10, 11 | Ten alerts, four logs, five detections in SQL |
+| 14 | [Build a login](14-build-a-login/README.md) | 07 | Sessions, cookies, CSRF, safe output. Do it before Lab 5 |
 
 ## How they work
 
-Each folder has `starter.py` (you fill in the TODOs), `test_lab.py` (tells you when you're done) and `solution.py` (try for 45 minutes before you look).
+Each folder has `starter.py` (you fill in the TODOs), `test_lab.py` (tells you when you're done) and `solution.py`. Stuck for 45 minutes? Open one hint in the lab's page. Stuck for two hours? Read the solution, then redo it tomorrow from memory.
 
 ```bash
 cd labs/01-log-detective
@@ -31,4 +33,4 @@ On Windows PowerShell: `$env:LAB="solution"; python test_lab.py`
 
 To check every solution at once: `python3 labs/run_tests.py` from the repo root.
 
-The tests get tested too. `python3 labs/check_tests.py` feeds them 28 wrong answers, such as storing plain passwords or removing quotes instead of using parameters, and makes sure every one is rejected.
+The tests get tested too. `python3 labs/check_tests.py` feeds them 54 wrong answers, such as storing plain passwords or removing quotes instead of using parameters, and makes sure every one is rejected.

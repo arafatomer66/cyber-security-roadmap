@@ -1,8 +1,10 @@
 # The week by week plan
 
-This assumes 10 to 12 hours a week. Split it roughly like this: one third reading, two thirds hands on. If a week takes you two, that's fine. Move on when you pass the checkpoint, not when the calendar says so.
+This assumes 10 to 12 hours a week. In the first weeks about half of that is reading and watching. From week 23 it's mostly hands on. If a week takes you two, that's fine. Move on when you pass the checkpoint, not when the calendar says so.
 
 **What this gets you:** ready to apply, with proof. It doesn't promise a job in a year. The search itself often takes months, and many people start in IT support, networking or a managed service provider and move across. That counts.
+
+**How long, honestly?** 52 weeks for most tracks and 56 for red team. Security+ adds 5 to 10 weeks if you need it.
 
 ## The full plan (52 weeks)
 
@@ -32,10 +34,10 @@ This assumes 10 to 12 hours a week. Split it roughly like this: one third readin
 
 | Weeks | Learn | Do |
 |---|---|---|
-| 23 to 27 | [Module 07](guide/07-web-and-api-security.md) | [Lab 5](labs/05-injection-and-access/README.md), PortSwigger apprentice labs, Juice Shop |
-| 28 | [Module 08](guide/08-vulnerability-management.md) | [Lab 12](labs/12-fix-first/README.md). Scan your own VM and write a prioritised fix list |
+| 23 to 27 | [Module 07](guide/07-web-and-api-security.md) | [Lab 14](labs/14-build-a-login/README.md) first, then [Lab 5](labs/05-injection-and-access/README.md), PortSwigger apprentice labs, Juice Shop |
+| 28 | [Module 08](guide/08-vulnerability-management.md) | [Lab 12](labs/12-fix-first/README.md). Scan an old image, write a prioritised fix list, scan again |
 | 29 to 30 | [Module 09](guide/09-hardening-and-defence.md) | Harden the VM, scan it again, compare |
-| 31 to 34 | [Module 10](guide/10-logging-and-detection.md) | Home SIEM: ship logs, write five detections |
+| 31 to 34 | [Module 10](guide/10-logging-and-detection.md) | [Lab 13](labs/13-triage-queue/README.md), then the home SIEM (16 GB) or your own detections on the lab's data (8 GB) |
 
 **Checkpoint:** you attacked a deliberately vulnerable app, fixed one flaw in code, and wrote a detection that catches the attack. Write it up, using [this example](examples/06-attack-fix-detect.md) as the bar. This is your first portfolio piece.
 
@@ -75,8 +77,9 @@ One track, twelve weeks. Every track has a check halfway, so you find out early 
 
 | Weeks | What | You end up with |
 |---|---|---|
-| 35 to 39 | [Module 16](guide/16-cloud-security.md), Lab 6, flaws.cloud | Your own account locked down |
-| 40 to 41 | [Terraform basics](https://developer.hashicorp.com/terraform/tutorials/aws-get-started), then rebuild that account as code | **Halfway check:** destroy it and rebuild it from code in ten minutes |
+| 35 to 37 | [Module 16](guide/16-cloud-security.md), the first half, Lab 6 | Your own account locked down |
+| 38 to 39 | [Terraform basics](https://developer.hashicorp.com/terraform/tutorials/aws-get-started), then rebuild that account as code | **Halfway check:** destroy it and rebuild it from code in ten minutes |
+| 40 to 41 | The rest of 16: flaws.cloud, containers | The leaked key runbook, tried once |
 | 42 to 46 | Two [projects](PROJECTS.md) | The leaked key drill, two write ups |
 
 #### GRC
@@ -92,8 +95,8 @@ One track, twelve weeks. Every track has a check halfway, so you find out early 
 
 | Weeks | What | You end up with |
 |---|---|---|
-| 35 to 38 | [Module 17](guide/17-ai-security.md), Lab 9 | A small chatbot with one tool |
-| 39 to 41 | [Module 15](guide/15-appsec-and-devsecops.md), the review and testing parts | **Halfway check:** your bot attacked, with a measured success rate |
+| 35 to 37 | [Module 15](guide/15-appsec-and-devsecops.md): reviewing code and the test that matters most | A code review with five comments, one authorisation test |
+| 38 to 41 | [Module 17](guide/17-ai-security.md), Lab 9, the [practice chatbot](examples/chatbot/README.md) | **Halfway check:** a bot attacked, with a measured success rate |
 | 42 to 46 | Two [projects](PROJECTS.md) | Before and after numbers, a threat model, two write ups |
 
 **Checkpoint for everyone:** two finished projects in your track, each with a report a stranger can follow.
@@ -112,10 +115,10 @@ One track, twelve weeks. Every track has a check halfway, so you find out early 
 | 2 to 4 | Your gaps in 01 and 02. Skip 03. Most developers are weaker at networking than they think |
 | 5 to 6 | Module 04 |
 | 7 to 10 | Modules 05 and 06, Labs 3 and 4 |
-| 11 to 14 | Module 07 and Lab 5. You'll be faster than the label, because you know how the apps work |
+| 11 to 14 | Module 07 and Lab 5 (Lab 14 is optional for you). You'll be faster than the label, because you know how the apps work |
 | 15 | Module 08 and Lab 12 |
 | 16 to 17 | Module 09 |
-| 18 to 20 | Module 10, without the home SIEM: one detection, written in three query languages, and the triage practice |
+| 18 to 20 | Module 10, without the home SIEM: Lab 13, and one detection written in three query languages |
 | 21 to 25 | One of 15, 16 or 17, with its lab |
 | 26 to 29 | Two projects |
 | 30 to 33 | Module 19, write ups, applications |
@@ -132,10 +135,10 @@ Quickest win: become the security person on the team you're already on. Offer to
 | 2 to 6 | Module 03 with care, Labs 1 and 2. Scripting is usually the gap. Dip into 01 and 02 where you're rusty |
 | 7 to 8 | Module 04 |
 | 9 to 12 | Modules 05 and 06, Labs 3 and 4 |
-| 13 to 15 | The essentials of module 07 and Lab 5: enough to understand the attacks you'll be detecting |
+| 13 to 15 | Module 07 in short: the web on one page, the Top 10, access control, injection and XSS, with Labs 14 and 5. Skip the rest for now |
 | 16 | Module 08 and Lab 12 |
 | 17 to 18 | Module 09 |
-| 19 to 22 | Module 10 with the home SIEM |
+| 19 to 22 | Module 10 with Lab 13 and the home SIEM |
 | 23 to 27 | Module 11 with Labs 7 and 8, or module 16 with Lab 6. Blue teamers add the first half of 14 |
 | 28 to 31 | Two projects |
 | 32 to 35 | Module 19, write ups, applications |
@@ -143,5 +146,5 @@ Quickest win: become the security person on the team you're already on. Offer to
 ## Keeping going
 
 - **Keep a weekly log.** Three lines: what I learned, what I built, what confused me.
-- **Stuck for more than 45 minutes on a lab?** Read a hint. Stuck for two hours? Read the solution, then redo it from scratch the next day.
+- **Stuck for more than 45 minutes on a lab?** Open one hint. Stuck for two hours? Read the solution, then redo it from scratch the next day.
 - **Missed a few weeks?** Don't restart. Redo the last checkpoint and carry on.

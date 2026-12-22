@@ -36,8 +36,16 @@ class Links(HTMLParser):
             self._href = None
 
 
-def domain(header):
-    return parseaddr(str(header or ""))[1].rpartition("@")[2].lower()
+def header(msg, name):
+    """One header as text. Python's parser can fail on headers an attacker broke on purpose."""
+    try:
+        return str(msg[name] or "")
+    except Exception:
+        return next((str(v) for k, v in msg.raw_items() if k.lower() == name.lower()), "")
+
+
+def domain(address):
+    return parseaddr(address)[1].rpartition("@")[2].lower()
 
 
 def shown_host(text):
@@ -62,8 +70,8 @@ def html_of(part):
 
 def triage(raw):
     msg = message_from_bytes(raw, policy=policy.default)
-    from_domain, reply_domain = domain(msg["From"]), domain(msg["Reply-To"])
-    results = str(msg["Authentication-Results"] or "").lower()
+    from_domain, reply_domain = domain(header(msg, "From")), domain(header(msg, "Reply-To"))
+    results = header(msg, "Authentication-Results").lower()
 
     misleading, attachments = [], []
     for part in msg.walk():

@@ -6,13 +6,13 @@ The one project I'd do if I could only do one. Everything here really runs, and 
 
 ---
 
-# Reading other people's invoices, and catching whoever tries
+## Reading other people's invoices, and catching whoever tries
 
 **In short:** I built a small invoice API with a missing owner check, read every invoice as a normal customer, fixed it with a one line change to the query, and wrote a detection that flags the attack **before and after** the fix.
 
 ## The app
 
-Python standard library, one endpoint, three customers. You log in with a token and ask for `/invoices/<number>`.
+Python standard library, one endpoint, three customers, twelve invoices. You log in with a token and ask for `/invoices/<number>`.
 
 ## Attack
 
@@ -20,10 +20,13 @@ I'm Sadia. My invoice is number 1002. What about the others?
 
 ```text
 $ python3 attack.py vulnerable
-1001 -> 200 {"id": 1001, "customer": "karim", "total": 2300}
-1002 -> 200 {"id": 1002, "customer": "sadia", "total": 1450}
-1003 -> 200 {"id": 1003, "customer": "nadia", "total": 980}
-Read 2 invoices that belong to someone else
+1001 -> 200 {"id": 1001, "customer": "karim", "total": 900}
+1002 -> 200 {"id": 1002, "customer": "sadia", "total": 1070}
+1003 -> 200 {"id": 1003, "customer": "nadia", "total": 1240}
+1004 -> 200 {"id": 1004, "customer": "karim", "total": 1410}
+...
+Read 11 invoices that belong to someone else
+The server's log is in access.log
 ```
 
 I'm logged in correctly the whole time. The server knows who I am and never asks whether the invoice is mine. That's OWASP A01, Broken Access Control.
@@ -42,9 +45,12 @@ A missing invoice and someone else's invoice now both give 404, so the answer do
 ```text
 $ python3 attack.py fixed
 1001 -> 404 {"error": "not found"}
-1002 -> 200 {"id": 1002, "customer": "sadia", "total": 1450}
+1002 -> 200 {"id": 1002, "customer": "sadia", "total": 1070}
 1003 -> 404 {"error": "not found"}
+1004 -> 404 {"error": "not found"}
+...
 Read 0 invoices that belong to someone else
+The server's log is in access.log
 ```
 
 A test keeps it that way: user A asks for user B's invoice and must get 404.
@@ -55,10 +61,16 @@ The fix stops this bug. The detection tells me someone is looking for the next o
 
 **Logic:** one user asks for at least 8 **different** invoice numbers within 60 seconds.
 
+The API writes one line of JSON for each invoice request. Here's the detection on the log of each attack above:
+
 ```text
-$ python3 detect.py sample.log
+$ python3 attack.py vulnerable > /dev/null && python3 detect.py access.log
+ALERT sadia asked for 12 different invoices in 60 seconds, 0 refused
+$ python3 attack.py fixed > /dev/null && python3 detect.py access.log
 ALERT sadia asked for 12 different invoices in 60 seconds, 11 refused
 ```
+
+One attacker alone is easy. So I wrote a second log, `sample.log`, with two busy but honest customers around the same attack:
 
 | Case in the sample log | Alert? | Right? |
 |---|---|---|

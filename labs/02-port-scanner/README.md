@@ -13,6 +13,24 @@ Fill in `starter.py`:
 
 Try it: run `python3 -m http.server 8000 --bind 127.0.0.1` in one terminal and scan in another.
 
+## Hints
+
+One at a time, after you've tried.
+
+<details markdown="1">
+<summary>Is it open?</summary>
+
+`socket.create_connection((host, port), timeout=timeout)` inside `try`. It works: close it and return `True`. It raises `OSError`: return `False`. Use `with` so it always closes.
+
+</details>
+
+<details markdown="1">
+<summary>Many at once</summary>
+
+`with ThreadPoolExecutor(100) as pool: results = pool.map(...)`. `map` gives results in the same order as the ports, so you can `zip` them together.
+
+</details>
+
 ## Think about
 
 - What do you see in Wireshark for an open port? A closed one?

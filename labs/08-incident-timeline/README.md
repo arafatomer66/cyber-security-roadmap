@@ -19,6 +19,31 @@ Fill in `starter.py`:
 
 Then write five sentences: how they got in, what they did, who's affected, when it started, when it ended.
 
+## Hints
+
+One at a time, after you've tried.
+
+<details markdown="1">
+<summary>Local time to UTC</summary>
+
+`datetime.fromisoformat(text).replace(tzinfo=DHAKA).astimezone(timezone.utc)`. `replace` says which zone it was, `astimezone` converts it.
+
+</details>
+
+<details markdown="1">
+<summary>Sorting it all</summary>
+
+Every event has a UTC `time`, so `sorted(all_events, key=lambda e: e["time"])` is enough.
+
+</details>
+
+<details markdown="1">
+<summary>Finding the scope</summary>
+
+Two steps. First the addresses this user came from that aren't known. Then **everyone** who came from those addresses.
+
+</details>
+
 ## Think about
 
 - What would the story look like if you forgot the mail log was in local time?

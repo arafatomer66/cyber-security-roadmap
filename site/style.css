@@ -75,7 +75,7 @@ a.is-done > .i { visibility: visible; }
 .meta dd { margin: 2px 0 0; font-weight: 550; }
 .prose { margin-top: 28px; }
 .prose > * { max-width: 70ch; }
-.prose > .table, .prose > .code, .prose > .meta, .prose > .mermaid { max-width: none; }
+.prose > .table, .prose > .code, .prose > .meta, .prose > .diagram { max-width: none; }
 .prose p, .prose ul, .prose ol { margin: 0 0 1.15em; }
 .prose h2 { font-size: 1.62rem; margin: 2.3em 0 .65em; }
 .prose h3 { font-size: 1.22rem; margin: 1.9em 0 .5em; }
@@ -101,7 +101,15 @@ th, td { padding: 11px 16px; vertical-align: top; }
 td { min-width: 5.5em; }
 td:first-child:not(:only-child) { min-width: 3em; }
 tbody tr + tr td { border-top: 1px solid var(--line); }
-.mermaid { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 24px; margin: 0 0 1.8em; text-align: center; overflow-x: auto; color: var(--soft); }
+.diagram { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 24px; margin: 0 0 1.8em; overflow-x: auto; }
+.diagram svg { display: block; margin: auto; height: auto; min-width: min(100%, 520px); }
+.only-dark, [data-theme="dark"] .only-light { display: none; }
+[data-theme="dark"] .only-dark { display: block; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.prose details { border: 1px solid var(--line); border-radius: var(--r); margin: 0 0 .8em; background: var(--card); }
+.prose summary { cursor: pointer; padding: 12px 16px; font-weight: 600; }
+.prose details[open] > summary { border-bottom: 1px solid var(--line); margin-bottom: 14px; }
+.prose details > :not(summary) { margin-left: 16px; margin-right: 16px; }
 .prose .todo { list-style: none; padding: 0; }
 .prose .tick { list-style: none; position: relative; padding: 9px 12px 9px 46px; margin: 4px 0; border-radius: var(--r); }
 .prose ul:has(> .tick) { padding: 0; }
@@ -191,13 +199,13 @@ dialog.search::backdrop { background: rgb(8 18 14 / .55); }
 .search input { flex: 1; min-width: 0; height: 46px; border: 0; outline: 0; background: none; color: var(--ink); font: inherit; font-size: 1.15rem; }
 .search input::placeholder { color: var(--soft); opacity: 1; }
 .search input::-webkit-search-cancel-button { display: none; }
-#results { list-style: none; margin: 0; padding: 8px; overflow-y: auto; }
-#results a { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 11px 12px; border-radius: 7px; color: var(--ink); text-decoration: none; line-height: 1.45; }
-#results a:hover, #results a:focus { background: var(--wash); }
-#results b { font-weight: 600; }
-#results small { color: var(--soft); }
-#results span { grid-column: 1 / -1; color: var(--soft); font-size: .93rem; }
-#results .note { padding: 16px 12px; color: var(--soft); }
+#search-results { list-style: none; margin: 0; padding: 8px; overflow-y: auto; }
+#search-results a { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 11px 12px; border-radius: 7px; color: var(--ink); text-decoration: none; line-height: 1.45; }
+#search-results a:hover, #search-results a:focus { background: var(--wash); }
+#search-results b { font-weight: 600; }
+#search-results small { color: var(--soft); }
+#search-results span { grid-column: 1 / -1; color: var(--soft); font-size: .93rem; }
+#search-results .note { padding: 16px 12px; color: var(--soft); }
 
 @media (max-width: 1180px) {
   .is-doc main { grid-template-columns: minmax(0, 1fr); padding: 40px 40px 64px; }
@@ -244,4 +252,12 @@ dialog.search::backdrop { background: rgb(8 18 14 / .55); }
   @keyframes grow { from { transform: scaleX(0); } }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
-@media print { .top, .side, .toc, .pager, .end, .copy, .foot { display: none !important; } .is-doc .frame, .is-doc main { display: block; padding: 0; } }
+@media print {
+  :root, [data-theme="dark"] { --bg: #fff; --card: #fff; --ink: #000; --soft: #444; --line: #bbb; --accent: #0a6b4a; --code: #fff; --wash: #fff; color-scheme: light; }
+  .skip, .top, .side, .toc, .pager, .end, .copy, .foot, .getcode { display: none !important; }
+  .is-doc .frame, .is-doc main { display: block; padding: 0; }
+  .code pre { white-space: pre-wrap; }
+  .table, .diagram { overflow: visible; }
+  [data-theme="dark"] .only-dark { display: none; }
+  [data-theme="dark"] .only-light { display: block; }
+}

@@ -1,6 +1,7 @@
 import hashlib
 import importlib
 import os
+import random
 import unittest
 from unittest import mock
 
@@ -32,9 +33,17 @@ class PasswordStorage(unittest.TestCase):
 
     def test_compares_in_constant_time(self):
         stored = lab.hash_password("dragon")
-        with mock.patch("hmac.compare_digest", return_value=True) as compare:
+        compare = mock.Mock(return_value=True)
+        with mock.patch("hmac.compare_digest", compare), mock.patch("secrets.compare_digest", compare), \
+                mock.patch.object(lab, "compare_digest", compare, create=True):
             lab.verify_password("dragon", stored)
-        self.assertTrue(compare.called, "use hmac.compare_digest")
+        self.assertTrue(compare.called, "use hmac.compare_digest or secrets.compare_digest")
+
+    def test_salt_cannot_be_predicted(self):
+        random.seed(1)
+        first = lab.hash_password("dragon")
+        random.seed(1)
+        self.assertNotEqual(first, lab.hash_password("dragon"), "use secrets, not random")
 
 
 if __name__ == "__main__":

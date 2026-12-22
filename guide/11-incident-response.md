@@ -60,18 +60,23 @@ Step 6 is the one people skip. In the [worked incident report](../examples/03-in
 
 ## Collecting from a live Linux machine
 
-Save the output somewhere other than the machine you're investigating. Volatile things first:
+Save the output somewhere other than the machine you're investigating. Memory disappears first, so **if you need it, capture it before anything else**, with a tool such as [AVML](https://github.com/microsoft/avml). Every command you run changes it a little.
+
+Then run these as root. Without `sudo` they leave things out and don't tell you:
 
 ```bash
 date -u                                   # what this machine thinks the time is
-ps auxww                                  # processes with full command lines
-ss -tunap                                 # connections and who owns them
+sudo ps auxww                             # processes with full command lines
+sudo ss -tunap                            # connections and who owns them
 who -a                                    # who's logged in
-ls -la /tmp /var/tmp /dev/shm             # favourite hiding places
-ls -la /etc/cron.* /var/spool/cron        # scheduled jobs
-find /etc /usr/local /home -mtime -3 -type f 2>/dev/null   # changed in the last 3 days
-find /home /root -name authorized_keys -exec ls -la {} \;  # added SSH keys
+sudo ls -la /tmp /var/tmp /dev/shm        # favourite hiding places
+sudo ls -laR /etc/crontab /etc/cron.* /var/spool/cron      # scheduled jobs
+systemctl list-timers --all               # the newer kind of scheduled job
+sudo find /etc /usr/local /home /root -ctime -3 -type f 2>find-errors.txt   # changed in the last 3 days
+sudo find /home /root -name authorized_keys -exec ls -la {} \;  # added SSH keys
 ```
+
+Read `find-errors.txt` too, because a folder you couldn't read is a gap in your report. We use `-ctime` because attackers can set the normal change date (`-mtime`) to anything with one command.
 
 A process whose program was deleted after it started is worth a hard look:
 
@@ -106,9 +111,21 @@ Every update has the same four lines, at a time you promised:
 
 No guesses about who did it. That's almost never useful in the first day.
 
+## Study this
+
+The page above is the map. This is where the learning happens.
+
+| Resource | Which part | Hours |
+|---|---|---|
+| [The DFIR Report](https://thedfirreport.com/) | Three full reports. Draw the timeline of each before you read theirs | 6 |
+| [Volatility 3 docs](https://volatility3.readthedocs.io/en/stable/) | The tutorial for your system, then one public memory image | 8 |
+| [Eric Zimmerman's tools](https://ericzimmerman.github.io/) | Read what each one collects, then run two on your own Windows machine | 4 |
+| [Malware Traffic Analysis](https://www.malware-traffic-analysis.net/) | Two of the traffic exercises, in a VM. Some files there are real malware, so keep to the captures | 8 |
+| Labs 7, 8 and 13, the playbooks and the tabletop |  | 14 |
+
 ## Do this
 
-1. [Lab 7: Phishing triage](../labs/07-phishing-triage/README.md) and [Lab 8: Incident timeline](../labs/08-incident-timeline/README.md)
+1. [Lab 13: Triage queue](../labs/13-triage-queue/README.md) if you skipped it, then [Lab 7: Phishing triage](../labs/07-phishing-triage/README.md) and [Lab 8: Incident timeline](../labs/08-incident-timeline/README.md)
 2. Write the three playbooks, one page each
 3. Run a tabletop with two friends. One plays the attacker and drops surprises
 4. Analyse a public memory image with Volatility 3 and write a timeline

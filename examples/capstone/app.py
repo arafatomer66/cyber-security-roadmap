@@ -1,6 +1,7 @@
 """A tiny invoice API. Deliberately broken in one place: never put it on a network."""
 import json
 import sqlite3
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 TOKENS = {"token-karim": "karim", "token-sadia": "sadia", "token-nadia": "nadia"}
@@ -10,7 +11,7 @@ def make_db():
     db = sqlite3.connect(":memory:", check_same_thread=False)
     db.execute("CREATE TABLE invoices (id INTEGER, customer TEXT, total INTEGER)")
     db.executemany("INSERT INTO invoices VALUES (?, ?, ?)",
-                   [(1001, "karim", 2300), (1002, "sadia", 1450), (1003, "nadia", 980)])
+                   [(1001 + i, "sadia" if i == 1 else ("karim", "nadia")[i % 4 == 2], 900 + i * 170) for i in range(12)])
     return db
 
 
@@ -26,7 +27,8 @@ def find_fixed(db, user, invoice_id):
     ).fetchone()
 
 
-def make_server(find, port=0):
+def make_server(find, log, port=0):
+    """log is a list. Every invoice request adds one line of JSON to it."""
     db = make_db()
 
     class Api(BaseHTTPRequestHandler):
@@ -38,6 +40,8 @@ def make_server(find, port=0):
             row = None
             if kind == "invoices" and number.isdecimal() and len(number) < 12:
                 row = find(db, user, int(number))
+                log.append(json.dumps({"ts": int(time.time()), "user": user, "invoice": int(number),
+                                       "status": 200 if row else 404}))
             if row is None:
                 return self.reply(404, {"error": "not found"})
             self.reply(200, dict(zip(("id", "customer", "total"), row)))

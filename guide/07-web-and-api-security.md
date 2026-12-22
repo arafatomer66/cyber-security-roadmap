@@ -4,6 +4,47 @@
 
 If you only go deep on one module, make it this one. Nearly every company has a web app, and every track uses this knowledge.
 
+## The web on one page
+
+Skip this if you build websites. Everyone else, read it twice.
+
+Your browser sends a **request**. The server sends back a **response**. That's the whole conversation:
+
+```http
+POST /login HTTP/1.1
+Host: shop.quillmere.example
+Content-Type: application/x-www-form-urlencoded
+
+user=sadia&password=tea-and-rain
+```
+
+```http
+HTTP/1.1 303 See Other
+Location: /account
+Set-Cookie: session=k3J9...; HttpOnly; Secure; SameSite=Lax
+```
+
+| Word | Meaning |
+|---|---|
+| **Method** | `GET` reads, `POST` sends or changes. `PUT`, `PATCH` and `DELETE` are common in APIs |
+| **Status** | 2xx worked, 3xx go elsewhere, 401 log in first, 403 not allowed, 404 not there, 5xx the server broke |
+| **Header** | Extra facts about the request or response, one on each line |
+| **Cookie** | A small value the server gives your browser. Your browser sends it back with every request to that site |
+| **Session** | The server's memory of who you are. The cookie holds only its ID, so **whoever has the cookie is you** |
+| **HTML, JavaScript** | HTML is the page. JavaScript is code that runs inside it and can change it |
+| **DOM** | The page as JavaScript sees it, while it's open |
+| **Same origin** | A script on one site can't read another site's pages. Most of web security leans on this |
+
+Those three words after the cookie matter:
+
+- `HttpOnly`: JavaScript can't read it, so a script attack can't simply steal it
+- `Secure`: only sent over HTTPS
+- `SameSite=Lax`: not sent when another site submits a form to yours
+
+That last one is about **CSRF** (cross site request forgery): another website makes your browser send a request to a site you're logged in to, and your cookie goes along. The usual fix is `SameSite` plus a secret value in every form that the other site can't know.
+
+Now open any website, press F12, choose **Network** and reload. Find each word above in real traffic. Then build one yourself in [Lab 14](../labs/14-build-a-login/README.md).
+
 ## The OWASP Top 10, 2025 edition
 
 | # | Risk | In plain words | Main fix |
@@ -93,15 +134,16 @@ The page above is the map. This is where the learning happens.
 
 | Resource | Which part | Hours |
 |---|---|---|
-| [PortSwigger learning paths](https://portswigger.net/web-security/learning-paths), free | SQL injection, authentication, access control, XSS, CSRF, SSRF, file upload, API testing. Apprentice labs | 35 |
+| MDN, [how the web works](https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works) and [HTTP overview](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview) | Both pages | 2 |
+| [PortSwigger learning paths](https://portswigger.net/web-security/learning-paths), free | SQL injection, authentication, access control, XSS, CSRF, SSRF, file upload, API testing. Apprentice labs on these topics | 30 |
 | [OWASP Cheat Sheets](https://cheatsheetseries.owasp.org/) | The one for each bug, after you've exploited it | 5 |
 | Juice Shop | Ten challenges | 10 |
-| Lab 5 and one write up |  | 6 |
+| Labs 14 and 5, and one write up |  | 10 |
 
 ## Do this
 
-1. [Lab 5: Injection and access control](../labs/05-injection-and-access/README.md)
-2. PortSwigger Web Security Academy, all apprentice labs. It's free
+1. [Lab 14: Build a login](../labs/14-build-a-login/README.md), then [Lab 5: Injection and access control](../labs/05-injection-and-access/README.md)
+2. PortSwigger Web Security Academy, the apprentice labs on the topics above. It's free
 3. Ten Juice Shop challenges
 4. Pick one finding and write it up: summary, steps, impact, fix
 

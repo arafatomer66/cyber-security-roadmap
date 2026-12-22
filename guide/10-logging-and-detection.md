@@ -78,7 +78,7 @@ And counting, which is what you'll do all day. "Which addresses failed to log in
 
 | Language | Query |
 |---|---|
-| SQL | `SELECT ip, COUNT(*) AS n FROM logins WHERE ok = 0 GROUP BY ip ORDER BY n DESC` |
+| SQL | `SELECT ip, COUNT(*) AS n FROM logins WHERE ok = 0 AND time > datetime('now', '-1 hour') GROUP BY ip ORDER BY n DESC` |
 | SPL | `EventCode=4625 earliest=-1h`, then pipe to `stats count by IpAddress`, then pipe to `sort - count` |
 | KQL | `SecurityEvent`, then `where TimeGenerated > ago(1h) and EventID == 4625`, then `summarize n = count() by IpAddress`, then `order by n desc` |
 
@@ -108,11 +108,30 @@ Alert fatigue is a real security problem. A rule that's wrong 99 times out of 10
 
 The next person can carry on without calling you. That's the test.
 
+### Reading a sign in log
+
+Many companies use Microsoft 365, so **Entra ID** sign in logs are often the first thing a junior analyst opens. One sign in, with only the parts you need:
+
+| Field | Example | Ask |
+|---|---|---|
+| User, app | karim, Office 365 Exchange Online | Does this person use this app? |
+| IP, location | 203.0.113.140, Romania | Office, home, VPN, or none of those? |
+| Device | Unknown browser, not managed | Is it one of ours? |
+| MFA | Denied by the user, seven times | Were they asked, and what did they say? |
+| Conditional access | Not applied | Which policy should have stopped this? |
+| Status | Error 500121, then success | What finally worked? |
+
+Four codes you'll see a lot: `50126` wrong password, `50053` locked out, `50076` MFA needed, `500121` MFA failed. **A failed MFA after a correct password means someone has the password.** Treat it as urgent even though the sign in failed. Microsoft explains the rest in [its sign in log docs](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/concept-sign-ins).
+
 ## Build a home SIEM
+
+**8 GB laptop? Do [Lab 13](../labs/13-triage-queue/README.md) instead.** It gives you the same practice without a big VM: four kinds of logs in a database, ten alerts, five detections, then five of your own. Add two [KC7](https://kc7cyber.com/) cases to learn KQL. It counts as your home SIEM everywhere in this plan. In an interview, say plainly that you built a small one in SQLite and why.
+
+With 16 GB:
 
 I'd use **Wazuh**: free, does alerts, and there's plenty of help online. Elastic is a good second choice. The free Splunk licence is fine for learning SPL but has no alerting.
 
-1. Make an Ubuntu VM with 4 processors, 8 GB of memory and 50 GB of disk. Less memory? Use a hosted lab instead
+1. Make an Ubuntu VM with 4 processors, 8 GB of memory and 50 GB of disk
 2. Install Wazuh with the single command in the official [quickstart](https://documentation.wazuh.com/current/quickstart.html). Save the admin password it prints
 3. Open the dashboard in your browser and use **Deploy new agent**. It writes the install command for your other VM
 4. Check that the agent shows as active, then fail an SSH login five times on it. Within a minute you should see authentication failures
@@ -131,13 +150,14 @@ The page above is the map. This is where the learning happens.
 | [KQL tutorial](https://learn.microsoft.com/en-us/kusto/query/tutorials/learn-common-operators) from Microsoft | Common operators, then aggregation | 5 |
 | [KC7](https://kc7cyber.com/), free investigation games | Two beginner cases. They teach KQL as you go | 8 |
 | [Sigma rules](https://github.com/SigmaHQ/sigma) | Read ten process creation rules | 3 |
-| The exercises below |  | 18 |
+| Lab 13 and the exercises below |  | 18 |
 
 ## Do this
 
 1. Extend [Lab 1](../labs/01-log-detective/README.md) into a detection for one password tried against many users. Write it up like [this example](../examples/05-detection-write-up.md)
-2. Build the home SIEM and write five detections, each with a test and a false positive note
-3. Do three beginner investigations on CyberDefenders or a similar platform
+2. [Lab 13: Triage queue](../labs/13-triage-queue/README.md)
+3. Build the home SIEM, or use Lab 13's data, and write five detections of your own, each with a test and a false positive note
+4. Do three beginner investigations on CyberDefenders or a similar platform
 
 ## You're ready to move on when
 

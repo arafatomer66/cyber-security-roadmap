@@ -18,6 +18,31 @@ Attackers send broken mail on purpose, so it must not crash. If a link's address
 
 Then run it on `suspicious.eml` and `normal.eml` and write a two line verdict for each.
 
+## Hints
+
+One at a time, after you've tried.
+
+<details markdown="1">
+<summary>Domains</summary>
+
+`parseaddr(header(msg, "From"))[1]` gives the address. Take what's after the last `@`, in lower case. A missing header comes back as empty text.
+
+</details>
+
+<details markdown="1">
+<summary>Shown host</summary>
+
+If the text has no `://`, put `https://` in front and give it to `urlparse`. A host has a dot and no spaces. `urlparse(...).hostname` can raise `ValueError`.
+
+</details>
+
+<details markdown="1">
+<summary>Attachments</summary>
+
+Loop over `msg.walk()`, keep the ones where `is_attachment()` is true, and hash `get_payload(decode=True)`.
+
+</details>
+
 ## Think about
 
 - Only trust an Authentication-Results header added by **your own** mail server. Why?

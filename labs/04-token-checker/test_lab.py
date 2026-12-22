@@ -56,6 +56,11 @@ class TokenChecker(unittest.TestCase):
         self.rejects(lab.make_token(dict(GOOD, nbf=1500), KEY))
         self.assertEqual(self.check(lab.make_token(dict(GOOD, nbf=500), KEY))["sub"], "sadia")
 
+    def test_audience_must_match_exactly(self):
+        for wrong in ("shop-admin", "my shop", ["bank", "shop-admin"], None, {"shop": 1}):
+            self.rejects(lab.make_token(dict(GOOD, aud=wrong), KEY))
+        self.assertEqual(self.check(lab.make_token(dict(GOOD, aud=["bank", "shop"]), KEY))["sub"], "sadia")
+
 
 if __name__ == "__main__":
     unittest.main()

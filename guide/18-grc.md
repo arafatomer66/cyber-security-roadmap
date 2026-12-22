@@ -109,6 +109,19 @@ Get the basics running before you chase a certificate. A certificate on top of a
 
 Know what personal data you hold, why, where, who gets it and when you delete it. The best control is not having it: the old customer export in the [incident example](../examples/03-incident-report.md) hurt because nobody had deleted it. Laws differ by country and change, so get proper legal advice for real decisions.
 
+## Study this
+
+The page above is the map. This is where the learning happens.
+
+| Resource | Which part | Hours |
+|---|---|---|
+| [NIST SP 800-30](https://csrc.nist.gov/pubs/sp/800/30/r1/final) | How to do a risk assessment. Chapters 2 and 3 | 6 |
+| [CIS Controls](https://www.cisecurity.org/controls/implementation-groups) | Implementation Group 1, every safeguard | 6 |
+| UK NCSC, [small business guide](https://www.ncsc.gov.uk/collection/small-business-guide) | All of it. Notice how plainly it's written | 2 |
+| [NIST Privacy Framework](https://www.nist.gov/privacy-framework) | The overview, then your own country's privacy law | 4 |
+| Two public SOC 2 or ISO pages from companies you use | What do they claim, and what don't they say? | 2 |
+| The exercises below |  | 20 |
+
 ## Do this
 
 1. Invent a small company that isn't an online shop. Write its asset list, ten risks, and a one page plan for the year. Then compare with the [example](../examples/04-risk-assessment.md)

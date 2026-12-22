@@ -32,6 +32,15 @@ class Timeline(unittest.TestCase):
         self.assertEqual(ips, ["203.0.113.77"])
         self.assertEqual(lab.scope(self.events, ips), ["karim", "sadia"])
 
+    def test_exact_utc_time_from_each_source(self):
+        def when(source, text):
+            event = next(e for e in self.events if e["source"] == source and text in e["action"])
+            return event["time"].strftime("%Y-%m-%d %H:%M:%S")
+        self.assertEqual(when("mail", "clicked"), "2026-03-03 02:20:30")
+        self.assertEqual(when("sso", "new MFA"), "2026-03-03 02:28:00")
+        self.assertEqual(when("files", "customer-export"), "2026-03-03 02:44:00", "this line has +06:00 in it")
+        self.assertEqual(when("files", "supplier"), "2026-03-03 02:41:10")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -20,6 +20,24 @@ Write `hunt(events, min_services=4, window_minutes=5)` in `starter.py`:
 2. Flag an account that asks for at least `min_services` **different** services inside a window of that length. A window starts at one of the account's requests and includes everything up to `window_minutes` later
 3. Return `{account: {"services": [...], "rc4": bool}}`, with the services from the first matching window sorted. `rc4` says whether any request in that window used RC4
 
+## Hints
+
+One at a time, after you've tried.
+
+<details markdown="1">
+<summary>Group first</summary>
+
+Build a dictionary of account to events, leaving out the services you ignore. Then deal with one account at a time.
+
+</details>
+
+<details markdown="1">
+<summary>The window</summary>
+
+For each event, take all events from its time up to `window_minutes` later. Put the services in a `set`, because only different ones count.
+
+</details>
+
 ## Think about
 
 - `backup-svc` asks again and again and isn't flagged. Why not? What would make it a false positive?

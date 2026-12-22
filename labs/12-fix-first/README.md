@@ -19,6 +19,24 @@ Fill in `starter.py`:
 
 Run it, then write two sentences a manager would understand about the top finding.
 
+## Hints
+
+One at a time, after you've tried.
+
+<details markdown="1">
+<summary>Buckets</summary>
+
+Four `if` lines in the order of the table, each with a `return`. The first match wins by itself.
+
+</details>
+
+<details markdown="1">
+<summary>Sorting by three things</summary>
+
+Return a tuple: `(ORDER.index(bucket(f)), -f["epss"], -f["cvss"])`. The minus sign turns it around, so high comes first.
+
+</details>
+
 ## Think about
 
 - Where does the CVSS 9.8 end up, and could you defend that in a meeting?

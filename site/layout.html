@@ -17,11 +17,12 @@
 <script>document.documentElement.dataset.theme=(function(){try{return localStorage.getItem("theme")}catch(e){}})()||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
 <link rel="stylesheet" href="{{root}}assets/style.css?v={{v}}">
 <script src="{{root}}assets/app.js?v={{v}}" defer></script>
+<noscript><style>.menu,.searchbtn,.theme{display:none!important}.topnav{display:flex!important;flex-wrap:wrap}.top{height:auto;flex-wrap:wrap}[role=tabpanel][hidden]{display:block}[role=tablist]{display:none}</style></noscript>
 </head>
 <body class="{{class}}" data-root="{{root}}">
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#content">Skip to content</a>
 <header class="top">
-  <button class="iconbtn menu" aria-label="Menu" aria-expanded="false" aria-controls="side">{{icon:list}}{{icon:x}}</button>
+  <button class="iconbtn menu" aria-label="Menu" aria-expanded="false" aria-controls="site-pages">{{icon:list}}{{icon:x}}</button>
   <a class="brand" href="{{root}}"><img src="{{root}}assets/favicon.svg" alt="" width="26" height="26">Cyber Security Roadmap</a>
   <nav class="topnav" aria-label="Main">
     <a href="{{roadmap}}">Plan</a><a href="{{root}}#course">Course</a><a href="{{labs}}">Labs</a><a href="{{examples}}">Examples</a>
@@ -31,20 +32,21 @@
   <a class="iconbtn gh" href="{{repo}}" aria-label="GitHub repository">{{icon:github-logo}}</a>
 </header>
 <div class="frame">
-  <aside class="side" id="side" aria-label="All pages">
+  <aside class="side" id="site-pages" aria-label="All pages">
     <div class="progress" hidden><p><b></b> done</p><i><span></span></i></div>
     <nav aria-label="All pages">{{nav}}</nav>
   </aside>
-  <main id="main">{{content}}</main>
+  <main id="content">{{content}}</main>
 </div>
 <footer class="foot">
   <p>Free to use, teach from and adapt under <a href="{{repo}}/blob/main/LICENSE">CC BY 4.0</a>. Only test systems you own or have written permission to test.</p>
   <p><a href="{{repo}}">GitHub</a></p>
 </footer>
 <dialog class="search" aria-label="Search">
-  <form method="dialog"><label for="q">Search the course</label>
-    <div>{{icon:magnifying-glass}}<input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Try kerberoasting or MFA"><button class="iconbtn" aria-label="Close">{{icon:x}}</button></div></form>
-  <ul id="results" aria-live="polite"></ul>
+  <form method="dialog"><label for="search-input">Search the course</label>
+    <div>{{icon:magnifying-glass}}<input id="search-input" type="text" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="Try kerberoasting or MFA"><button class="iconbtn" aria-label="Close">{{icon:x}}</button></div></form>
+  <p class="sr" id="search-status" role="status"></p>
+  <ul id="search-results"></ul>
 </dialog>
 <template id="copyicons">{{icon:copy}}{{icon:check}}</template>
 </body>

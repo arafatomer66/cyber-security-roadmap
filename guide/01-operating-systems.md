@@ -22,8 +22,10 @@ One pipeline you'll use forever, counting the addresses with the most failed SSH
 
 ```bash
 grep "Failed password" /var/log/auth.log \
-  | grep -oE '([0-9]{1,3}\.){3}[0-9]{1,3}' | sort | uniq -c | sort -rn | head
+  | grep -oE 'from [^ ]+ port [0-9]+( ssh2)?$' | cut -d' ' -f2 | sort | uniq -c | sort -rn | head
 ```
+
+The `$` matters. It reads the address at the **end** of the line, which SSH wrote, and not one the attacker typed as a username.
 
 **Permissions are the heart of it.** `-rwxr-x---` means the owner can do anything, the group can read and run, everyone else gets nothing. The setuid bit makes a program run as its owner, so a badly written setuid root program is a way to become root.
 

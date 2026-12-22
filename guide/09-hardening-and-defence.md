@@ -24,7 +24,19 @@ sudo ufw allow OpenSSH
 sudo ufw enable
 ```
 
-Next, SSH. First make sure your **key** login works in a second terminal. Then create `/etc/ssh/sshd_config.d/00-hardening.conf`:
+**Docker goes around ufw.** A container started with `-p 3000:3000` is open to the whole network, whatever ufw says, because Docker writes its own firewall rules. Use `-p 127.0.0.1:3000:3000` unless others really need it, and check from **another** machine with `nmap`.
+
+Next, SSH. Set up a **key** before you turn passwords off. On your own computer, not the server:
+
+```bash
+ssh-keygen -t ed25519                  # press enter for the file, then choose a passphrase
+ssh-copy-id yourname@your-server       # asks for your password one last time
+ssh yourname@your-server               # should ask for the key's passphrase, not your password
+```
+
+The key has two halves. The private one (`id_ed25519`) never leaves your computer. The public one (`id_ed25519.pub`) goes on every server you use. No `ssh-copy-id` on Windows? Paste the public half into `~/.ssh/authorized_keys` on the server, as one line.
+
+Only when that works, create `/etc/ssh/sshd_config.d/00-hardening.conf`:
 
 ```
 PermitRootLogin no

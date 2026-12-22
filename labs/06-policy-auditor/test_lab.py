@@ -44,6 +44,13 @@ class PolicyAuditor(unittest.TestCase):
         p = {"Statement": policy("s3:*")["Statement"] + policy(["iam:PassRole", "ec2:*"])["Statement"]}
         self.assertEqual(lab.audit(p), ["ESCALATION", "SERVICE_WILDCARD"])
 
+    def test_iam_wildcard_is_both(self):
+        self.assertEqual(lab.audit(policy("iam:*")), ["ESCALATION", "SERVICE_WILDCARD"])
+
+    def test_not_resource_counts_as_everything(self):
+        p = {"Statement": {"Effect": "Allow", "Action": "*", "NotResource": "arn:aws:s3:::secret/*"}}
+        self.assertEqual(lab.audit(p), ["ADMIN"])
+
 
 if __name__ == "__main__":
     unittest.main()

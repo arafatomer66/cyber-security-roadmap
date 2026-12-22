@@ -50,7 +50,19 @@ Example finding title: "Any customer can read other customers' invoices". Not: "
 
 ## Practice path
 
-PortSwigger labs, then easy Hack The Box machines with write ups, then medium ones without, then a full network range. Bug bounty is good practice but an unreliable income. Read scopes slowly.
+PortSwigger labs, then easy machines with write ups, then medium ones without, then a full network range.
+
+| Where | Cost | Good to know |
+|---|---|---|
+| [VulnHub](https://www.vulnhub.com/) | Free | You download the machine and run it yourself. Most need an Intel or AMD processor |
+| [Hack The Box](https://www.hackthebox.com/) | Free plan, paid plan | Free gives you the current machines, which have no official write up yet. The older ones with write ups mostly need the paid plan |
+| [TryHackMe](https://tryhackme.com/) | Free rooms, paid plan | The most guided of the three |
+
+Plans change, so check before you pay. One paid month, used every day, beats a year you forget about.
+
+**Which machine first?** Metasploitable 2 is old, free and full of holes, which makes it good for the walkthrough below. Host only network, always. On Apple silicon it runs in UTM with **Emulate**, slowly.
+
+ Bug bounty is good practice but an unreliable income. Read scopes slowly.
 
 ## Walkthrough: enumeration on one machine
 
@@ -113,6 +125,18 @@ Finding 3 in the [example report](../examples/02-pentest-report.md) shows a scar
 3. Try passwords you found on other logins **in scope**. Check the lockout rules first and go slowly, or you'll lock out the whole company
 4. Say out loud what you **know** and what you're **assuming**
 5. Take a walk. It works more than it should
+
+## Study this
+
+Eighty hours gets you a solid base. The mock pentest later in the plan goes on top.
+
+| Resource | Which part | Hours |
+|---|---|---|
+| [OWASP Web Security Testing Guide](https://owasp.org/www-project-web-security-testing-guide/) | Read the contents page, then the parts you're using | 6 |
+| [PortSwigger](https://portswigger.net/web-security/learning-paths) | Practitioner labs on access control, SQL injection and SSRF | 20 |
+| [HackTricks](https://book.hacktricks.wiki/) | A reference. Look up each service you find | 4 |
+| Ten easy machines | About 4 hours each, notes included | 40 |
+| Your mock pentest and report |  | 10 |
 
 ## Do this
 

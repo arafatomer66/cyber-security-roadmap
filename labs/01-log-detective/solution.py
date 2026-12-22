@@ -5,8 +5,8 @@ from datetime import datetime, timedelta
 # The username is whatever the attacker typed, so it can contain " from 10.0.0.1 port 22".
 # Greedy .* plus the $ at the end means we read the LAST address, which sshd wrote.
 LOGIN = re.compile(
-    r"^(?P<time>\S+) \S+ sshd\[\d+\]: (?P<result>Failed|Accepted) \S+ "
-    r"for (?:invalid user )?(?P<user>.*) from (?P<ip>\S+) port \d+(?: ssh2)?$"
+    r"^(?P<time>\S+) \S+ sshd(?:-session)?\[\d+\]: (?P<result>Failed|Accepted) \S+ "
+    r"for (?:invalid user )?(?P<user>.*) from (?P<ip>\S+) port \d+(?: ssh2(?:: \S+ \S+)?)?$"
 )
 
 
@@ -38,7 +38,6 @@ def find_breakins(lines, threshold=5, window_minutes=10):
         recent = [t for t in failures[event["ip"]] if event["time"] - t <= window]
         if len(recent) >= threshold:
             hits.append(event)
-        failures[event["ip"]].clear()
     return hits
 
 

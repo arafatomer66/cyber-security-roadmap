@@ -13,7 +13,6 @@
     var next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = next;
     try { localStorage.setItem("theme", next); } catch (e) {}
-    if ($(".mermaid")) location.reload();
   });
 
   // Menu on small screens
@@ -21,14 +20,17 @@
   function setMenu(open) {
     document.body.classList.toggle("menu-open", open);
     menu.setAttribute("aria-expanded", String(open));
+    $("#content").inert = open;
+    $(".foot").inert = open;
   }
+  matchMedia("(min-width: 961px)").addEventListener("change", function (e) { if (e.matches) setMenu(false); });
   menu.addEventListener("click", function () { setMenu(menu.getAttribute("aria-expanded") !== "true"); });
-  $("#side").addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
+  $("#site-pages").addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && document.body.classList.contains("menu-open")) { setMenu(false); menu.focus(); }
   });
   var here = $('.side [aria-current="page"]');
-  if (here) { var side = $("#side"); side.scrollTop = here.offsetTop - side.clientHeight / 2; }
+  if (here) { var side = $("#site-pages"); side.scrollTop = here.offsetTop - side.clientHeight / 2; }
 
   // Progress, kept in this browser only
   var done = store.get("csr-done", {});
@@ -135,11 +137,12 @@
     t.addEventListener("keydown", function (e) {
       var step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
       if (step) { e.preventDefault(); pick((i + step + tabs.length) % tabs.length, true); }
+      if (e.key === "Home" || e.key === "End") { e.preventDefault(); pick(e.key === "Home" ? 0 : tabs.length - 1, true); }
     });
   });
 
   // Search
-  var dialog = $("dialog.search"), input = $("#q"), list = $("#results"), index = null;
+  var dialog = $("dialog.search"), input = $("#search-input"), list = $("#search-results"), status = $("#search-status"), index = null;
   function openSearch() {
     if (dialog.open) return;
     dialog.showModal();
@@ -156,6 +159,7 @@
     li.className = "note";
     li.textContent = text;
     list.appendChild(li);
+    status.textContent = text;
   }
   function run() {
     var words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
@@ -175,6 +179,7 @@
     hits.sort(function (a, b) { return b[0] - a[0]; });
     if (!hits.length) return message("Nothing found. Try a shorter word.");
     list.textContent = "";
+    status.textContent = Math.min(hits.length, 12) + (hits.length === 1 ? " result" : " results");
     hits.slice(0, 12).forEach(function (h) {
       var r = h[1], li = document.createElement("li"), a = document.createElement("a");
       var b = document.createElement("b"), s = document.createElement("small"), p = document.createElement("span");
@@ -205,16 +210,4 @@
       openSearch();
     }
   });
-
-  // Diagrams, loaded only on pages that have one
-  if ($(".mermaid")) {
-    import("https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs").then(function (m) {
-      m.default.initialize({
-        startOnLoad: false, securityLevel: "strict",
-        theme: document.documentElement.dataset.theme === "dark" ? "dark" : "neutral",
-        fontFamily: "Geist, sans-serif"
-      });
-      return m.default.run();
-    }).catch(function () {});
-  }
 })();

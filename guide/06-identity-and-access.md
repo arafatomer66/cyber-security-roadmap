@@ -37,6 +37,7 @@ This is the OAuth authorisation code flow with PKCE, which is what "Log in with 
 
 ```mermaid
 sequenceDiagram
+    accTitle: The OAuth login flow with PKCE, between you, the app and the login server
     participant U as You
     participant A as App
     participant L as Login server
@@ -94,10 +95,30 @@ The page above is the map. This is where the learning happens.
 | [IAM Architect roadmap](https://github.com/arafatomer66/iam-architect-roadmap) | Stage 2, the pages on MFA and passkeys | 3 |
 | Lab 4 and the exercises below |  | 8 |
 
+### Watch a real login
+
+Keycloak is a free login server. This runs a practice copy on your own computer:
+
+```bash
+docker run --rm -p 127.0.0.1:8080:8080 \
+  -e KC_BOOTSTRAP_ADMIN_USERNAME=admin -e KC_BOOTSTRAP_ADMIN_PASSWORD=admin \
+  quay.io/keycloak/keycloak:latest start-dev
+```
+
+1. Open `http://localhost:8080` and log in as `admin` with `admin`
+2. Create a **realm** called `myrealm`. A realm is a separate set of users and apps
+3. In it, create a **user** called `myuser`. On the Credentials tab set a password and turn **Temporary** off
+4. Create a **client** called `myclient`. A client is an app that uses this login. Keep **Standard flow** on, set the valid redirect URI to `https://www.keycloak.org/app/*` and the web origin to `https://www.keycloak.org`
+5. Press F12, open **Network**, tick **Preserve log**, then go to [Keycloak's test app](https://www.keycloak.org/app/), press Save, and sign in as `myuser`
+
+Now find these in the traffic: the redirect with `code_challenge` and `state`, the return with `code`, and the request that swaps the code for a token. Match each one to the diagram above. Press Ctrl+C in the terminal when you're done, and everything is deleted.
+
+If your browser blocks the test page from reaching your computer, allow it when asked, or follow [Keycloak's own guide](https://www.keycloak.org/getting-started/getting-started-docker).
+
 ## Do this
 
 1. [Lab 4: Token checker](../labs/04-token-checker/README.md)
-2. Run Keycloak in Docker, create a user, log in to a test app with OpenID Connect and look at each redirect
+2. Do the Keycloak walkthrough above and save the three requests in your notes, with the secrets removed
 3. List every account you own that can reset another account. Secure those first
 
 For a full deep dive, see [How to become an IAM Architect](https://github.com/arafatomer66/iam-architect-roadmap).

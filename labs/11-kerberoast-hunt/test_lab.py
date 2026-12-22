@@ -39,6 +39,16 @@ class KerberoastHunt(unittest.TestCase):
         events = [event(i, f"svc-{i}") for i in (3, 0, 2, 1)]
         self.assertIn("x", lab.hunt(events))
 
+    def test_settings_are_used(self):
+        events = [event(m, f"svc-{m}") for m in (0, 4, 8)]
+        self.assertEqual(lab.hunt(events), {})
+        self.assertEqual(lab.hunt(events, min_services=3), {})
+        self.assertIn("x", lab.hunt(events, min_services=3, window_minutes=8))
+
+    def test_only_what_is_inside_the_window(self):
+        found = lab.hunt([event(i, f"svc-{i}") for i in range(4)] + [event(40, "svc-late", "0x17")])
+        self.assertEqual(found, {"x": {"services": ["svc-0", "svc-1", "svc-2", "svc-3"], "rc4": False}})
+
 
 if __name__ == "__main__":
     unittest.main()

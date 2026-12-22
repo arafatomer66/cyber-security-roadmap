@@ -36,6 +36,14 @@ class Links(HTMLParser):
             self._href = None
 
 
+def header(msg, name):
+    """One header as text. Python's parser can fail on headers an attacker broke on purpose. Done for you."""
+    try:
+        return str(msg[name] or "")
+    except Exception:
+        return next((str(v) for k, v in msg.raw_items() if k.lower() == name.lower()), "")
+
+
 def shown_host(text):
     """Return the host if the visible text looks like a link, otherwise None."""
     # TODO: "https://mail.shop.example/login" and "mail.shop.example" count, "click here" doesn't
@@ -44,7 +52,7 @@ def shown_host(text):
 
 def triage(raw):
     msg = message_from_bytes(raw, policy=policy.default)
-    # TODO: msg["From"], msg["Reply-To"], msg["Authentication-Results"]
+    # TODO: header(msg, "From"), header(msg, "Reply-To"), header(msg, "Authentication-Results")
     # TODO: msg.walk() gives every part. part.is_attachment(), part.get_filename(),
     #       part.get_payload(decode=True), part.get_content() will help
     # TODO: call links.close() after feed. And never crash: a broken link counts as host "unreadable"

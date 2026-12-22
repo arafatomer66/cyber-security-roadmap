@@ -17,6 +17,24 @@ Fill in `starter.py`:
 
 Skip any line that contains `scan:ignore`.
 
+## Hints
+
+One at a time, after you've tried.
+
+<details markdown="1">
+<summary>Entropy</summary>
+
+`Counter(text)` counts each character. For each count, `p = count / len(text)`, then add up `-p * math.log2(p)`. Empty text gives 0.
+
+</details>
+
+<details markdown="1">
+<summary>The general rule</summary>
+
+Catch the name, then `=` or `:`, then a quote, the value, and the same quote again. `(["'])(.{16,}?)\1` does the last part. Allow quotes around the name too, as in JSON.
+
+</details>
+
 ## Think about
 
 - You find a real key in an old commit. Why isn't deleting the file enough? What do you do first?

@@ -13,7 +13,27 @@ Write `audit(policy)` in `starter.py`. Return a sorted list of finding codes, wi
 | `NOT_ACTION` | The statement uses `NotAction` with resource `*`, which allows everything except what's listed |
 | `ESCALATION` | An action in `ESCALATION_ACTIONS` on resource `*` |
 
+A statement with `NotResource` counts as resource `*`, because it means "everything except these".
+
 Two traps from real policies: `Statement`, `Action` and `Resource` can each be a single value or a list, and action names aren't case sensitive.
+
+## Hints
+
+One at a time, after you've tried.
+
+<details markdown="1">
+<summary>Start with as_list</summary>
+
+`return value if isinstance(value, list) else [value]`. Then use it on `Statement`, `Action` and `Resource`.
+
+</details>
+
+<details markdown="1">
+<summary>Patterns like iam:Pass*</summary>
+
+The policy holds the pattern and your list holds the real names. So ask `fnmatch(real_name, pattern)`, both in lower case, for each real name.
+
+</details>
 
 ## Think about
 
@@ -21,4 +41,4 @@ Two traps from real policies: `Statement`, `Action` and `Resource` can each be a
 - This checker only looks at resource `*`. What about `iam:PassRole` on `arn:aws:iam::*:role/*`? Extend it
 - Why is `iam:PassRole` on `*` dangerous when it looks so harmless?
 
-This is a learning tool. It ignores conditions, denies and policy boundaries, which a real evaluation has to include.
+This is a learning tool. The escalation list is a good start and not complete. It ignores conditions, denies and policy boundaries, which a real evaluation has to include.

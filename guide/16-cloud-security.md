@@ -78,6 +78,15 @@ That covers the last 90 days of management events. Reading objects from a bucket
 
 **4. Deal with temporary credentials too.** If the key was used to assume a role, those sessions keep working after you turn the key off. Look for `AssumeRole` events, note the temporary key IDs they handed out (they start with `ASIA`), and search for those as well. Revoke the role's active sessions, which adds a policy denying anything issued before now.
 
+The key can also make temporary credentials **for the user itself**, with `GetSessionToken` or `GetFederationToken`. Search for both. Revoking a role does nothing to these, so block the user:
+
+```bash
+aws iam attach-user-policy --user-name deploy-bot \
+  --policy-arn arn:aws:iam::aws:policy/AWSDenyAll
+```
+
+Leave it there until the longest possible session has run out (36 hours for these two), or delete the user once you've replaced it.
+
 **5. Replace and prevent.** Give the workload a role instead of a key. Turn on secret scanning with push protection. Remove the key from git history if you like, but treat it as burned forever.
 
 ## Reading a policy like an attacker
@@ -147,10 +156,23 @@ CMD ["python", "app.py"]
 
 A small base image, only the files you need, not root. Add a `.dockerignore` so `.env` and `.git` never end up inside. For stricter setups, pin the base image to a digest.
 
+## Study this
+
+The page above is the map. This is where the learning happens.
+
+| Resource | Which part | Hours |
+|---|---|---|
+| AWS, [IAM best practices](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html) | All of it, then how policies are evaluated | 5 |
+| AWS, [Well-Architected security pillar](https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/welcome.html) | Identity, detection, incident response | 6 |
+| [Terraform for AWS](https://developer.hashicorp.com/terraform/tutorials/aws-get-started) | The whole get started series, **before** exercise 2 | 8 |
+| [flaws.cloud](http://flaws.cloud/) and [flaws2.cloud](http://flaws2.cloud/) | The first, then both paths of the second | 10 |
+| [Kubernetes security](https://kubernetes.io/docs/concepts/security/) | The overview and pod security | 3 |
+| Lab 6, your account as code, the leaked key drill |  | 18 |
+
 ## Do this
 
 1. [Lab 6: Policy auditor](../labs/06-policy-auditor/README.md)
-2. Secure your own account with the list above and write it as Terraform. Set the budget alert **first** and destroy resources when you're done
+2. Secure your own account with the list above. Then do the Terraform tutorial and rebuild it as code. Set the budget alert **first** and destroy resources when you're done
 3. Work through flaws.cloud
 
 ## You're ready when

@@ -7,7 +7,7 @@ Do this once, in week 1. It takes an evening. You can start module 01 with only 
 | Your computer | What works |
 |---|---|
 | 16 GB memory or more, 100 GB free | Everything here |
-| 8 GB memory | One virtual machine at a time. Use a hosted lab for the home SIEM and Active Directory |
+| 8 GB memory | One small virtual machine at a time. [Lab 13](labs/13-triage-queue/README.md) replaces the home SIEM and [Lab 11](labs/11-kerberoast-hunt/README.md) most of the Active Directory lab, both without a VM |
 | Less, or a locked work laptop | Browser based labs (TryHackMe, PortSwigger) plus the Python labs |
 | Mac with Apple silicon (M1 and later) | Nearly everything. See the notes below for Windows Server |
 
@@ -56,12 +56,16 @@ sudo apt install -y openssh-server net-tools nmap
 ip a                     # write down the address
 ```
 
-From your own computer, `ssh yourname@that-address` should now work.
+Now log in to it from your own computer's terminal, the way you'd reach a real server:
+
+- **UTM:** `ssh yourname@the-address-you-wrote-down`
+- **VirtualBox:** by default your computer can't reach the VM. Open Settings, Network, Port Forwarding, and add a rule: host IP `127.0.0.1`, host port `2222`, guest port `22`. Then run `ssh -p 2222 yourname@127.0.0.1`
 
 ## 3. A safe network
 
 ```mermaid
 flowchart LR
+    accTitle: Your computer connects virtual machines to the internet through NAT, and to each other through a host only network
     I["Internet"] --- H["Your computer"]
     H --- N["NAT: VM can download updates"]
     H --- O["Host only: VMs and your computer, nothing else"]
@@ -75,6 +79,20 @@ flowchart LR
 | **NAT** | Downloading updates and tools |
 | **Host only** | Attacking and defending. Nothing gets out |
 | **Bridged** | Almost never. It puts the VM on your home network with everyone else |
+
+**How to switch a VM to host only:**
+
+- **VirtualBox:** in the main window open the Network tool, go to the host only tab and press Create. Then in the VM's Settings, Network, set **Attached to** to the host only option
+- **UTM:** select the VM, press the settings button, choose Network and set **Network Mode** to Host Only
+
+Do your downloads on NAT first, then switch. To have **both** in VirtualBox, leave Adapter 1 on NAT and turn on Adapter 2 as host only.
+
+If `ip a` shows the new adapter without an address, tell Ubuntu to ask for one. Use the name you see, often `enp0s8`:
+
+```bash
+printf 'network:\n  version: 2\n  ethernets:\n    enp0s8:\n      dhcp4: true\n' | sudo tee /etc/netplan/60-hostonly.yaml
+sudo chmod 600 /etc/netplan/60-hostonly.yaml && sudo netplan apply
+```
 
 Rule: **a deliberately vulnerable machine only ever gets a host only network.** To check, run `ping -c 2 1.1.1.1` inside it. It should fail.
 
@@ -102,7 +120,17 @@ A container isn't as strong a wall as a VM. Never use one for real malware.
 Get trial copies of Windows from the Microsoft Evaluation Center, only when a module asks for it.
 
 - **Modules 01 and 10** need one Windows 10 or 11 machine. If you use Windows already, a VM of the same is best, but reading your own event log is fine
-- **Module 14** needs Windows Server. The normal trial image is for Intel and AMD processors. **On Apple silicon it's painfully slow,** so rent a small cloud VM by the hour or use a hosted Active Directory room instead. Delete the cloud VM the same day and set a budget alert first
+- **Module 14** needs Windows Server. The normal trial image is for Intel and AMD processors. **On Apple silicon it's painfully slow,** so rent a small cloud VM by the hour or use a hosted Active Directory room instead (TryHackMe has a beginner one called Active Directory Basics). Delete the cloud VM the same day and set a budget alert first
+
+### On an Apple silicon Mac
+
+| Module | What to do |
+|---|---|
+| 01 to 09 | Everything works with ARM Ubuntu in UTM |
+| 10 | Lab 13 works. Wazuh runs on ARM Linux. For Windows logs, use Windows 11 for ARM in UTM |
+| 12 | Static analysis works. Running Intel samples doesn't, so use a hosted sandbox |
+| 13 | Most downloadable targets are for Intel. Use UTM's Emulate (slow) or an online platform |
+| 14 | Lab 11, then a cloud VM by the hour or an online Active Directory room |
 
 ## Check yourself
 
@@ -120,5 +148,5 @@ Get trial copies of Windows from the Microsoft Evaluation Center, only when a mo
 | VM won't start, says virtualisation is off | Turn on VT-x or AMD-V in the BIOS |
 | VM installs but shows only a black screen on a Mac | You downloaded the Intel image. Get the ARM one |
 | `ssh: connection refused` | `sudo systemctl status ssh` in the VM. Not installed or not running |
-| `ssh: connection timed out` | Wrong address or wrong network type |
+| `ssh: connection timed out` | Wrong address or wrong network type. In VirtualBox, check the port forwarding rule |
 | `docker: permission denied` on Linux | Use `sudo`, or read Docker's notes on the `docker` group. Being in it is as good as root |

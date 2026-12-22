@@ -7,6 +7,10 @@ ESCALATION_ACTIONS = {
     "iam:attachrolepolicy",
     "iam:putrolepolicy",
     "iam:updateassumerolepolicy",
+    "iam:setdefaultpolicyversion",
+    "iam:addusertogroup",
+    "iam:updateloginprofile",
+    "iam:createloginprofile",
 }
 
 

@@ -15,6 +15,8 @@ class FixFirst(unittest.TestCase):
             ("today", dict(kev=True, exposed=True)),
             ("this_week", dict(kev=True)),
             ("this_week", dict(epss=0.10, sensitive=True)),
+            ("this_week", dict(epss=0.10, exposed=True)),
+            ("batch", dict(epss=0.09, exposed=True, sensitive=True)),
             ("batch", dict(epss=0.9)),
             ("normal_cycle", dict(cvss=7.0)),
             ("batch", dict(cvss=6.9)),

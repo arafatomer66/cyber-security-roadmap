@@ -7,7 +7,7 @@ Most roadmaps are a picture with fifty tool names on it. This one tells you what
 [![Read the site](https://img.shields.io/badge/read-the%20site-0a6b4a?style=for-the-badge)](https://arafatomer66.github.io/cyber-security-roadmap/)
 
 ![modules](https://img.shields.io/badge/modules-21-1f2430?style=flat-square)
-![labs](https://img.shields.io/badge/runnable%20labs-12-1f2430?style=flat-square)
+![labs](https://img.shields.io/badge/runnable%20labs-14-1f2430?style=flat-square)
 ![examples](https://img.shields.io/badge/worked%20examples-6-1f2430?style=flat-square)
 ![tracks](https://img.shields.io/badge/career%20tracks-6-1f2430?style=flat-square)
 ![license](https://img.shields.io/badge/license-CC%20BY%204.0-1f2430?style=flat-square)
@@ -93,7 +93,7 @@ Before you touch any hacking tool, read [Legal and ethics](LEGAL-AND-ETHICS.md).
 
 ## Everything else
 
-- [Labs](labs/README.md): twelve small Python labs with 80 tests, no installs beyond Python
+- [Labs](labs/README.md): fourteen small Python labs with 111 tests, no installs beyond Python
 - [Worked examples](examples/README.md): a finished threat model, pentest report, incident report, risk assessment, portfolio write up, and an attack, fix, detect project with code
 - [Projects](PROJECTS.md): portfolio projects for each track
 - [Certifications](CERTIFICATIONS.md): which ones, in what order, and which to skip

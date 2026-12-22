@@ -45,6 +45,16 @@ class LogDetective(unittest.TestCase):
                 "x from 192.168.10.21 port 22 ssh2 from 203.0.113.9 port 4000 ssh2")
         self.assertEqual(lab.parse_line(evil)["ip"], "203.0.113.9")
 
+    def test_an_ordinary_login_does_not_reset_the_count(self):
+        lines = ([line(f"08:00:0{i}", "Failed") for i in range(4)] + [line("08:00:10", "Accepted")]
+                 + [line(f"08:00:2{i}", "Failed") for i in range(4)] + [line("08:00:30", "Accepted")])
+        self.assertEqual([h["time"].second for h in lab.find_breakins(lines)], [30],
+                         "the attacker logged in to their own account in between")
+
+    def test_newer_ssh_and_key_logins(self):
+        new = "2026-03-02T08:00:00 web1 sshd-session[7]: Accepted publickey for bob from 203.0.113.9 port 1 ssh2: ED25519 SHA256:abc"
+        self.assertEqual(lab.parse_line(new)["ip"], "203.0.113.9")
+
 
 if __name__ == "__main__":
     unittest.main()

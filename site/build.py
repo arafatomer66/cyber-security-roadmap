@@ -103,6 +103,24 @@ def fix_links(body, src, page_out):
     return re.sub(r'href="([^"]*)"', swap, body)
 
 
+def chart_id(chart):
+    return hashlib.sha256(chart.encode()).hexdigest()[:10]
+
+
+def diagram(chart, src):
+    """The diagram drawn by site/diagrams.py, once for each theme. CSS shows the right one."""
+    label = re.search(r"accTitle: (.*)", chart)
+    if not label:
+        raise SystemExit(f"{src}: start the diagram with an accTitle line, for screen readers")
+    pictures = ""
+    for theme in ("light", "dark"):
+        path = SITE / "diagrams" / f"{chart_id(chart)}-{theme}.svg"
+        if not path.exists():
+            raise SystemExit(f"{src}: diagram changed. Run python3 site/diagrams.py first")
+        pictures += f'<div class="only-{theme}">{path.read_text().strip()}</div>'
+    return f'<div class="diagram" role="img" aria-label="{esc(label[1].strip())}">{pictures}</div>'
+
+
 def slug(value, sep="-"):
     """Same anchors as GitHub, so links work in both places."""
     return re.sub(r"[^\w\- ]", "", value.lower()).strip().replace(" ", sep)
@@ -118,19 +136,23 @@ def render(src):
         return f"\n\nMERMAID{len(mermaid) - 1}\n\n"
     text = re.sub(r"```mermaid\n(.*?)```", keep, text, flags=re.S)
     md = markdown.Markdown(
-        extensions=["tables", "fenced_code", "codehilite", "toc", "sane_lists"],
+        extensions=["tables", "fenced_code", "codehilite", "toc", "sane_lists", "md_in_html"],
         extension_configs={
             "codehilite": {"guess_lang": False, "css_class": "code"},
             "toc": {"slugify": slug, "toc_depth": "2-3"},
         }, tab_length=2)
     body = md.convert(text)
     for i, chart in enumerate(mermaid):
-        body = body.replace(f"<p>MERMAID{i}</p>", f'<pre class="mermaid">{esc(chart)}</pre>')
-    body = body.replace("<table>", '<div class="table" tabindex="0" role="region" aria-label="Table"><table>')
+        body = body.replace(f"<p>MERMAID{i}</p>", diagram(chart, src))
+    body = body.replace("<table>", '<div class="table" tabindex="0" role="group" aria-label="Table, scrolls sideways"><table>')
     body = body.replace("</table>", "</table></div>")
     body = re.sub(r"<li>\s*(?:<p>)?\[ \] ", '<li class="box">', body)
     body = re.sub(r'(<h2 id="do-this">.*?</h2>\s*)<ol>', r'\1<ol class="todo">', body, flags=re.S)
     return body, md.toc_tokens
+
+
+def no_strip(body):
+    return re.sub(r"^\s*<blockquote>\s*<p>[^\n]*<strong>Time:</strong>.*?</blockquote>", "", body, count=1, flags=re.S)
 
 
 def meta_strip(body):
@@ -189,7 +211,7 @@ def doc_page(src, version):
     page_out = out_path(src)
     body, tokens = render(src)
     index = search_rows(src, body, page_out)
-    description = description_of(body)
+    description = description_of(no_strip(body))
     body = fix_links(meta_strip(body), src, page_out)
     section = next(name for name, pages in NAV if src in pages)
     i = PAGES.index(src)
@@ -269,9 +291,9 @@ def main():
         shutil.rmtree(OUT)
     (OUT / "assets").mkdir(parents=True)
     css = (SITE / "style.css").read_text()
-    css += HtmlFormatter(style="friendly").get_style_defs(".code").replace("background: #f0f0f0;", "")
+    css += re.sub(r"\.code \{ background: #\w+;?", ".code {", HtmlFormatter(style="xcode").get_style_defs(".code"))
     dark = HtmlFormatter(style="github-dark").get_style_defs('[data-theme="dark"] .code')
-    css += "\n" + "\n".join(l for l in dark.splitlines() if l.startswith("[data-theme") and "background: #0d1117" not in l)
+    css += "\n@media screen {\n" + "\n".join(l for l in dark.splitlines() if l.startswith("[data-theme") and "background: #0d1117" not in l) + "\n}\n"
     js = (SITE / "app.js").read_text()
     version = hashlib.sha256((css + js).encode()).hexdigest()[:8]
     (OUT / "assets/style.css").write_text(css)
@@ -290,11 +312,17 @@ def main():
     (OUT / "assets/search.json").write_text(json.dumps(rows, ensure_ascii=False, separators=(",", ":")))
     missing = f'<article class="doc"><h1>That page isn\'t here</h1><div class="prose"><p>It may have moved. Try the search, or go back to <a href="{URL}">the start</a>.</p></div></article>'
     page = shell("Page not found", "Page not found", missing, "404.html", "is-doc", sidebar(None, "404.html"), version)
-    (OUT / "404.html").write_text(page.replace('<head>', f'<head><base href="{URL}">', 1))
+    page = re.sub(r'(href|src|data-root)="(?!https?:|#|data:|mailto:)(?:\./)?([^"]*)"', rf'\1="{URL}\2"', page)
+    (OUT / "404.html").write_text(page)
     urls = [""] + [re.sub(r"(^|/)index\.html$", r"\1", out_path(p)) for p in PAGES]
     (OUT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
         + "".join(f"<url><loc>{URL}{u}</loc></url>" for u in urls) + "</urlset>\n")
+    for path in OUT.rglob("*.html"):
+        ids = re.findall(r'<(?!svg|g |path|marker|defs|rect|line)[a-z0-9]+ [^>]*?\bid="([^"]+)"', path.read_text())
+        twice = {i for i in ids if ids.count(i) > 1}
+        if twice:
+            raise SystemExit(f"{path}: these ids appear twice: {twice}")
     print(f"Built {len(PAGES) + 1} pages")
 
 

@@ -11,13 +11,13 @@ On 3 March a phishing email led two staff members to a fake login page, and an a
 | Time | What happened | Source |
 |---|---|---|
 | 02:12 | Phishing email reaches Sadia and Karim | Mail |
-| 02:20 | Sadia opens the link and types her password and app code into the fake page | Mail, interview |
-| 02:26 | **Attacker logs in as Sadia** from 203.0.113.77 | SSO |
+| 02:20 | Sadia opens the link, then gets a phone call | Mail, interview |
+| 02:26 | She types her password and app code into the fake page. Seconds later the **attacker logs in as Sadia** from 203.0.113.77 | Interview, SSO |
 | 02:28 | Attacker adds their own MFA device | SSO |
 | 02:31 | Mail rule created that hides anything with "invoice" | Mail |
 | 02:41 | `supplier-bank-details.xlsx` downloaded | Files |
 | 02:44 | `customer-export-2025.csv` downloaded | Files |
-| 02:50 | **Attacker logs in as Karim** from the same address | SSO |
+| 02:50 | Karim fills in the same fake page. **Attacker logs in as Karim** from the same address | Interview, SSO |
 | 03:40 | Sadia notices missing emails and calls the help desk | Interview |
 | 03:50 | Help desk ends Sadia's sessions. **Incident declared** | SSO |
 | 04:05 | Search for the attacker's address finds Karim's account too | SSO |
@@ -43,7 +43,7 @@ The customer file held 1,912 names and email addresses. No passwords or card dat
 
 ## Why it was possible
 
-- **App codes can be phished.** The fake page passed Sadia's password and code to the real login within seconds
+- **App codes can be phished.** The fake page passed each password and code to the real login within seconds, before the code ran out
 - **Adding an MFA device needed nothing extra** once logged in
 - **No alert on a new country plus a new MFA device**
 - **The customer export sat in a shared folder** for a year after it was needed

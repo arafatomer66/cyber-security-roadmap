@@ -12,6 +12,24 @@ Fill in `starter.py`:
 
 Then run `python3 starter.py` to time both kinds of hash.
 
+## Hints
+
+One at a time, after you've tried.
+
+<details markdown="1">
+<summary>Cracking</summary>
+
+Hash each word the same way and compare: `hashlib.sha256(word.encode()).hexdigest()`.
+
+</details>
+
+<details markdown="1">
+<summary>Storing</summary>
+
+`.hex()` turns bytes into text, `bytes.fromhex()` turns it back. Put a `$` in between and use `split("$")` later.
+
+</details>
+
 ## Think about
 
 - How many SHA-256 guesses fit in the time of one scrypt guess? Attackers with graphics cards are far faster than your laptop

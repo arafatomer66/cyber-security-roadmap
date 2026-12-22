@@ -9,6 +9,10 @@ ESCALATION_ACTIONS = {
     "iam:attachrolepolicy",
     "iam:putrolepolicy",
     "iam:updateassumerolepolicy",
+    "iam:setdefaultpolicyversion",
+    "iam:addusertogroup",
+    "iam:updateloginprofile",
+    "iam:createloginprofile",
 }
 
 
@@ -21,7 +25,9 @@ def as_list(value):
 def audit(policy):
     findings = set()
     for statement in as_list(policy.get("Statement")):
-        if statement.get("Effect") != "Allow" or "*" not in as_list(statement.get("Resource")):
+        # NotResource means "everything except these", which is nearly everything
+        wide = "NotResource" in statement or "*" in as_list(statement.get("Resource"))
+        if statement.get("Effect") != "Allow" or not wide:
             continue
         if "NotAction" in statement:
             findings.add("NOT_ACTION")

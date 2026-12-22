@@ -4,7 +4,7 @@ This is the size and style to aim for in your own portfolio. It's based on [Lab 
 
 ---
 
-# Catching password guessing that worked
+## Catching password guessing that worked
 
 **In short:** I wrote a detection for SSH password guessing that only fires when the attacker gets in. On my sample log it finds the one real break in and stays quiet on two harmless cases.
 

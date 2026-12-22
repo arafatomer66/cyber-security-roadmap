@@ -36,6 +36,13 @@ class SecretScanner(unittest.TestCase):
     def test_short_values_are_left_alone(self):
         self.assertEqual(lab.scan('pin_token = "q7RzP2mXv9LkT4w"'), [])
 
+    def test_first_rule_wins(self):
+        self.assertEqual(lab.scan(f'secret_key = "{FAKE_AWS}"'), [(1, "AWS_KEY_ID")])
+        self.assertEqual(lab.scan(f'private_key = "{PEM}"'), [(1, "PRIVATE_KEY")])
+
+    def test_entropy_limit(self):
+        self.assertEqual(lab.scan('api_key = "abcdefghijabcdef"'), [], "3.25 bits is under the limit of 3.5")
+
 
 if __name__ == "__main__":
     unittest.main()

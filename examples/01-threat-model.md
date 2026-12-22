@@ -8,10 +8,11 @@ Customers can ask for a refund from their order page. Support approves it, and t
 
 ```mermaid
 flowchart LR
-    C["Customer browser"] -->|"1. ask for refund"| A["Shop API"]
-    S["Support portal"] -->|"2. approve"| A
-    A -->|"3. refund call"| P["Payment provider"]
-    P -->|"4. webhook: done"| A
+    accTitle: How a refund moves between the customer, support, our API, the payment provider and the database
+    C["Customer browser"] -->|"1: ask for refund"| A["Shop API"]
+    S["Support portal"] -->|"2: approve"| A
+    A -->|"3: refund call"| P["Payment provider"]
+    P -->|"4: webhook: done"| A
     A --> D[("Orders database")]
 ```
 

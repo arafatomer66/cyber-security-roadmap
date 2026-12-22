@@ -13,6 +13,24 @@ A tiny shop with two real bugs. Break it first, then fix it. It runs on an in me
 
 (The shop stores plain passwords to keep the lab short. You did Lab 3, so you know what's wrong with that.)
 
+## Hints
+
+One at a time, after you've tried.
+
+<details markdown="1">
+<summary>Breaking the login</summary>
+
+What does the query look like if the name contains a `'`? In SQL, `--` turns the rest of the line into a comment.
+
+</details>
+
+<details markdown="1">
+<summary>Fixing both</summary>
+
+Use `?` in the query and pass the values separately, like `get_order_bad` does. That alone doesn't fix the order. What else has to be true about the row?
+
+</details>
+
 ## Think about
 
 - Why is removing the quote character a bad fix? Try it, and see what happens to the customer called o'brien

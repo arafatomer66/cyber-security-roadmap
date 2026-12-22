@@ -50,6 +50,11 @@ class PhishingTriage(unittest.TestCase):
         self.assertEqual(self.html_mail('<a href="http://evil.example">bank.example'),
                          [("bank.example", "evil.example")])
 
+    def test_broken_headers_do_not_crash(self):
+        for sender in (b"a@[", b"<", b"@", b"\"", b"=?utf-8?q?=ff?= <x@y.example", b"a@b@c", b"\xff\xfe@x"):
+            with self.subTest(sender):
+                lab.triage(b"From: " + sender + b"\r\nReply-To: " + sender + b"\r\n\r\nhi")
+
 
 if __name__ == "__main__":
     unittest.main()

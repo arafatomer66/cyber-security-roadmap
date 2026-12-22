@@ -135,6 +135,19 @@ trivy fs --scanners vuln .     # known problems in dependencies
 | Month 2 | Secret scanning, dependency updates, and a way to ask security a question |
 | Month 3 | Threat model the riskiest app with its team. Pick one bug class to get rid of |
 
+## Study this
+
+The page above is the map. This is where the learning happens.
+
+| Resource | Which part | Hours |
+|---|---|---|
+| [OWASP Code Review Guide](https://owasp.org/www-project-code-review-guide/) | Method, then the parts on injection and authorisation | 6 |
+| [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/) | Level 1. Check one app you wrote against it | 6 |
+| [Semgrep's rule docs](https://semgrep.dev/docs/writing-rules/overview) | Pattern syntax, then write two rules | 6 |
+| [SLSA](https://slsa.dev/) | The overview and the threats page | 2 |
+| PortSwigger, access control and injection | Read the source of each bug and write the fix | 10 |
+| Lab 10, your pipeline and your authorisation tests |  | 20 |
+
 ## Do this
 
 1. [Lab 10: Secret scanner](../labs/10-secret-scanner/README.md)

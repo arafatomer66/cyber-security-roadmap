@@ -112,10 +112,23 @@ Store who may read each document next to its embedding, and filter on it **insid
 - Prefer model formats that only hold weights, such as safetensors. Python pickle files can run code when loaded
 - Coding agents: run them in a sandbox, without production credentials, and review what they change
 
+## Study this
+
+The page above is the map. This is where the learning happens.
+
+| Resource | Which part | Hours |
+|---|---|---|
+| [OWASP Top 10 for LLM applications](https://genai.owasp.org/llm-top-10/) | All ten | 4 |
+| PortSwigger, [web LLM attacks](https://portswigger.net/web-security/llm-attacks) | The page and its labs | 6 |
+| Simon Willison, [the lethal trifecta](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) | All of it. Short and clear | 1 |
+| [Gandalf](https://gandalf.lakera.ai/) | As far as you get in two hours | 2 |
+| [MITRE ATLAS](https://atlas.mitre.org/) | Read three case studies | 3 |
+| Lab 9, then your chatbot: build, attack, fix, measure |  | 24 |
+
 ## Do this
 
 1. [Lab 9: Safe agent](../labs/09-safe-agent/README.md)
-2. Build a small document chatbot with one tool. Attack it with a poisoned document
+2. Run the [practice chatbot](../examples/chatbot/README.md). It's 80 lines, it runs a small model on your own computer for free, and one of its documents is poisoned. Then build your own version with a different tool
 3. Fix it with the controls above and measure the success rate before and after
 4. Write it up. Not many junior candidates have this
 
