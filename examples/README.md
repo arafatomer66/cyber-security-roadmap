@@ -11,8 +11,6 @@ It's hard to write a good report if you've never seen one. These are finished do
 | 5 | [Portfolio write up: a detection](05-detection-write-up.md) | Modules 10 and 19, Lab 1 |
 | 6 | [Attack, fix, detect](06-attack-fix-detect.md), with code that runs | Modules 07, 10 and 15 |
 
-There's also a [practice chatbot](chatbot/README.md) to attack in module 17.
-
 The first four tell one story. The threat model asks a question nobody answered, the pentest finds the hole, the incident shows a different weakness, and the risk assessment turns it all into a plan with owners and dates.
 
 **How to use them:** write your own version first, then compare. Each one ends with notes on why it's written that way.

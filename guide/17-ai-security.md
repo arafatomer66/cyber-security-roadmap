@@ -128,7 +128,7 @@ The page above is the map. This is where the learning happens.
 ## Do this
 
 1. [Lab 9: Safe agent](../labs/09-safe-agent/README.md)
-2. Run the [practice chatbot](../examples/chatbot/README.md). It's 80 lines, it runs a small model on your own computer for free, and one of its documents is poisoned. Then build your own version with a different tool
+2. Build a small document chatbot with one tool, and attack it with a poisoned document. Start from Lab 9 and swap `fake_model` for a real one. A small model in [Ollama](https://ollama.com/) runs free on your own computer (about 1 GB to download). With a paid API, set a spending limit first
 3. Fix it with the controls above and measure the success rate before and after
 4. Write it up. Not many junior candidates have this
 

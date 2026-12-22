@@ -96,7 +96,7 @@ One track, twelve weeks. Every track has a check halfway, so you find out early 
 | Weeks | What | You end up with |
 |---|---|---|
 | 35 to 37 | [Module 15](guide/15-appsec-and-devsecops.md): reviewing code and the test that matters most | A code review with five comments, one authorisation test |
-| 38 to 41 | [Module 17](guide/17-ai-security.md), Lab 9, the [practice chatbot](examples/chatbot/README.md) | **Halfway check:** a bot attacked, with a measured success rate |
+| 38 to 41 | [Module 17](guide/17-ai-security.md), Lab 9, then a small chatbot of your own | **Halfway check:** a bot attacked, with a measured success rate |
 | 42 to 46 | Two [projects](PROJECTS.md) | Before and after numbers, a threat model, two write ups |
 
 **Checkpoint for everyone:** two finished projects in your track, each with a report a stranger can follow.
