@@ -40,6 +40,7 @@ Before you touch any hacking tool, read [Legal and ethics](LEGAL-AND-ETHICS.md).
 ## The course
 
 ### Phase 1: Foundations
+
 | # | Module | You'll be able to |
 |---|---|---|
 | 00 | [The field and its jobs](guide/00-the-field.md) | Choose a direction with open eyes |
@@ -48,6 +49,7 @@ Before you touch any hacking tool, read [Legal and ethics](LEGAL-AND-ETHICS.md).
 | 03 | [Scripting and SQL](guide/03-scripting-and-sql.md) | Automate a boring security task |
 
 ### Phase 2: Security core
+
 | # | Module | You'll be able to |
 |---|---|---|
 | 04 | [Security fundamentals](guide/04-security-fundamentals.md) | Threat model a real system |
@@ -55,6 +57,7 @@ Before you touch any hacking tool, read [Legal and ethics](LEGAL-AND-ETHICS.md).
 | 06 | [Identity and access](guide/06-identity-and-access.md) | Explain login, tokens and least privilege |
 
 ### Phase 3: Hands on security
+
 | # | Module | You'll be able to |
 |---|---|---|
 | 07 | [Web and API security](guide/07-web-and-api-security.md) | Find and fix the OWASP Top 10 |
@@ -63,6 +66,7 @@ Before you touch any hacking tool, read [Legal and ethics](LEGAL-AND-ETHICS.md).
 | 10 | [Logging and detection](guide/10-logging-and-detection.md) | Write a detection and triage its alerts |
 
 ### Phase 4: Specialise
+
 | # | Module | Track |
 |---|---|---|
 | 11 | [Incident response and forensics](guide/11-incident-response.md) | Blue |
@@ -75,6 +79,7 @@ Before you touch any hacking tool, read [Legal and ethics](LEGAL-AND-ETHICS.md).
 | 18 | [Governance, risk and compliance](guide/18-grc.md) | GRC |
 
 ### Phase 5: Career
+
 | # | Module | You'll be able to |
 |---|---|---|
 | 19 | [Getting the job](guide/19-getting-the-job.md) | Apply with proof, not claims |
