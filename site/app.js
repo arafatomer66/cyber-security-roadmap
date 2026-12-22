@@ -34,42 +34,89 @@
 
   // Progress, kept in this browser only
   var done = store.get("csr-done", {});
-  var trackable = $$(".side a[data-page]").map(function (a) { return a.dataset.page; })
-    .filter(function (p) { return /^(guide\/|labs\/\d)/.test(p); });
-  function paint() {
-    $$("a[data-page]").forEach(function (a) { a.classList.toggle("is-done", !!done[a.dataset.page]); });
-    var n = trackable.filter(function (p) { return done[p]; }).length;
-    var box = $(".progress");
-    box.hidden = n === 0;
-    $("b", box).textContent = n + " of " + trackable.length;
-    $("span", box).style.transform = "scaleX(" + n / trackable.length + ")";
-    $$("[data-done]").forEach(function (b) {
-      var on = !!done[b.dataset.done];
-      b.setAttribute("aria-pressed", String(on));
-      $("span", b).textContent = on ? "Done" : "Mark as done";
-    });
-    var resume = $(".resume");
-    if (resume && n) {
-      var next = trackable.filter(function (p) { return !done[p] && p.indexOf("guide/") === 0; })[0];
-      var link = next && $('.side a[data-page="' + next + '"]');
-      if (link) {
-        resume.hidden = false;
-        resume.textContent = "Welcome back. Next up: ";
-        var a = document.createElement("a");
-        a.href = link.getAttribute("href");
-        a.textContent = link.textContent;
-        resume.appendChild(a);
-      }
+  var track = store.get("csr-track", "");
+  var steps = $$(".side a[data-page]").map(function (a) {
+    return { page: a.dataset.page, tracks: (a.dataset.tracks || "").split(" ").filter(Boolean), href: a.getAttribute("href"), title: $("span", a).textContent };
+  });
+  var choose = { title: "Choose your track", href: root + "index.html#tracks" };
+  // Everyone takes the shared modules. Track modules count once you've picked that track.
+  function mine(s) { return !s.tracks.length || s.tracks.indexOf(track) >= 0; }
+  function after(list) {
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].tracks.length && !track) return choose;
+      if (mine(list[i]) && !done[list[i].page]) return list[i];
     }
   }
-  $$("[data-done]").forEach(function (b) {
+  function paint() {
+    var plan = steps.filter(mine);
+    var n = plan.filter(function (s) { return done[s.page]; }).length;
+    $$("a[data-page]").forEach(function (a) {
+      var on = !!done[a.dataset.page];
+      var extra = !!track && !!a.dataset.tracks && a.dataset.tracks.split(" ").indexOf(track) < 0;
+      a.classList.toggle("is-done", on);
+      a.classList.toggle("extra", extra);
+      var mark = $(".tickmark", a);
+      mark.setAttribute("role", "img");
+      mark.setAttribute("aria-label", on ? "Finished" : extra ? "Not in your track" : "Not finished");
+    });
+    $$(".progress").forEach(function (box) {
+      $(".count", box).textContent = n + " of " + plan.length;
+      $("i > span", box).style.transform = "scaleX(" + n / plan.length + ")";
+    });
+    $$(".pick").forEach(function (b) {
+      var on = b.dataset.track === track;
+      b.setAttribute("aria-pressed", String(on));
+      b.textContent = on ? "Your track" : "Choose";
+    });
+    $$("[data-undo]").forEach(function (b) { b.hidden = !done[b.dataset.undo]; });
+    $$("[data-finish]").forEach(function (a) {
+      a.firstChild.textContent = done[a.dataset.finish] ? "Continue" : "Complete and continue";
+      var at = steps.map(function (s) { return s.page; }).indexOf(a.dataset.finish);
+      if (steps[at].tracks.length && !track) return;
+      var next = after(steps.slice(at + 1));
+      if (!next) return;
+      a.href = next.href;
+      $(".after").textContent = "Next: " + next.title;
+    });
+    $$("details.part").forEach(function (d) {
+      var all = $$("a[data-page]:not(.extra)", d), ready = all.filter(function (a) { return done[a.dataset.page]; }).length;
+      var facts = $("summary small", d);
+      facts.dataset.text = facts.dataset.text || facts.textContent;
+      d.classList.toggle("started", ready > 0);
+      facts.textContent = ready ? ready + " of " + all.length + " finished" : facts.dataset.text;
+    });
+    // Course page: the big button always goes to the next thing to do
+    var go = $(".continue");
+    if (!go || !n) return;
+    var next = after(steps) || { title: "You finished the course", href: "PROJECTS.html", end: true };
+    $(".upnext small", go.parentNode).textContent = next.end ? "All done" : "Up next";
+    $(".upnext b", go.parentNode).textContent = next.title;
+    go.firstChild.textContent = next.end ? "See the projects" : "Continue";
+    go.href = next.href;
+    return next;
+  }
+  $$("[data-finish]").forEach(function (a) {
+    a.addEventListener("click", function () { done[a.dataset.finish] = 1; store.set("csr-done", done); paint(); });
+  });
+  $$("[data-undo]").forEach(function (b) {
     b.addEventListener("click", function () {
-      if (done[b.dataset.done]) delete done[b.dataset.done]; else done[b.dataset.done] = 1;
+      delete done[b.dataset.undo];
       store.set("csr-done", done);
+      paint();
+      $("[data-finish]").focus();
+    });
+  });
+  $$(".pick").forEach(function (b) {
+    b.addEventListener("click", function () {
+      track = track === b.dataset.track ? "" : b.dataset.track;
+      store.set("csr-track", track);
       paint();
     });
   });
-  paint();
+  var upNext = paint();
+  if (upNext) $$("details.part").forEach(function (d) {
+    d.open = $$("a[data-page]", d).some(function (a) { return a.dataset.page === upNext.page; });
+  });
 
   // Tick boxes for "Do this" lists
   var key = "csr-todo:" + location.pathname.replace(/index\.html$/, "");

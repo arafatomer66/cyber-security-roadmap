@@ -25,7 +25,7 @@
   <button class="iconbtn menu" aria-label="Menu" aria-expanded="false" aria-controls="site-pages">{{icon:list}}{{icon:x}}</button>
   <a class="brand" href="{{root}}"><img src="{{root}}assets/favicon.svg" alt="" width="26" height="26">Cyber Security Roadmap</a>
   <nav class="topnav" aria-label="Main">
-    <a href="{{roadmap}}">Plan</a><a href="{{root}}#course">Course</a><a href="{{labs}}">Labs</a><a href="{{examples}}">Examples</a>
+    <a href="{{root}}#course">Syllabus</a><a href="{{roadmap}}">Schedule</a><a href="{{labs}}">Labs</a><a href="{{examples}}">Examples</a>
   </nav>
   <button class="searchbtn" aria-haspopup="dialog">{{icon:magnifying-glass}}<span>Search</span><kbd>/</kbd></button>
   <button class="iconbtn theme" aria-label="Switch between light and dark">{{icon:sun}}{{icon:moon}}</button>
@@ -33,7 +33,7 @@
 </header>
 <div class="frame">
   <aside class="side" id="site-pages" aria-label="All pages">
-    <div class="progress" hidden><p><b></b> done</p><i><span></span></i></div>
+    <div class="progress"><p><b>Course progress</b><span class="count">0%</span></p><i><span></span></i></div>
     <nav aria-label="All pages">{{nav}}</nav>
   </aside>
   <main id="content">{{content}}</main>

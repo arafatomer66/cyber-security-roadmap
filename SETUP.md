@@ -30,6 +30,9 @@ On Windows, type `python` instead of `python3`.
 You'll keep notes and projects in Git from day one. This is all you need for now:
 
 ```bash
+cd ~                     # out of the course folder
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
 git init my-security-notes && cd my-security-notes
 echo "# My notes" > README.md
 git status               # what changed?
@@ -37,6 +40,8 @@ git add README.md        # choose what goes in the next save
 git commit -m "Start my notes"
 git log --oneline        # history
 ```
+
+Your name and email end up in every commit, for everyone to see. GitHub can give you a private address for this, under Settings, Emails.
 
 To put it online, follow GitHub's [Hello World](https://docs.github.com/en/get-started/start-your-journey/hello-world). Remember that history is forever: a password you commit and then delete is still in there.
 

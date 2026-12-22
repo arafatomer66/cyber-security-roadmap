@@ -36,12 +36,12 @@ ROUTES = [
     ("Already in IT", [6, 6, 10, 9, 4], "ROADMAP.md", "the-it-route"),
 ]
 TRACKS = [
-    ("shield-check", "Blue team", "Watch, investigate, respond", "guide/11-incident-response.md"),
-    ("sword", "Red team", "Test systems with permission, then report", "guide/13-penetration-testing.md"),
-    ("code", "AppSec", "Help developers ship safer code", "guide/15-appsec-and-devsecops.md"),
-    ("cloud", "Cloud security", "Permissions, guardrails, automation", "guide/16-cloud-security.md"),
-    ("scales", "Risk and compliance", "Turn findings into decisions", "guide/18-grc.md"),
-    ("robot", "AI security", "Break and protect AI apps and agents", "guide/17-ai-security.md"),
+    ("shield-check", "Blue team", "Watch, investigate, respond", [11, 12, 14]),
+    ("sword", "Red team", "Test systems with permission, then report", [13, 14]),
+    ("code", "AppSec", "Help developers ship safer code", [15]),
+    ("cloud", "Cloud security", "Permissions, guardrails, automation", [16]),
+    ("scales", "Risk and compliance", "Turn findings into decisions", [18]),
+    ("robot", "AI security", "Break and protect AI apps and agents", [15, 17]),
 ]
 
 
@@ -53,15 +53,29 @@ GUIDE = [str(p.relative_to(ROOT)) for p in sorted((ROOT / "guide").glob("*.md"))
 LABS = [str(p.relative_to(ROOT)) for p in sorted((ROOT / "labs").glob("*/README.md"))]
 EXAMPLES = [str(p.relative_to(ROOT)) for p in sorted((ROOT / "examples").glob("0*.md"))]
 NAV = [("Start here", ["SETUP.md", "ROADMAP.md", "SKILLS-MATRIX.md", "LEGAL-AND-ETHICS.md"])]
-NAV += [(name, [GUIDE[i] for i in idx]) for name, _, idx in PHASES]
+# Each lab sits right after the module that teaches it. A new lab needs a line here.
+LAB_AFTER = {3: [1, 2], 5: [3], 6: [4], 7: [14, 5], 8: [12], 10: [13], 11: [7, 8], 14: [11], 15: [10], 16: [6], 17: [9]}
+
+
+def lab(number):
+    return next(p for p in LABS if p.startswith(f"labs/{number:02}-"))
+
+
+def steps(modules):
+    """Modules and their labs, in the order you'd take them."""
+    return [p for i in modules for p in [GUIDE[i]] + [lab(n) for n in LAB_AFTER.get(i, [])]]
+
+
+NAV += [(name, steps(idx)) for name, _, idx in PHASES]
 NAV += [
-    ("Labs", ["labs/README.md"] + LABS),
     ("Worked examples", ["examples/README.md"] + EXAMPLES),
-    ("Reference", ["PROJECTS.md", "CERTIFICATIONS.md", "INTERVIEW.md", "RESOURCES.md", "GLOSSARY.md"]),
+    ("Reference", ["labs/README.md", "PROJECTS.md", "CERTIFICATIONS.md", "INTERVIEW.md", "RESOURCES.md", "GLOSSARY.md"]),
 ]
 NAV = [(name, [p for p in pages if (ROOT / p).exists()]) for name, pages in NAV]
 PAGES = [p for _, pages in NAV for p in pages]
-TITLES = {p: re.sub(r"^(Example|Lab) (\d+): ", r"\2. ", title_of(p)) for p in PAGES}
+if sorted(p for p in PAGES if p in LABS) != LABS:
+    raise SystemExit("A lab is missing from LAB_AFTER, or in it twice")
+TITLES = {p: re.sub(r"^((Example|Lab) \d+: |\d+\. )", "", title_of(p)) for p in PAGES}
 TITLES.update({"labs/README.md": "All labs", "examples/README.md": "All examples"})
 
 
@@ -75,9 +89,41 @@ def href(target, page_out):
     return re.sub(r"(^|/)index\.html$", r"\1", path) or "./"
 
 
+def label(src):
+    """Module 06, Lab 3 or Example 2. Empty for other pages."""
+    m = re.match(r"(?:(Example|Lab) (\d+): |(\d+)\. )", title_of(src))
+    return "" if not m else f"Module {m[3]}" if m[3] else f"{m[1]} {m[2]}"
+
+
+def slug(name):
+    return name.lower().replace(" ", "-")
+
+
+def track_of(src):
+    """The tracks a module or lab belongs to, as an attribute. Empty for pages everyone needs."""
+    names = [slug(n) for _, n, _, idx in TRACKS if src in steps(idx)]
+    return f' data-tracks="{" ".join(names)}"' if names else ""
+
+
+def hours(src):
+    """(shortest, longest) in hours from the Time line, or None."""
+    m = re.search(r"\*\*Time:\*\* (\d+)(?: to (\d+))? hours", (ROOT / src).read_text())
+    return (int(m[1]), int(m[2] or m[1])) if m else None
+
+
+def length(src):
+    if src in LABS:
+        return "Lab"
+    h = hours(src)
+    return "" if not h else f"{h[0]} h" if h[0] == h[1] else f"{h[0]}-{h[1]} h"
+
+
 def icon(name):
     svg = (SITE / "assets/icons" / f"{name}.svg").read_text()
     return svg.replace("<svg ", '<svg class="i" aria-hidden="true" ', 1)
+
+
+TICK = f'<i class="tickmark">{icon("check")}</i>'
 
 
 def esc(text):
@@ -156,33 +202,56 @@ def no_strip(body):
 
 
 def meta_strip(body):
-    """Turn the first '> **Time:** ...' line of a module into a tidy strip."""
+    """Turn the first '> **Time:** ...' line of a module into lesson facts and a goal."""
     m = re.match(r"\s*<blockquote>\s*<p>(.*?)</p>\s*</blockquote>", body, re.S)
     if not m or "<strong>Time:</strong>" not in m[1]:
-        return body
-    items = []
+        return "", body
+    facts = goal = ""
     for part in re.split(r"\s+·\s+", m[1].strip()):
         k = re.match(r"<strong>(.*?):</strong>\s*(.*)", part, re.S)
-        if k:
-            items.append(f"<div><dt>{k[1]}</dt><dd>{k[2][:1].upper() + k[2][1:]}</dd></div>")
-    return f'<dl class="meta">{"".join(items)}</dl>' + body[m.end():]
+        text = k[2][:1].upper() + k[2][1:]
+        if k[1].startswith("You"):
+            goal = f'<div class="goal">{icon("target")}<p><b>By the end you can</b> {k[2]}.</p></div>'
+        else:
+            facts += f"<div><dt>{k[1]}</dt><dd>{text}</dd></div>"
+    return f'<dl class="facts">{facts}</dl>{goal}', body[m.end():]
+
+
+BOXES = {"study-this": "book-open", "do-this": "list-checks", "youre-ready-when": "flag", "youre-ready-to-move-on-when": "flag"}
+
+
+def boxes(body):
+    """Put the study, exercise and checkpoint parts of a lesson in their own panels."""
+    parts = re.split(r'(?=<h2 id=")', body)
+    for i, part in enumerate(parts):
+        m = re.match(r'<h2 id="([^"]+)">(.*?)</h2>', part, re.S)
+        if m and m[1] in BOXES:
+            rest = part[m.end():]
+            if BOXES[m[1]] == "flag":
+                rest = rest.replace("<ul>", '<ul class="todo">', 1)
+            parts[i] = f'<section class="panel"><h2 id="{m[1]}">{icon(BOXES[m[1]])}{m[2]}</h2>{rest}</section>'
+    return "".join(parts)
 
 
 def sidebar(current, page_out):
     parts = []
     for name, pages in NAV:
-        links = "".join(
-            f'<li><a href="{href(p, page_out)}" data-page="{p}"'
-            f'{" aria-current=page" if p == current else ""}>{esc(TITLES[p])}{icon("check")}</a></li>'
-            for p in pages)
-        is_open = " open" if current in pages or name == "Start here" else ""
-        parts.append(f"<details{is_open}><summary>{name}</summary><ul>{links}</ul></details>")
+        links = ""
+        for p in pages:
+            step = p in GUIDE or p in LABS
+            data = f' data-page="{p}"{track_of(p)}' if step else ""
+            here = ' aria-current="page"' if p == current else ""
+            size = f"<small>{length(p)}</small>" if step else ""
+            links += (f'<li><a href="{href(p, page_out)}"{data}{here}>{TICK if step else ""}'
+                      f'<span>{esc(TITLES[p])}</span>{size}</a></li>')
+        is_open = " open" if current in pages else ""
+        parts.append(f'<details{is_open}><summary>{name}</summary><ul>{links}</ul></details>')
     return "".join(parts)
 
 
 def toc(tokens):
     items = "".join(f'<li><a href="#{t["id"]}">{t["name"]}</a></li>' for t in tokens if t["level"] == 2)
-    return f'<nav class="toc" aria-label="On this page"><p>On this page</p><ul>{items}</ul></nav>' if items else ""
+    return f'<nav class="toc" aria-label="On this page"><p>In this lesson</p><ul>{items}</ul></nav>' if items else ""
 
 
 def shell(title, description, content, page_out, page_class, nav, version):
@@ -212,7 +281,9 @@ def doc_page(src, version):
     body, tokens = render(src)
     index = search_rows(src, body, page_out)
     description = description_of(no_strip(body))
-    body = fix_links(meta_strip(body), src, page_out)
+    intro, body = meta_strip(body)
+    body = fix_links(boxes(body), src, page_out)
+    intro = fix_links(intro, src, page_out)
     section = next(name for name, pages in NAV if src in pages)
     i = PAGES.index(src)
     pager = ""
@@ -226,13 +297,18 @@ def doc_page(src, version):
         code = f'<p class="getcode"><a class="btn" href="{REPO}/tree/main/{folder}">{icon("github-logo")}Get the lab files</a></p>'
     done = ""
     if src in GUIDE or src in LABS:
-        done = f'<button class="btn done" data-done="{src}" aria-pressed="false">{icon("check")}<span>Mark as done</span></button>'
+        after = PAGES[i + 1]
+        done = (f'<section class="finish"><div><h2>Finished this {"lab" if src in LABS else "module"}?</h2>'
+                f'<p class="after">Next: {esc(TITLES[after])}</p></div>'
+                f'<a class="btn primary" data-finish="{src}" href="{href(after, page_out)}">Complete and continue{icon("arrow-right")}</a>'
+                f'<button class="undo" data-undo="{src}" hidden>Mark as not finished</button></section>')
     heading = title_of(src)
+    where = f'<span>{section}</span>' + (f'<span>{label(src)}</span>' if label(src) else "")
     content = (
-        f'<article class="doc"><p class="crumb">{section}</p><h1>{esc(heading)}</h1>{code}'
-        f'<div class="prose">{body}</div>'
-        f'<footer class="end">{done}<a class="edit" href="{REPO}/edit/main/{src}">Suggest a fix</a></footer>'
-        f'<nav class="pager" aria-label="Pages">{pager}</nav></article>{toc(tokens)}')
+        f'<article class="doc"><header class="lesson"><p class="crumb">{where}</p><h1>{esc(TITLES[src])}</h1>{intro}{code}</header>'
+        f'<div class="prose">{body}</div>{done}'
+        f'<nav class="pager" aria-label="Pages">{pager}</nav>'
+        f'<p class="edit"><a href="{REPO}/edit/main/{src}">Suggest a fix for this page</a></p></article>{toc(tokens)}')
     page = shell(f"{heading} | Cyber Security Roadmap", description, content, page_out,
                  "is-doc", sidebar(src, page_out), version)
     return page_out, page, index
@@ -265,22 +341,31 @@ def home(version):
                    f'<p class="total"><b>{total}</b> weeks</p><ol>{rows}</ol>'
                    f'<a class="more" href="{href(target, out)}#{anchor}">See this plan week by week{icon("arrow-right")}</a></div>')
     phases = ""
-    for name, text, idx in PHASES:
-        links = "".join(
-            f'<li><a href="{href(GUIDE[i], out)}" data-page="{GUIDE[i]}"><b>{i:02}</b>'
-            f'<span>{esc(TITLES[GUIDE[i]].split(". ", 1)[1])}</span>{icon("check")}</a></li>' for i in idx)
-        phases += f'<section class="phase"><div><h3>{name}</h3><p>{text}</p></div><ol>{links}</ol></section>'
-    tracks = "".join(f'<li><a href="{href(t, out)}">{icon(i)}<span><b>{n}</b>{d}</span></a></li>' for i, n, d, t in TRACKS)
-    labs = "".join(
-        f'<li><a href="{href(p, out)}" data-page="{p}"><b>{i}</b><span>{esc(TITLES[p].split(". ", 1)[1])}</span>{icon("check")}</a></li>'
-        for i, p in enumerate(LABS, 1))
-    examples = "".join(f'<li><a href="{href(p, out)}">{esc(TITLES[p].split(". ", 1)[1])}{icon("arrow-right")}</a></li>' for p in EXAMPLES)
+    for n, (name, text, idx) in enumerate(PHASES):
+        rows = "".join(
+            f'<li><a href="{href(p, out)}" data-page="{p}"{track_of(p)}>{TICK}<span>{esc(TITLES[p])}</span>'
+            f'<small>{icon("flask" if p in LABS else "book-open")}{label(p)}</small><small>{"" if p in LABS else length(p)}</small></a></li>'
+            for p in steps(idx))
+        nlabs = sum(p in LABS for p in steps(idx))
+        facts = f"{len(idx)} modules" + (f", {nlabs} labs" if nlabs else "")
+        times = [hours(GUIDE[i]) for i in idx]
+        if name != "Pick one track" and all(times):
+            facts += f", {sum(t[0] for t in times)} to {sum(t[1] for t in times)} hours"
+        phases += (f'<details class="part"{" open" if n == 0 else ""}><summary><span><b>{name}</b><span>{text}</span></span>'
+                   f'<small>{facts}</small></summary><ol>{rows}</ol></details>')
+    tracks = ""
+    for i, n, d, idx in TRACKS:
+        mods = "".join(f'<a href="{href(GUIDE[m], out)}">{esc(TITLES[GUIDE[m]])}</a>' for m in idx)
+        tracks += (f'<li>{icon(i)}<div><h3>{n}</h3><p>{d}</p><p class="mods">{mods}</p></div>'
+                   f'<button class="btn pick" data-track="{slug(n)}" aria-pressed="false" aria-label="Choose {n}">Choose</button></li>')
+    examples = "".join(f'<li><a href="{href(p, out)}">{esc(TITLES[p])}{icon("arrow-right")}</a></li>' for p in EXAMPLES)
     tests = sum(p.read_text().count("def test_") for p in (ROOT / "labs").glob("*/test_lab.py"))
-    values = dict(tabs=tabs, panels=panels, phases=phases, tracks=tracks, labs=labs, examples=examples,
+    values = dict(tabs=tabs, panels=panels, phases=phases, tracks=tracks, examples=examples,
                   tests=str(tests), modules=str(len(GUIDE)), nlabs=str(len(LABS)),
-                  setup=href("SETUP.md", out), legal=href("LEGAL-AND-ETHICS.md", out),
+                  nexamples=str(len(EXAMPLES)), setup=href("SETUP.md", out), legal=href("LEGAL-AND-ETHICS.md", out),
                   skills=href("SKILLS-MATRIX.md", out), pentest=href(EXAMPLES[1], out))
-    content = re.sub(r"\{\{(\w+)\}\}", lambda m: values[m[1]], (SITE / "home.html").read_text())
+    text = re.sub(r"\{\{icon:([\w-]+)\}\}", lambda m: icon(m[1]), (SITE / "home.html").read_text())
+    content = re.sub(r"\{\{(\w+)\}\}", lambda m: values[m[1]], text)
     return shell("Cyber Security Roadmap: get ready for your first security job",
                  "A free, week by week cyber security roadmap with runnable labs, worked examples and six career tracks.",
                  content, out, "is-home", sidebar(None, out), version)

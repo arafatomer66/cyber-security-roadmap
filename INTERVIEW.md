@@ -18,7 +18,7 @@ Answer out loud before you read the hint. The hint is what a good answer touches
 9. **A rule fires 200 times a day and it's always wrong. What do you do?** Find the pattern, tune narrowly, test you still catch the bad case, document it
 10. **Isolate a machine or switch it off?** Isolate usually, memory is evidence. Mention when you'd still switch off, such as active encryption with no other way to stop it
 
-11. **Someone denied seven MFA prompts, then accepted one. What do you do?** The password is already known to the attacker. Block sign in, reset, end sessions, look at what the session did, then ask how the password leaked
+11. **Someone denied seven MFA prompts, then accepted one. What do you do?** The password is already known to the attacker. Block sign in, reset, remove unknown MFA devices, end sessions, look at what the session did, then ask how the password leaked
 12. **You see a laptop trying port 445 on 25 machines. What next?** Which process, who's logged in, is it an approved scanner, isolate, then look at what happened in the hour before
 13. **Which three logs do you want first in a new company?** Identity, endpoint process starts, then DNS or proxy. Say what each lets you answer
 14. **How do you hand over at the end of a shift?** What's open, what you've ruled out, what to watch for, and when it was last checked

@@ -93,7 +93,7 @@ Before you touch any hacking tool, read [Legal and ethics](LEGAL-AND-ETHICS.md).
 
 ## Everything else
 
-- [Labs](labs/README.md): fourteen small Python labs with 111 tests, no installs beyond Python
+- [Labs](labs/README.md): fourteen small Python labs with 116 tests, no installs beyond Python
 - [Worked examples](examples/README.md): a finished threat model, pentest report, incident report, risk assessment, portfolio write up, and an attack, fix, detect project with code
 - [Projects](PROJECTS.md): portfolio projects for each track
 - [Certifications](CERTIFICATIONS.md): which ones, in what order, and which to skip

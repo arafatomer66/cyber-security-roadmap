@@ -1,6 +1,7 @@
 import importlib
 import io
 import os
+import random
 import unittest
 from urllib.parse import urlencode
 
@@ -82,6 +83,17 @@ class Login(unittest.TestCase):
         cookie = login()
         send("POST", "/logout", cookie, csrf=self.csrf())
         self.assertNotIn("Hello", send("GET", "/", cookie)[2])
+
+    def test_csrf_needs_the_whole_value(self):
+        cookie = login()
+        for part in (self.csrf()[0], self.csrf()[:-1], self.csrf() + "x", "", "\u00e9"):
+            self.assertEqual(send("POST", "/note", cookie, csrf=part, text="x")[0], 403, part)
+
+    def test_session_ids_cannot_be_predicted(self):
+        random.seed(1)
+        first = lab.new_session("sadia")
+        random.seed(1)
+        self.assertNotEqual(first, lab.new_session("sadia"), "use secrets, not random")
 
 
 if __name__ == "__main__":

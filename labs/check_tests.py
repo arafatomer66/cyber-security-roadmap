@@ -69,6 +69,16 @@ WRONG = [
     ("14", "accepts any form", 'return hmac.compare_digest(session["csrf"].encode(), form.get("csrf", "").encode())', "return True"),
     ("14", "session ID is guessable", "session_id = secrets.token_urlsafe(32)", "session_id = str(len(SESSIONS) + 1)"),
     ("14", "wrong cookie name accepted", 'if name == "session":', 'if name.endswith("session"):'),
+    ("14", "part of the csrf value is enough", 'hmac.compare_digest(session["csrf"].encode(), form.get("csrf", "").encode())', 'form.get("csrf", "") in session["csrf"]'),
+    ("14", "crashes on unusual csrf text", 'hmac.compare_digest(session["csrf"].encode(), form.get("csrf", "").encode())', 'hmac.compare_digest(session["csrf"], form.get("csrf", ""))'),
+    ("14", "session ID from random", "session_id = secrets.token_urlsafe(32)", "session_id = '%064x' % __import__('random').getrandbits(256)"),
+    ("13", "forgets wscript.exe", ", 'wscript.exe')", ")"),
+    ("13", "four denials are enough", "HAVING COUNT(*) >= 5", "HAVING COUNT(*) >= 4"),
+    ("13", "counts wrong passwords as denials", "no.result = 'mfa_denied'", "no.result != 'success'"),
+    ("13", "counts MFA denials as wrong passwords", "a.result = 'failure' AND b.result = 'failure'", "a.result != 'success' AND b.result != 'success'"),
+    ("07", "any Reply-To is suspicious", "bool(reply_domain) and reply_domain != from_domain", "bool(reply_domain)"),
+    ("07", "checks the first link only", "in links.found:", "in links.found[:1]:"),
+    ("06", "one action missing from the list", '    "iam:createaccesskey",\n', ""),
 ]
 
 

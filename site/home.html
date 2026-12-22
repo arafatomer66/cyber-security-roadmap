@@ -1,26 +1,54 @@
 <section class="hero">
   <div class="pitch">
     <h1>Get ready for your first security job</h1>
-    <p>What to learn, in what order, and what to build to prove it. Free, and it runs on a laptop.</p>
-    <p class="cta"><a class="btn primary" href="{{setup}}">Start here</a><a class="btn" href="{{skills}}">Check my level</a></p>
-    <p class="resume" hidden></p>
+    <p>A free course that starts from zero. Learn it in order, practise in real labs, and finish with work you can show.</p>
+    <p class="cta"><a class="btn" href="{{skills}}">Check my level</a></p>
+  </div>
+  <div class="enrol">
+    <div class="progress"><p><b>Course progress</b><span class="count">Not started</span></p><i><span></span></i></div>
+    <p class="upnext"><small>Start with</small><b>Set up your lab</b></p>
+    <a class="btn primary continue" href="{{setup}}">Start the course{{icon:arrow-right}}</a>
+    <ul>
+      <li>{{icon:book-open}}{{modules}} modules</li>
+      <li>{{icon:flask}}{{nlabs}} hands on labs</li>
+      <li>{{icon:file-text}}{{nexamples}} worked examples</li>
+      <li>{{icon:clock}}33 to 56 weeks</li>
+    </ul>
+  </div>
+</section>
+
+<section class="block">
+  <h2>What you'll be able to do</h2>
+  <ul class="learn">
+    <li>{{icon:check}}Work in Linux and Windows from the command line</li>
+    <li>{{icon:check}}Read network traffic and explain what happened</li>
+    <li>{{icon:check}}Write small Python tools that save you time</li>
+    <li>{{icon:check}}Find common web flaws, then fix them in code</li>
+    <li>{{icon:check}}Write a detection and sort real alerts from noise</li>
+    <li>{{icon:check}}Write a report that people act on</li>
+  </ul>
+</section>
+
+<section class="block" id="course">
+  <h2>Syllabus</h2>
+  <p class="lead">Each lab comes right after the module it belongs to. {{tests}} automatic tests tell you when a lab is solved.</p>
+  {{phases}}
+</section>
+
+<section class="block pace">
+  <div>
+    <h2 id="routehead">Choose your pace</h2>
+    <p class="lead">10 to 12 hours a week. If you already write code or run systems, you can skip a lot.</p>
   </div>
   <div class="route">
-    <h2 id="routehead">Where are you starting from?</h2>
     <div class="tabs" role="tablist" aria-labelledby="routehead">{{tabs}}</div>
     {{panels}}
   </div>
 </section>
 
-<section class="block" id="course">
-  <h2>The course</h2>
-  <p class="lead">{{modules}} modules. Each one ends with things to do and a check that you're ready to move on.</p>
-  {{phases}}
-</section>
-
-<section class="block tint">
-  <h2>Six directions, pick one</h2>
-  <p class="lead">Being good at one thing gets more interviews than being decent at everything.</p>
+<section class="block tint" id="tracks">
+  <h2>Choose your track</h2>
+  <p class="lead">Being good at one thing gets more interviews than being decent at everything. Pick one and your progress follows it. You can change it any time.</p>
   <ul class="tracks">{{tracks}}</ul>
 </section>
 
@@ -37,12 +65,6 @@
     <p><strong>Impact.</strong> Anyone with a free account could collect the names, addresses and phone numbers of all customers.</p>
     <figcaption>From the <a href="{{pentest}}">example pentest report</a></figcaption>
   </figure>
-</section>
-
-<section class="block" id="labs">
-  <h2>{{nlabs}} labs you can run tonight</h2>
-  <p class="lead">Plain Python, nothing to install, and {{tests}} tests that tell you when you've got it.</p>
-  <ol class="labs">{{labs}}</ol>
 </section>
 
 <section class="block legal">

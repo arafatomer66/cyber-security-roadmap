@@ -33,4 +33,4 @@ On Windows PowerShell: `$env:LAB="solution"; python test_lab.py`
 
 To check every solution at once: `python3 labs/run_tests.py` from the repo root.
 
-The tests get tested too. `python3 labs/check_tests.py` feeds them 54 wrong answers, such as storing plain passwords or removing quotes instead of using parameters, and makes sure every one is rejected.
+The tests get tested too. `python3 labs/check_tests.py` feeds them 64 wrong answers, such as storing plain passwords or removing quotes instead of using parameters, and makes sure every one is rejected.

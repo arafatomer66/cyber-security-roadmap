@@ -16,7 +16,7 @@ Fill in five small functions in `starter.py`:
 2. `session_cookie(session_id)`: the `Set-Cookie` text for a cookie called `session`, with `HttpOnly`, `SameSite=Lax` and `Path=/`
 3. `current_session(cookie_header)`: find the session for the cookie the browser sent, or `None`. It must never crash, whatever the browser sends
 4. `show_note(text)`: make the note safe to put inside HTML
-5. `csrf_ok(session, form)`: does the form contain this session's `csrf` value?
+5. `csrf_ok(session, form)`: is the form's `csrf` value exactly this session's? The form can hold anything, or nothing. `compare_digest` wants bytes, so use `.encode()` on both
 
 ## Hints
 

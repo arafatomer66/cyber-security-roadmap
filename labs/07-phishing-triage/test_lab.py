@@ -55,6 +55,14 @@ class PhishingTriage(unittest.TestCase):
             with self.subTest(sender):
                 lab.triage(b"From: " + sender + b"\r\nReply-To: " + sender + b"\r\n\r\nhi")
 
+    def test_every_link_is_checked(self):
+        self.assertEqual(self.html_mail('<a href="http://bank.example">bank.example</a> <a href="http://evil.example">bank.example</a>'),
+                         [("bank.example", "evil.example")])
+
+    def test_reply_to_on_the_same_domain_is_fine(self):
+        mail = b"From: a@Shop.example\r\nReply-To: Help <help@shop.example>\r\n\r\nhi"
+        self.assertFalse(lab.triage(mail)["reply_to_differs"])
+
 
 if __name__ == "__main__":
     unittest.main()

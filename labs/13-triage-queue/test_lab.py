@@ -30,18 +30,23 @@ def signins(*rows):
     return [{"ts": ts, "user": user, "ip": ip, "result": result} for ts, user, ip, result in rows]
 
 
+def five():
+    return signins(*[(i * 60, f"u{i}", "x", "failure") for i in range(5)])
+
+
 class Detect(unittest.TestCase):
     def test_password_spray(self):
         self.assertEqual(run("password_spray"), ["203.0.113.77"])
-        five = signins(*[(i * 60, f"u{i}", "x", "failure") for i in range(5)])
-        self.assertEqual(run("password_spray", "signins", five), ["x"])
+        self.assertEqual(run("password_spray", "signins", five()), ["x"])
+        self.assertEqual(run("password_spray", "signins", five()[:4]), [])
 
     def test_password_spray_stays_quiet(self):
         one_user = signins(*[(i, "u", "x", "failure") for i in range(9)])
         slow = signins(*[(i * 1000, f"u{i}", "x", "failure") for i in range(5)])
         worked = signins(*[(i, f"u{i}", "x", "success") for i in range(9)])
         spread = signins(*[(i, f"u{i}", f"ip{i}", "failure") for i in range(9)])
-        for name, rows in (("one user", one_user), ("too slow", slow), ("no failures", worked), ("many addresses", spread)):
+        for name, rows in (("one user", one_user), ("too slow", slow), ("no failures", worked), ("many addresses", spread),
+                           ("only MFA denials", [dict(r, result="mfa_denied") for r in five()])):
             with self.subTest(name):
                 self.assertEqual(run("password_spray", "signins", rows), [])
 
@@ -56,13 +61,19 @@ class Detect(unittest.TestCase):
                             ("too late", [(2000, "u", "x", "success")]), ("someone else", [(110, "v", "x", "success")])):
             with self.subTest(name):
                 self.assertEqual(run("mfa_fatigue", "signins", signins(*denied, *extra)), [])
+        done = (200, "u", "x", "success")
+        self.assertEqual(run("mfa_fatigue", "signins", signins(*denied[:4], done)), [], "four is under the limit")
+        wrong_password = [(100 + i, "u", "x", "failure") for i in range(6)]
+        self.assertEqual(run("mfa_fatigue", "signins", signins(*wrong_password, done)), [], "these aren't MFA denials")
 
     def test_office_child(self):
         self.assertEqual(run("office_child"), ["LAPTOP-07", "LAPTOP-12"])
         rows = [{"host": "a", "parent": "WINWORD.EXE", "image": "PowerShell.exe"},
                 {"host": "b", "parent": "explorer.exe", "image": "powershell.exe"},
-                {"host": "c", "parent": "excel.exe", "image": "splwow64.exe"}]
-        self.assertEqual(run("office_child", "process", rows), ["a"])
+                {"host": "c", "parent": "excel.exe", "image": "splwow64.exe"},
+                {"host": "d", "parent": "excel.exe", "image": "wscript.exe"},
+                {"host": "e", "parent": "winword.exe", "image": "cmd.exe"}]
+        self.assertEqual(run("office_child", "process", rows), ["a", "d", "e"])
 
     def test_rare_upload(self):
         self.assertEqual(run("rare_upload"), ["LAPTOP-12", "SRV-BACKUP"])

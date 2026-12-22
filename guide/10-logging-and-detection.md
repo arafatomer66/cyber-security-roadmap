@@ -131,12 +131,13 @@ With 16 GB:
 
 I'd use **Wazuh**: free, does alerts, and there's plenty of help online. Elastic is a good second choice. The free Splunk licence is fine for learning SPL but has no alerting.
 
-1. Make an Ubuntu VM with 4 processors, 8 GB of memory and 50 GB of disk
-2. Install Wazuh with the single command in the official [quickstart](https://documentation.wazuh.com/current/quickstart.html). Save the admin password it prints
-3. Open the dashboard in your browser and use **Deploy new agent**. It writes the install command for your other VM
-4. Check that the agent shows as active, then fail an SSH login five times on it. Within a minute you should see authentication failures
-5. On Windows, install Sysmon first, then tell the agent to read its log
-6. Take a snapshot. You'll break something
+1. Give both VMs two network adapters, NAT and host only (see [Setup](../SETUP.md)). Use the **host only** addresses everywhere below. On NAT alone, VirtualBox machines can't see each other
+2. Make an Ubuntu VM with 4 processors, 8 GB of memory and 50 GB of disk. That's enough for a short lab. For months of logs Wazuh recommends more
+3. Install Wazuh with the single command in the official [quickstart](https://documentation.wazuh.com/current/quickstart.html). Save the admin password it prints
+4. Open the dashboard in your browser and use **Deploy new agent**. It writes the install command for your other VM
+5. Check that the agent shows as active, then run `ssh nosuchuser@its-address` five times. Within a minute you should see authentication failures. If you hardened this VM in module 09, fail2ban may now block you: `sudo fail2ban-client set sshd unbanip your-address`
+6. On Windows, install Sysmon first, then tell the agent to read its log
+7. Take a snapshot. You'll break something
 
 Then trigger behaviours with Atomic Red Team **inside your isolated lab** and see what you catch. For each one, write: did it log, did it alert, would I have noticed?
 

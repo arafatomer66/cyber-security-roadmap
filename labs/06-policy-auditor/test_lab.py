@@ -51,6 +51,12 @@ class PolicyAuditor(unittest.TestCase):
         p = {"Statement": {"Effect": "Allow", "Action": "*", "NotResource": "arn:aws:s3:::secret/*"}}
         self.assertEqual(lab.audit(p), ["ADMIN"])
 
+    def test_every_listed_action_is_found(self):
+        for action in ("PassRole", "CreatePolicyVersion", "AttachUserPolicy", "PutUserPolicy", "CreateAccessKey",
+                       "AttachRolePolicy", "PutRolePolicy", "UpdateAssumeRolePolicy", "SetDefaultPolicyVersion",
+                       "AddUserToGroup", "UpdateLoginProfile", "CreateLoginProfile"):
+            self.assertEqual(lab.audit(policy(f"iam:{action}")), ["ESCALATION"], action)
+
 
 if __name__ == "__main__":
     unittest.main()
